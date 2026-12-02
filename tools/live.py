@@ -51,7 +51,7 @@ shutil.copy(os.path.join(MEDIA, 'renders/mix.m4a'), os.path.join(OUT, 'media/mix
 
 # the page: the reel's own page, marked live, with a full head (Open Graph and Twitter tags) and a play button
 base = open(os.path.join(ROOT, 'site/video/index.html'), encoding='utf-8').read()
-title, desc = 'Live draft: PrompTugal showreel', 'The PrompTugal.news showreel draft, playing live in your browser from the same code as the render. Presenters and voices made by AI.'
+title, desc = 'Live draft and review: PrompTugal showreel', 'The PrompTugal.news showreel draft, playing live in your browser from the same code as the render. Presenters and voices made by AI.'
 head = base.split('<style>')[0]
 head = re.sub(r'<title>.*?</title>', f'<title>{html.escape(title)}</title>', head)
 head = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?title" content=")[^"]*', lambda m: m.group(1) + html.escape(title), head)
@@ -69,6 +69,11 @@ body{display:flex;flex-direction:column;align-items:center;min-height:100vh;over
 .bar button{font:600 18px/1 'IBM Plex Sans',Arial,sans-serif;padding:12px 22px;border-radius:8px;border:0;background:#006600;color:#fff;cursor:pointer;min-width:120px}
 .bar button:disabled{background:#44453f;cursor:wait}
 .track{flex:1;height:6px;background:#2c2d29;border-radius:3px;overflow:hidden}.track div{height:100%;width:0;background:#f3b648}
+.bar button.ghost{background:transparent;border:1px solid #66685f;color:#f6f3ec;min-width:0}.bar button.ghost[aria-pressed=true]{background:#f3b648;color:#121317;border-color:#f3b648}
+.clock{font:15px/1.4 'IBM Plex Mono',monospace;color:#f6f3ec;margin:8px 0 0;width:min(100vw,177.78vh - 120px);padding:0 16px;box-sizing:border-box}
+.shots{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;width:min(100vw,177.78vh - 120px);box-sizing:border-box}
+.shots button{font:14px/1.2 'IBM Plex Mono',monospace;padding:7px 10px;border-radius:6px;border:1px solid #44453f;background:#1b1c21;color:#ecebe6;cursor:pointer}
+.shots button[aria-current=true]{background:#006600;border-color:#006600;color:#fff}
 .note{font-size:14px;color:#b4b6ad;padding:0 16px 24px;width:min(100vw,177.78vh - 120px);box-sizing:border-box}
 .note a{color:#f3b648}
 </style>
@@ -76,7 +81,8 @@ body{display:flex;flex-direction:column;align-items:center;min-height:100vh;over
 <body>
 <main id="main" style="display:contents">
 <h1 style="position:absolute;left:-9999px">PrompTugal.news showreel, live draft</h1>
-<div class="bar"><button type="button" data-act="play" aria-pressed="false" disabled>Loading…</button><div class="track" role="presentation"><div data-role="progress"></div></div></div>
+<div class="bar"><button type="button" data-act="play" aria-pressed="false" disabled>Loading…</button><button type="button" data-act="loop" aria-pressed="false" class="ghost">Loop scene</button><div class="track" role="presentation"><div data-role="progress"></div></div></div>
+<p class="clock" data-role="clock" aria-live="off"></p>
 <div class="wrap" data-wrap>
 <div id="stage" data-reel>
   <div id="shots"></div>
@@ -88,6 +94,8 @@ body{display:flex;flex-direction:column;align-items:center;min-height:100vh;over
 </div>
 </div>
 <audio data-mix preload="auto" src="../media/mix.m4a"></audio>
+<nav class="shots" aria-label="Scenes" data-role="shots"></nav>
+<p class="note"><strong>Keys:</strong> Space play or pause · ← → one second (Shift: one frame; , . one frame) · ↑ ↓ or [ ] previous or next scene · R back to the start of the scene · L loop the scene · Home, End. The address keeps the time (#t=), so a link can point at a moment.</p>
 <p class="note">A draft, not for posting. Drawn live by your browser from the film's own code (WebGL and HTML); the presenters and their voices are made by AI; the website shots are captures of the live sites, dated on screen. Space plays and pauses. <a href="/drafts/">Back to the drafts</a>.</p>
 </main>
 <script>

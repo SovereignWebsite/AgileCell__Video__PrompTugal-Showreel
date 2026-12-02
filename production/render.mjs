@@ -61,7 +61,7 @@ if (!silent) for (const v of A.voices || []) {
   filt.push(`[${k}:a]aresample=48000,${trim},volume=${g}${at > 0 ? `,adelay=${Math.round(at * 1000)}:all=1` : ''}[v${k}]`); tags.push(`[v${k}]`);
 }
 const na = tags.length;
-const mix = na ? `${filt.join(';')};${tags.join('')}amix=inputs=${na}:duration=longest:normalize=0,apad,atrim=end=${dur},alimiter=limit=0.95[a]` : '';
+const mix = na ? `${filt.join(';')};${tags.join('')}amix=inputs=${na}:duration=longest:normalize=0,apad,atrim=end=${dur},alimiter=limit=0.84[a]` : '';
 const vq = draft ? ['-preset', 'veryfast', '-crf', '26'] : ['-preset', 'medium', '-crf', '17'];
 if (audioOnly) { // the soundtrack alone (the live page plays it and keeps the picture to its clock): node render.mjs out.m4a --audio-only
   const a = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-t', String(dur), '-i', 'anullsrc=r=48000:cl=stereo', ...ain, '-filter_complex', mix, '-map', '[a]', '-c:a', 'aac', '-b:a', '112k', '-ar', '48000', '-movflags', '+faststart', '-map_metadata', '-1', out], { stdio: 'inherit' });

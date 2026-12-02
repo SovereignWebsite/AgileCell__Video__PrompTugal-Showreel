@@ -14,9 +14,9 @@ export async function create({ root, params, shot, img, seed }) {
   if (p.who) {
     third = el(root, 'div', { position: 'absolute', left: '96px', bottom: '200px', display: 'flex', alignItems: 'stretch', gap: '0', fontFamily: 'var(--sans)' });
     el(third, 'div', { width: '6px', background: 'var(--green)' });
-    const box = el(third, 'div', { background: 'rgba(255,253,248,.94)', padding: '14px 26px 16px 20px', color: 'var(--ink)' });
-    el(box, 'div', { font: '600 40px/1.1 var(--serif)' }, p.who);
-    el(box, 'div', { font: '400 22px/1.4 var(--mono)', color: 'var(--muted)', marginTop: '6px' }, `${p.role} · ${p.place}`);
+    const box = el(third, 'div', { background: '#fffdf8', boxShadow: '0 10px 30px -12px rgba(18,19,23,.45)', padding: '14px 26px 16px 20px', color: 'var(--ink)' });
+    el(box, 'div', { font: '600 46px/1.1 var(--serif)' }, p.who);
+    el(box, 'div', { font: '400 27px/1.4 var(--mono)', color: '#3d3e39', marginTop: '8px' }, `${p.role} · ${p.place}`);
   }
   let disc = null;
   if (p.disclosure) { // the spoken AI line, also set large on screen (rule: one line says presenters and voices are made by AI)

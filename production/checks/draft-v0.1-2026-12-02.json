@@ -1,0 +1,65 @@
+{
+ "checked_at": "2026-12-02T01:30:00Z",
+ "checker": "checker sub-agent of b.showreel",
+ "film": "v0.1-draft.mp4",
+ "verdict": "fail",
+ "summary": "One blocking fail (music too loud under the H1/H2 voices at 61.9 to 66.3 s; true peak +0.1 dBTP). Everything else passes or passes with notes; line F and the Ask page are pending on the site fix and not counted.",
+ "items": [
+  {
+   "id": "1-ai-label",
+   "check": "AI label on every frame, legible at phone size",
+   "verdict": "pass with notes",
+   "evidence": "163 frames sampled every 0.5 s (0.0 to 81.0 s) at /home/user/media/checker/f001.jpg to f163.jpg; contact sheet sheet_label.png. Automated test (red bar at x 97-98 and bright text pixels in the label box) found the label on all 163; visual check of the sheet agrees, including the light endcard (76 to 81.4 s, labelLight). Box sits at x 96-490, y 58-134 (inside 96/58). At 640 px wide (phone_f021.png, phone_f100.png) the text is about 7 px and still readable, but only just.",
+   "fix": "Optional: raise the label type from about 21 px to 24 px (or 26 px) for phone viewing; no blocker."
+  },
+  {
+   "id": "2-ai-line",
+   "check": "Spoken AI line (69.6 to 73.8 s) present and on screen",
+   "verdict": "pass",
+   "evidence": "Line I clip placed at 69.822 s, 3.97 s long, continuous sound (no silence) to 73.79 s. On screen: bilingual card ('Os apresentadores e as vozes foram feitos por IA' / 'The presenters and their voices were made by AI') appears between 70.0 and 70.5 s and is gone by 74.0 s (frame luma step at the card region; timeline disclosure 70.222-73.792); subtitle 70.22-73.79 says the same (sub13.png). I did not machine-transcribe the audio; the content rests on the clip name and the timing.",
+   "fix": "None."
+  },
+  {
+   "id": "3-flashing",
+   "check": "WCAG 2.3.1 flashing",
+   "verdict": "pass",
+   "evidence": "signalstats YAVG on all 2441 frames (yavg.txt). Large (over 20) frame-to-frame luma steps occur only at hard cuts: 7.07, 24.33, 28.67, 35.13, 37.30, 39.47, 43.77, 52.40, 54.57, 56.73, 61.03, 64.00, 66.97, 67.50, 69.67 s. Nearest opposite-direction pair is 2.2 s apart (35.13 down, 37.30 up), so never more than 1 swing in any 1 s window (limit 6 transitions = 3 flashes). Luma range 31.7 to 219.8. No saturated red flash seen in any sampled frame. Note: several cuts are dark to bright (about 100 luma) once every 2 to 4 s; legal but strong.",
+   "fix": "None required."
+  },
+  {
+   "id": "4-subtitles",
+   "check": "Subtitles present while speaking, in bottom safe area, no overlap",
+   "verdict": "pass",
+   "evidence": "All 15 subtitle lines checked at midpoints (sub00.png to sub14.png, sheet subs_all.png). Each matches its timeline text. Speech spans from silencedetect on each voice clip (A 7.71-16.16, B 24.4-32.4, C 33.25-37.93, D 39.6-48.56, E 48.85-53.27, F 53.85-60.83, H1 62.05-64.05, H2 64.47-66.3, I 70.2-73.79, J 73.99-76.16) are all covered by subtitles; the only uncovered speech-free gaps are intended. Lowest subtitle pixel is about y 989 (limit 1026). No overlap with name tags (bottom left), stamps (top right), captions or the disclosure card.",
+   "fix": "None."
+  },
+  {
+   "id": "5-safe-areas",
+   "check": "Important text inside 96 px / 54 px margins",
+   "verdict": "pass with notes",
+   "evidence": "21 frames with the 96/54 rectangle drawn (safe_all.png; crops c32.png, c32b.png, c71.png). Place labels on the weather map (Alcoutim, Castro Marim, Vila Real de Santo Antonio) sit inside. The disclosure card (70.2 to 73.8 s) has its right edge exactly on x 1824, so it touches the margin. Stamps and label inside 96/58. Browser-mock page screenshots bleed past the right edge by design (page text cut mid-line, e.g. 'No warning is not the' at 34 s) and carry no stand-alone claim.",
+   "fix": "Move the disclosure card 24 px left so it clears the margin."
+  },
+  {
+   "id": "6-facts",
+   "check": "On-screen claims verified against the live pages today (curl, read-only, 2 Dec 2026)",
+   "verdict": "pass with notes",
+   "evidence": "Verified live today: wordmark and 'Portugal · town by town · Independent' (promptugal.news); 'Portugal, town by town'; 'agent-written · signed' (front page card; absent from article page, as the film now shows it on the front page); headline 'Portugal's AI gigafactory plan and where the EU call stands' and 'up to seven AI gigafactories' (article; film card says 'Up to 7'); source chip host eurohpc-ju.europa.eu/eurohpc-joint-undertaking-launches-ai-gigafactories-call-2026-07-30_en; '60.4%' sentence and Eurostat 'Artificial intelligence by size class of enterprise' (isoc_eb_ai) on the article page; '17 places' and the 17 labelled places; 'No warning is not the same as no risk.' on weather home; Faro page 'No IPMA warning above green', 17.2 C, 1024.8 hPa, IPMA obs.superficie link, 'Read 1 Dec 2026, 18:12 UTC'; 'Ask the newsroom' and 'Run a tool by hand' on /ask/; all 11 sister-site hosts in the montage (data, videos, civic, startups, travel, events, signals, library, live, cyber, bulletins .promptugal.news) return 200. Stamps match the capture records (now 00:55, weather-home 00:56, weather-place 00:57, article 00:57, ask 00:58 UTC, 2 Dec 2026). PENDING, not failed: line F and shot s15 (56.7 to 61.0 s): typed 'Portuguese startups raising money' and subtitle 'For example: Portuguese startups raising money.' are not on the live Ask page (0 matches), the capture shows a simulated typing (submitted: false), and the Ask page is about Web Summit and needs the reader's own OpenRouter key. Notes: the 17.2 C Faro reading and 'Read 1 Dec' on screen are from yesterday, stamped as captured 2 Dec, so honest but not 'today'; the line 'No warning is not the same as no risk' is spoken and subtitled at 36.8 s but too small to read on the shot at 37.6 s.",
+   "fix": "Keep F flagged until the site fix lands; then re-capture ask and re-check. Optionally enlarge the highlighted no-warning line in s09 so the exact wording is readable."
+  },
+  {
+   "id": "7-sound",
+   "check": "Loudness, voice over music, ending",
+   "verdict": "fail",
+   "evidence": "ebur128 whole film: integrated -15.0 LUFS (target about -14), LRA 4.5 LU, true peak +0.1 dBTP, one full-scale sample at 11.279 s (limiter claims -0.4 dBFS, so the AAC encode overshoots). Music automation under each voice: A, B, C, D, E, F and I and J are at -15 dB (pass, at least 12 dB). FAIL: H1 (61.75 to 64.05 s) has music at -10 dB (only 10 dB down); H2 'PrompTugal ponto news' (64.47 to 66.3 s) has music at -1 dB (rises -10 to -1 between 64.4 and 64.6 s). Measured: mix RMS 64.6 to 66.2 s is -15.2 dBFS against music-only -18.4 dBFS at the same -1 dB level (67 to 69.4 s), so the voice is only about 1 to 2 dB above the music: not intelligible. Also J (73.99 to 76.16 s): the music ramp back to 0 dB starts at 76.0 s, 0.16 s before J ends. Ending: music cuts to its last bars at 76.12 s, rings out to a fade; last 0.5 s max sample step 218 (no click), final samples 0, level -45 dBFS at 81.3 s. Audio runs 81.387 s vs video 81.367 s.",
+   "fix": "In timeline.json audio.music.level: hold -15 from 61.7 to 66.5 s (replace the -10 and -1 points at 61.9, 64.4, 64.6) and bring the swell up at 66.6 s, after 'news' (H2 ends 66.3), so it lands with the wordmark at 67.49; start the rise to 0 dB at 76.2 s not 76.0. Lower the limiter ceiling to -1.5 dBFS so true peak stays under -1 dBTP (and the 11.28 s clip goes)."
+  },
+  {
+   "id": "8-first-3s",
+   "check": "First 3 seconds say what PrompTugal.news is",
+   "verdict": "pass with notes",
+   "evidence": "first8s.png: the wordmark 'PrompTugal.news' with 'Portugal · town by town' fades in from about 0.5 s and is solid by 1.0 s, with the AI label already on screen; dim at 3.0 s, returns solid with 'Portugal · town by town · Independent' at 5.0 s. The first spoken words ('This is PrompTugal.news: Portugal, town by town') come at 7.7 s. Name and tagline are small (about 15 px) and there is no voice for 7.7 s.",
+   "fix": "Optional: keep the wordmark steady and larger through 0.5 to 4.5 s, or add a one-line 'News from Portugal, with the sources in plain sight' subtitle-style line in the ident."
+  }
+ ]
+}

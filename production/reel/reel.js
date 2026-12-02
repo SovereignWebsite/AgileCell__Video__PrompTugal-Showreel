@@ -72,8 +72,28 @@ const label = $('[data-role=label]'), stamp = $('[data-role=stamp]'), subs = $('
 function overlays(t, top) {
   label.classList.toggle('light', !!top?.labelLight);
   const st = top?.stamp; stamp.hidden = !st; if (st) stamp.innerHTML = '';
-  if (st) { const b = document.createElement('b'); b.textContent = st.url; stamp.append(b, ` · captured ${st.when}`); }
+  if (st) { const b = document.createElement('b'); b.textContent = st.url.length > 40 ? st.url.slice(0, 38) + '…' : st.url; stamp.append(b, ` · captured ${st.when}`); }
   const line = (TL.subtitles || []).find((x) => t >= x.t0 && t < x.t1); subs.hidden = !line; if (line) subEn.textContent = line.en;
+}
+
+// The presenter window (Dinis: "never lose the presenter when he's speaking"): over any shot that is not the
+// speaker's own picture, the speaking presenter stays on screen in a framed window, lips in sync with the voice.
+const VOICES = (TL.audio?.voices || []).filter((v) => v.speech && v.frames);
+const pip = document.createElement('div'); pip.className = 'pip'; pip.hidden = true;
+const pipImg = document.createElement('img'); pipImg.alt = ''; const pipTag = document.createElement('div'); pipTag.className = 'pip-tag';
+const pipWho = document.createElement('b'), pipRole = document.createElement('span'); pipTag.append(pipWho, pipRole);
+pip.append(pipImg, pipTag); $('#overlay').prepend(pip);
+let pipN = '';
+async function presenter(t, top) {
+  const own = !top || top.scene === 'clip' || top.scene === 'finale' || top.pip === false;
+  const v = own ? null : VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.speech[1] + 0.4);
+  if (!v) { pip.hidden = true; return; }
+  const k = Math.min(1, (t - (v.speech[0] - 0.3)) / 0.3, ((v.speech[1] + 0.4) - t) / 0.3), e = k * k * (3 - 2 * k);
+  pip.hidden = false; pip.style.opacity = e; pip.style.transform = `translateY(${(1 - e) * 24}px) scale(${0.96 + 0.04 * e})`;
+  pip.classList.toggle('left', (top.pipSide || TL.pip?.side) === 'left');
+  pipWho.textContent = v.who[0]; pipRole.textContent = v.who[1];
+  const n = Math.max(1, Math.floor((t - v.at) * 24) + 1), key = v.frames + n;
+  if (key !== pipN) { const im = await img(`../${v.frames}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) pipImg.src = im.src; pipN = key; }
 }
 
 window.render = async (t) => {
@@ -93,22 +113,55 @@ window.render = async (t) => {
     draw.push(o.inst.render(t - s.at, s.dur)); // negative or past d for the outgoing shot of a transition: scenes clamp
   }
   await Promise.all(draw);
-  overlays(t, cur[cur.length - 1]);
+  overlays(t, cur[cur.length - 1]); await presenter(t, cur[cur.length - 1]);
   await document.fonts.ready;
   return true;
 };
 window.__reel = { total, shots, fps: TL.fps || 30 };
-if (LIVE) { // play against the soundtrack's clock; space or the button plays and pauses (WCAG 2.2.2)
+if (LIVE) { // the review player: plays against the soundtrack's clock, and steps scene by scene from the keyboard
   const au = document.querySelector('audio[data-mix]'), btn = document.querySelector('[data-act=play]'), bar = document.querySelector('[data-role=progress]');
-  let busy = false;
-  const tick = async () => { if (PLAYING && !busy) { busy = true; await window.render(au.currentTime); busy = false; if (bar) bar.style.width = `${(au.currentTime / total) * 100}%`; }
+  const clock = document.querySelector('[data-role=clock]'), list = document.querySelector('[data-role=shots]'), loopBtn = document.querySelector('[data-act=loop]');
+  let busy = false, loop = false, want = null, pos = 0;
+  const shotAt = (t) => shots.find((s) => t >= s.at && t < s.at + s.dur) || shots[shots.length - 1];
+  const show = async (t) => { if (busy) { want = t; return; } busy = true; await window.render(t); busy = false; ui(t); if (want != null) { const w = want; want = null; show(w); } };
+  const ui = (t) => {
+    const s = shotAt(t), i = shots.indexOf(s);
+    if (bar) bar.style.width = `${(t / total) * 100}%`;
+    if (clock) clock.textContent = `${t.toFixed(2)} s / ${total.toFixed(1)} s · scene ${i + 1} of ${shots.length}: ${s.id}${loop ? ' · looping' : ''}`;
+    if (list) for (const b of list.querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.shot === s.id ? 'true' : 'false');
+  };
+  const tick = async () => {
+    if (!PLAYING) return;
+    const s = shotAt(au.currentTime);
+    if (loop && au.currentTime >= s.at + s.dur - 0.04) au.currentTime = s.at + 0.001;
+    pos = au.currentTime; if (!busy) { busy = true; await window.render(pos); busy = false; ui(pos); }
     for (const v of vids.values()) if (!v.paused && performance.now() - v.lastUsed > 400) v.pause();
-    if (PLAYING) requestAnimationFrame(tick); };
-  const set = (on) => { PLAYING = on; btn.textContent = on ? 'Pause' : (au.ended ? 'Play again' : 'Play'); btn.setAttribute('aria-pressed', String(on));
-    if (on) { if (au.ended) au.currentTime = 0; au.play(); requestAnimationFrame(tick); } else { au.pause(); for (const v of vids.values()) v.pause(); } };
+    requestAnimationFrame(tick);
+  };
+  const set = (on) => { PLAYING = on; btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', String(on));
+    if (on) { if (au.ended || pos >= total - 0.05) pos = 0; au.currentTime = pos; au.play(); requestAnimationFrame(tick); } else { au.pause(); for (const v of vids.values()) v.pause(); pos = au.currentTime; show(pos); } };
+  const seek = (t) => { t = Math.max(0, Math.min(total - 0.001, t)); pos = t; au.currentTime = t; if (!PLAYING) show(t); history.replaceState(null, '', `#t=${t.toFixed(2)}`); };
+  const scene = (d) => { const i = shots.indexOf(shotAt(pos + 0.001)), j = Math.max(0, Math.min(shots.length - 1, i + d)); seek(shots[j].at + 0.001); };
   btn.addEventListener('click', () => set(!PLAYING)); au.addEventListener('ended', () => set(false));
-  addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); set(!PLAYING); } });
-  window.__live = { set };
+  loopBtn?.addEventListener('click', () => { loop = !loop; loopBtn.setAttribute('aria-pressed', String(loop)); ui(pos); });
+  if (list) for (const [i, s] of shots.entries()) { const b = document.createElement('button'); b.type = 'button'; b.dataset.shot = s.id; b.textContent = `${i + 1}. ${s.id.replace(/^s\d+[ab]?-/, '')} · ${s.at.toFixed(1)} s`; b.addEventListener('click', () => seek(s.at + 0.001)); list.append(b); }
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    const f = 1 / (TL.fps || 30), k = e.key;
+    if (k === ' ' || k === 'k') set(!PLAYING);
+    else if (k === 'ArrowRight') seek(pos + (e.shiftKey ? f : 1));
+    else if (k === 'ArrowLeft') seek(pos - (e.shiftKey ? f : 1));
+    else if (k === '.') seek(pos + f); else if (k === ',') seek(pos - f);
+    else if (k === 'ArrowDown' || k === 'PageDown' || k === ']') scene(1);
+    else if (k === 'ArrowUp' || k === 'PageUp' || k === '[') scene(-1);
+    else if (k === 'Home') seek(0); else if (k === 'End') seek(total - 0.04);
+    else if (k === 'l' || k === 'L') loopBtn?.click();
+    else if (k === 'r' || k === 'R') { const s = shotAt(pos); seek(s.at + 0.001); }
+    else return;
+    e.preventDefault();
+  });
+  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('t')) seek(parseFloat(h.get('t')) || 0); else ui(0);
+  window.__live = { set, seek };
 }
 
 const start = parseFloat(q.get('t') || '0') || (q.get('shot') ? shots.find((s) => s.id === q.get('shot'))?.at || 0 : 0);

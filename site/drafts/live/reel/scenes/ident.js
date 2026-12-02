@@ -168,27 +168,27 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
     render(t) {
       t = clamp(t, 0, 7.041);
       const f = clamp(cr(t, F), 0, 1), gk = clamp(cr(t, G), 0, 1);
-      const kick = t > 4.88 ? 0.03 * Math.exp(-(t - 4.88) * 5) : 0, kick2 = t > 3.27 && t < 4.7 ? 0.012 * pulse(t, 10) : 0;
-      let s = S0 * Math.pow(S1 / S0, f) * (1 + kick + kick2); s *= 1 + 0.045 * smooth((t - 4.88) / 2.16);
-      const cx = lerp(C0[0], C1[0], gk), cy = lerp(C0[1], C1[1], gk), ax = lerp(A0[0], A1[0], gk) + (t > 4.88 ? -14 * smooth((t - 4.88) / 2.16) : 0), ay = lerp(A0[1], A1[1], gk);
+      const kick = t > 2.73 ? 0.03 * Math.exp(-(t - 2.73) * 5) : 0, kick2 = t > 3.27 && t < 4.7 ? 0.012 * pulse(t, 10) : 0;
+      let s = S0 * Math.pow(S1 / S0, f) * (1 + kick + kick2); s *= 1 + 0.045 * smooth((t - 2.73) / 4.31);
+      const cx = lerp(C0[0], C1[0], gk), cy = lerp(C0[1], C1[1], gk), ax = lerp(A0[0], A1[0], gk) + (t > 2.73 ? -14 * smooth((t - 2.73) / 4.31) : 0), ay = lerp(A0[1], A1[1], gk);
       U.uCam.value.set(cx, cy, s); U.uAnch.value.set(ax, ay); U.uT.value = t; U.uBeat.value = pulse(t, 9) * (t < 4.9 ? 1 : 0.4);
       const px = (X, Y) => [ax + (X - cx) * s, ay - (Y - cy) * s];
-      const paper = sstep(4.05, 4.86, t);
+      const paper = sstep(2.05, 2.7, t);
       // sky: night, dusk, sun, paper
-      const top = keys(t, [[0, [0.015, 0.04, 0.065]], [2.7, [0.04, 0.09, 0.15]], [3.4, [0.12, 0.11, 0.24]], [4.0, [0.42, 0.28, 0.38]], [4.5, [0.9, 0.72, 0.55]]]);
-      const bot = keys(t, [[0, [0.035, 0.13, 0.17]], [2.7, [0.23, 0.17, 0.29]], [3.5, [0.42, 0.25, 0.27]], [4.1, [0.88, 0.58, 0.28]], [4.6, [0.98, 0.88, 0.62]]]);
+      const top = keys(t, [[0, [0.015, 0.04, 0.065]], [1.2, [0.04, 0.09, 0.15]], [1.7, [0.17, 0.13, 0.26]], [2.1, [0.5, 0.36, 0.42]], [2.5, [0.93, 0.76, 0.58]]]);
+      const bot = keys(t, [[0, [0.035, 0.13, 0.17]], [1.2, [0.23, 0.17, 0.29]], [1.8, [0.45, 0.27, 0.27]], [2.2, [0.9, 0.62, 0.3]], [2.6, [0.98, 0.88, 0.62]]]);
       gU.uTop.value.set(...top); gU.uBot.value.set(...bot); gU.uPaper.value = paper;
-      const alg = px(-8.1 * KX, 37.05), rise = smooth((t - 2.9) / 1.45);
-      gU.uGlowC.value.set(...mixc(C.sun, C.warm, sstep(3.9, 4.5, t) * 0.6)); gU.uGlowP.value.set(alg[0] + 60, alg[1] + 340 - 470 * rise); gU.uGlowR.value = 420 + 560 * rise; gU.uGlowA.value = smooth((t - 2.8) / 0.9) * 0.8 * (1 - 0.4 * paper);
+      const alg = px(-8.1 * KX, 37.05), rise = smooth((t - 1.3) / 1.4);
+      gU.uGlowC.value.set(...mixc(C.sun, C.warm, sstep(2.1, 2.7, t) * 0.6)); gU.uGlowP.value.set(alg[0] + 60, alg[1] + 340 - 470 * rise); gU.uGlowR.value = 420 + 560 * rise; gU.uGlowA.value = smooth((t - 1.2) / 0.8) * 0.8 * (1 - 0.4 * paper);
       // dots
-      const euLevel = clamp((1 - sstep(1.4, 2.9, t)) * Math.min(1, t / 0.7 + 0.05), 0, 1), fiLevel = sstep(1.5, 2.7, t) * Math.min(1, t / 0.7);
+      const euLevel = clamp((1 - sstep(1.2, 2.5, t)) * Math.min(1, t / 0.7 + 0.05), 0, 1), fiLevel = sstep(1.2, 2.3, t) * Math.min(1, t / 0.7);
       euMat.uniforms.uLevel.value = euLevel; euMat.uniforms.uSize.value = 3.6; euMat.uniforms.uPaper.value = paper;
       fiMat.uniforms.uLevel.value = fiLevel; fiMat.uniforms.uSize.value = 1.9; fiMat.uniforms.uPaper.value = paper;
       renderer.render(scene, cam3);
 
       // 2D: flare and ripples on Portugal, the pen, the places
       g2.clearRect(0, 0, W, H);
-      const pf = px(-8.0 * KX, 39.4), flare = sstep(0.3, 0.9, t) * (1 - sstep(2.7, 3.1, t));
+      const pf = px(-8.0 * KX, 39.4), flare = sstep(0.3, 0.9, t) * (1 - sstep(2.3, 2.7, t));
       if (flare > 0) {
         for (const b of BEATS) { const k = (t - b) / 1.0; if (k < 0 || k > 1 || b > 2.8) continue; const r = (14 + 190 * outExpo(k)) * Math.min(1, s / 40 + 0.35); g2.strokeStyle = css(C.sun, 0.5 * (1 - k) * flare); g2.lineWidth = 2.5 * (1 - k) + 0.6; g2.beginPath(); g2.arc(pf[0], pf[1], r, 0, 7); g2.stroke(); }
         const rr = (16 + 22 * pulse(t, 7)) * Math.min(1.4, 0.8 + s / 120), gr = g2.createRadialGradient(pf[0], pf[1], 0, pf[0], pf[1], rr * 3.2);
@@ -203,8 +203,8 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
       if (tint > 0) { g2.beginPath(); ptRing.forEach((p, i) => { const q = px(p[0], p[1]); i ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); }); g2.closePath(); g2.fillStyle = css(mixc(C.sun, C.ochre, 0.3), 0.2 * tint * (0.4 + 0.6 * paper)); g2.fill(); }
       if (head) {
         const strokeTo = (from, to, w, col) => { g2.beginPath(); let started = false; for (let i = from; i <= Math.min(last, pathPts.length - 1); i++) { const q = pathPx(i); if (!started) { g2.moveTo(q[0], q[1]); started = true; } else g2.lineTo(q[0], q[1]); } if (to) g2.lineTo(head[0], head[1]); g2.lineJoin = 'round'; g2.lineCap = 'round'; g2.lineWidth = w; g2.strokeStyle = col; g2.stroke(); };
-        const glowA = 1 - paper, drawn = Math.min(1, u);
-        strokeTo(0, true, 20, css(C.sun, 0.14 * glowA)); strokeTo(0, true, 9, css(C.sun, 0.36 * glowA)); strokeTo(0, true, 4, css(mixc(C.warm, C.sun, 0.2), 0.95 * glowA));
+        const glowA = 0.35 + 0.65 * (1 - paper), drawn = Math.min(1, u);
+        strokeTo(0, true, 20, css(C.sun, 0.14 * glowA)); strokeTo(0, true, 9, css(C.sun, 0.36 * glowA)); strokeTo(0, true, 4, css(mixc(C.warm, C.sun, 0.2), 0.95 * (1 - paper)));
         strokeTo(0, true, 3.4, css(mixc(C.ink, C.green, 0.0), 0.88 * paper));
         if (t < T_PEN1 + 0.05) { const hr = 34, hg = g2.createRadialGradient(head[0], head[1], 0, head[0], head[1], hr); hg.addColorStop(0, css([1, 1, 0.95], 1)); hg.addColorStop(0.2, css(C.warm, 0.85)); hg.addColorStop(1, css(C.sun, 0)); g2.fillStyle = hg; g2.beginPath(); g2.arc(head[0], head[1], hr, 0, 7); g2.fill(); }
         void drawn;
@@ -212,26 +212,26 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
       // the 17 places
       const placeCol = mixc(C.sun, C.green, paper);
       for (const p of places) {
-        const k = t - p.t; if (k < 0) continue; const q = px(p.X, p.Y), r0 = 5.2 + 1.2 * pulse(t, 6) * (t > 4.88 ? 0.5 : 0);
+        const k = t - p.t; if (k < 0) continue; const q = px(p.X, p.Y), r0 = 5.2 + 1.2 * pulse(t, 6) * (t > 4.9 ? 0.5 : 0);
         const ringK = clamp(k / 0.55); if (ringK < 1) { g2.strokeStyle = css(C.sun, 0.7 * (1 - ringK) * (1 - paper) + 0.4 * (1 - ringK) * paper); g2.lineWidth = 2.5 * (1 - ringK) + 0.5; g2.beginPath(); g2.arc(q[0], q[1], 6 + 34 * outExpo(ringK), 0, 7); g2.stroke(); }
-        const gr = g2.createRadialGradient(q[0], q[1], 0, q[0], q[1], 24); gr.addColorStop(0, css(C.sun, 0.55 * (1 - paper) * smooth(k / 0.2))); gr.addColorStop(1, css(C.sun, 0)); g2.fillStyle = gr; g2.beginPath(); g2.arc(q[0], q[1], 24, 0, 7); g2.fill();
+        const gr = g2.createRadialGradient(q[0], q[1], 0, q[0], q[1], 24); gr.addColorStop(0, css(C.sun, 0.55 * (0.4 + 0.6 * (1 - paper)) * smooth(k / 0.2))); gr.addColorStop(1, css(C.sun, 0)); g2.fillStyle = gr; g2.beginPath(); g2.arc(q[0], q[1], 24, 0, 7); g2.fill();
         g2.fillStyle = css(placeCol, 1); g2.beginPath(); g2.arc(q[0], q[1], r0 * (1 + 0.9 * Math.exp(-k * 14)), 0, 7); g2.fill();
         if (paper > 0.5) { g2.strokeStyle = css(C.paper, 0.9); g2.lineWidth = 1.5; g2.stroke(); }
       }
       // after the landing the places breathe on the beats
       if (t > 4.88) for (const b of BEATS) { const k = (t - b) / 0.9; if (k < 0 || k > 1 || b < 4.8) continue; for (const p of places) { const q = px(p.X, p.Y); g2.strokeStyle = css(C.green, 0.28 * (1 - k)); g2.lineWidth = 1.6; g2.beginPath(); g2.arc(q[0], q[1], 6 + 14 * outCubic(k), 0, 7); g2.stroke(); } }
 
-      // the wordmark: the letters sweep up through the mask and the last, the green dot, lands on 4.88 with a pop
+      // the wordmark: the letters sweep up through the mask and the last, the green dot, lands on 2.73 with a pop
       const n = letters.length;
-      letters.forEach((l, i) => { const arrive = 4.88 - 0.17 * (1 - i / (n - 1)) * 1.0 - (i === dotIdx ? 0 : 0.0), k = outCubic((t - (arrive - 0.34)) / 0.34); l.style.transform = `translateY(${(1 - k) * 118}%)`; l.style.opacity = k > 0 ? '1' : '0'; });
-      { const dk = t - 4.88, pop = dk > 0 ? Math.exp(-dk * 7) * Math.sin(Math.min(1, dk * 7) * 1.4) : 0; letters[dotIdx].style.transform = `translateY(${Math.max(0, 1 - outCubic((t - (4.88 - 0.34)) / 0.34)) * 118}%) scale(${1 + 0.4 * Math.exp(-Math.max(0, dk) * 9) * (dk >= 0 ? 1 : 0)})`; void pop;
+      letters.forEach((l, i) => { const arrive = 2.73 - 0.17 * (1 - i / (n - 1)) * 1.0 - (i === dotIdx ? 0 : 0.0), k = outCubic((t - (arrive - 0.34)) / 0.34); l.style.transform = `translateY(${(1 - k) * 118}%)`; l.style.opacity = k > 0 ? '1' : '0'; });
+      { const dk = t - 2.73, pop = dk > 0 ? Math.exp(-dk * 7) * Math.sin(Math.min(1, dk * 7) * 1.4) : 0; letters[dotIdx].style.transform = `translateY(${Math.max(0, 1 - outCubic((t - (2.73 - 0.34)) / 0.34)) * 118}%) scale(${1 + 0.4 * Math.exp(-Math.max(0, dk) * 9) * (dk >= 0 ? 1 : 0)})`; void pop;
         const rk = clamp(dk / 0.6), dr = letters[dotIdx].getBoundingClientRect(), gr = group.getBoundingClientRect(); const sc = gr.width / (group.offsetWidth || 1) || 1;
         ring.style.left = `${(dr.left + dr.width / 2 - gr.left) / sc - 15}px`; ring.style.top = `${(dr.top + dr.height * 0.66 - gr.top) / sc - 15}px`;
         ring.style.opacity = dk >= 0 && rk < 1 ? String(0.8 * (1 - rk)) : '0'; ring.style.transform = `scale(${1 + 3.2 * outExpo(rk)})`; }
-      { const a = smooth((t - 0.55) / 0.6) * (1 - smooth((t - 3.0) / 0.45)); lock.style.opacity = String(a); lock.style.transform = `translateY(${(1 - a) * 14}px)`; }
-      const rk = outExpo((t - 4.95) / 0.5); rule.style.transform = `scaleX(${rk})`;
-      const tk = outExpo((t - 5.40) / 0.7); tag.style.opacity = String(clamp((t - 5.40) / 0.25)); tag.style.transform = `translateY(${(1 - tk) * 54}px)`;
-      group.style.transform = `scale(${1 + 0.035 * smooth((t - 4.88) / 2.16)})`;
+      { const a = smooth((t - 0.55) / 0.6) * (1 - smooth((t - 1.85) / 0.45)); lock.style.opacity = String(a); lock.style.transform = `translateY(${(1 - a) * 14}px)`; }
+      const rk = outExpo((t - 2.85) / 0.5); rule.style.transform = `scaleX(${rk})`;
+      const tk = outExpo((t - 3.27) / 0.7); tag.style.opacity = String(clamp((t - 3.27) / 0.25)); tag.style.transform = `translateY(${(1 - tk) * 54}px)`;
+      group.style.transform = `scale(${1 + 0.035 * smooth((t - 2.73) / 4.31)})`;
       const r = prng(seed + Math.floor(t * 24)); for (let i = 0; i < gi.data.length; i += 4) { const v = r() * 255; gi.data[i] = gi.data[i + 1] = gi.data[i + 2] = v; gi.data[i + 3] = 255; } gg.putImageData(gi, 0, 0);
       void shot;
     },
