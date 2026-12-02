@@ -69,10 +69,12 @@ export async function create({ root, canvas, beats, shot, seed, portrait }) {
   // text
   const card = el(wrap, 'div', P ? { position: 'absolute', left: '60px', top: '330px', width: '900px', height: '1240px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)', paddingBottom: '40px' }
     : { position: 'absolute', left: '0', top: '0', width: '1920px', height: '1080px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)', paddingBottom: '6px' });
-  const wm = el(card, 'div', { position: 'relative', overflow: 'hidden', padding: '0 14px 34px', margin: '0 0 -30px', whiteSpace: 'nowrap', font: P ? '600 100px/1.12 var(--serif)' : '600 164px/1.12 var(--serif)', letterSpacing: '-0.025em' });
-  const WM = 'PrompTugal.news', ls = [...WM].map((ch, i) => el(wm, 'span', { display: 'inline-block', color: i === 10 ? 'var(--green)' : 'var(--ink)' }, ch));
-  const tag = el(card, 'div', { font: P ? '400 44px/1.25 var(--sans)' : '400 46px/1.25 var(--sans)', color: 'var(--ink)', marginTop: P ? '44px' : '26px', opacity: '0', whiteSpace: 'nowrap' }, 'Portugal · town by town · Independent');
-  const addr = el(card, 'div', { position: 'relative', marginTop: P ? '96px' : '58px', font: P ? '400 70px/1.2 var(--mono)' : '400 54px/1.2 var(--mono)', color: 'var(--ink)', letterSpacing: '0.01em', whiteSpace: 'nowrap', minHeight: '66px' });
+  const wm = el(card, 'div', { position: 'relative', overflow: 'hidden', padding: '0 14px 34px', margin: '0 0 -30px', whiteSpace: 'nowrap', font: P ? '700 92px/1.12 var(--serif)' : '600 164px/1.12 var(--serif)', letterSpacing: '-0.025em' });
+  // portrait: the wordmark in the site's own colours, as on the Shorts: Promp in ink, T in red, ugal in green, .news in italic
+  const WM = 'PrompTugal.news', ls = [...WM].map((ch, i) => el(wm, 'span', P ? { display: 'inline-block', color: i === 5 ? 'var(--red)' : i > 5 && i < 10 ? 'var(--green)' : 'var(--ink)', ...(i >= 10 ? { fontStyle: 'italic', fontWeight: '400' } : {}) }
+    : { display: 'inline-block', color: i === 10 ? 'var(--green)' : 'var(--ink)' }, ch));
+  const tag = el(card, 'div', { font: P ? '400 44px/1.25 var(--sans)' : '400 46px/1.25 var(--sans)', color: 'var(--ink)', marginTop: P ? '64px' : '26px', opacity: '0', whiteSpace: 'nowrap' }, 'Portugal · town by town · Independent');
+  const addr = el(card, 'div', { position: 'relative', marginTop: P ? '130px' : '58px', font: P ? '400 70px/1.2 var(--mono)' : '400 54px/1.2 var(--mono)', color: 'var(--ink)', letterSpacing: '0.01em', whiteSpace: 'nowrap', minHeight: '66px' });
   const AD = 'promptugal.news', adL = [...AD].map((ch) => el(addr, 'span', { opacity: '0' }, ch));
   const rule = el(addr, 'div', { position: 'absolute', left: '0', right: '0', bottom: '-8px', height: '6px', background: 'var(--green)', transformOrigin: '0 50%', transform: 'scaleX(0)' });
   const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '.06', mixBlendMode: 'multiply', pointerEvents: 'none' });

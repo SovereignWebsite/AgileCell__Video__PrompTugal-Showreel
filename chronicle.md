@@ -59,3 +59,6 @@ The sound played on and the picture stopped at the farmer. Two causes: the playe
 
 ## 2 Dec: bigger subtitles in the vertical cut
 Dinis: "make the subtitles more visible, a bit bigger and easy to spot". Portrait subtitles go from 44 px medium to 64 px bold, centred on a near-black box across the width (40 px margins), lowered into the empty band under the content (bottom 150 px): Dinis said a little overlap with Instagram's caption area is fine there. The landscape v1 is unchanged (already published). b.showreel.shorts has the same note for the Shorts, and the request to fill the blank studio monitor.
+
+## 2 Dec: vertical cut, label up and the end card in the site's colours
+Dinis: the portrait video is "now great". The AI label and the capture stamp move up to y 120, clear of the presenter window (Dinis: there is space at the top). The portrait end card shows the wordmark in the site's own colours, as on the Shorts (Promp in ink, T in red, ugal in green, .news in italic), at 92 px, with more air: 64 px to the tagline and 130 px to the address. Landscape unchanged.
