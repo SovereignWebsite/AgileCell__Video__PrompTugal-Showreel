@@ -7,7 +7,7 @@
   1920,
   1080
  ],
- "duration": 77.05,
+ "duration": 79.22,
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "script": "Site__Agent__Maestro site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7)",
  "cut_rule": "Every cut on a downbeat of Branco de Alentejo (music/branco-beats.json). The presenters' own clips carry the voices; they play as voice-over across the screen montages.",
@@ -69,15 +69,15 @@
      -15
     ],
     [
-     61.7,
+     61.0,
      -15
     ],
     [
-     66.5,
+     66.2,
      -15
     ],
     [
-     67.3,
+     67.0,
      0
     ],
     [
@@ -93,31 +93,31 @@
      -15
     ],
     [
-     72.25,
-     0
+     72.4,
+     -2
     ],
     [
-     77.05,
-     0
+     79.22,
+     -2
     ]
    ],
    "source": "Branco de Alentejo (Suno d517449d), the file Dinis shared in this session on 2 Dec 2026 (Opus in M4A, 191.2 s, -15.7 LUFS); not in git",
    "segments": [
     {
      "from": 0,
-     "to": 71.852,
+     "to": 74.012,
      "at": 0,
      "fade_out": 0.06
     },
     {
      "from": 185.765,
      "to": 191.2,
-     "at": 71.802,
+     "at": 73.962,
      "fade_in": 0.04,
      "fade_out": 0.3
     }
    ],
-   "edit": "The track plays from its start to the downbeat at 71.802 s, then cuts to its own last bars from the downbeat at 185.765 s, so its final hit lands on the film's last downbeat and the film ends on the ring-out."
+   "edit": "The track plays from its start to the downbeat at 73.962 s, then cuts to its own last bars from the downbeat at 185.765 s, so its final hit lands on the film's last downbeat and the film ends on the ring-out."
   },
   "voices": [
    {
@@ -212,33 +212,18 @@
    },
    {
     "file": "media/clips/line-h1-farmer.wav",
-    "at": 61.75,
+    "at": 61.2,
     "gain": 6,
     "line": "H1",
     "speech": [
-     62.06,
-     66.3
+     61.300000000000004,
+     66.15
     ],
     "who": [
      "O agricultor",
      "the farmer"
     ],
     "frames": "media/clips/line-h1-farmer"
-   },
-   {
-    "file": "media/clips/line-h2-harvester.wav",
-    "at": 63.972,
-    "gain": 6,
-    "line": "H2",
-    "speech": [
-     64.49,
-     66.3
-    ],
-    "who": [
-     "A mariscadora",
-     "the shellfish harvester"
-    ],
-    "frames": "media/clips/line-h2-harvester"
    },
    {
     "file": "media/clips/line-j-harvester.wav",
@@ -252,8 +237,7 @@
     "who": [
      "A mariscadora",
      "the shellfish harvester"
-    ],
-    "frames": "media/clips/line-j-harvester"
+    ]
    }
   ],
   "loudness": "Voices measured at about -22 LUFS integrated (true peak -5 to -7 dBTP); +6 dB each, limiter at -0.4 dBFS; target about -14 LUFS for the web. Limiter ceiling -1.5 dBFS (checker, v0.1: one full-scale sample)."
@@ -315,14 +299,9 @@
    "en": "For example: Portuguese startups raising money."
   },
   {
-   "t0": 62.06,
-   "t1": 64.01,
-   "en": "Portugal, town by town."
-  },
-  {
-   "t0": 64.49,
-   "t1": 66.3,
-   "en": "PrompTugal.news."
+   "t0": 61.3,
+   "t1": 66.15,
+   "en": "PrompTugal.news: Portugal, town by town."
   },
   {
    "t0": 69.67,
@@ -536,11 +515,11 @@
     "speakers": [
      {
       "clip": "media/clips/line-h1-farmer",
-      "at": 61.75
+      "at": 61.2
      },
      {
-      "clip": "media/clips/line-h2-harvester",
-      "at": 63.971999999999994
+      "clip": "media/clips/line-h1-farmer",
+      "at": 61.2
      }
     ],
     "four": {
@@ -551,25 +530,26 @@
     },
     "wordmarkAt": 67.492
    },
-   "notes": "The B section of the music (61.1 s) opens it. Farmer: Portugal, vila a vila (61.75). Harvester: PrompTugal ponto news (63.97). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 67.49. No cutaways (Dinis)."
+   "notes": "The B section of the music (61.1 s) opens it. The farmer: PrompTugal ponto news: Portugal, vila a vila (61.2). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 67.49."
   },
   {
-   "id": "s19b-harvester-j",
+   "id": "s19-quay",
    "at": 69.645,
-   "dur": 2.157,
+   "dur": 4.317,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/line-j-harvester",
+    "clip": "media/clips/close-four-quay",
     "fps": 24,
-    "clipAt": 69.675,
-    "push": 0.06,
-    "origin": "50% 35%"
+    "clipAt": 67.945,
+    "push": 0.05,
+    "origin": "50% 45%"
    },
-   "notes": "Line J: Venha ver a sua terra."
+   "notes": "The four on the harbour quay, walking, then waving to camera (higgsfield-portfolio.b, Dinis's pick). The harvester's line J over it: Venha ver a sua terra.",
+   "pip": false
   },
   {
    "id": "s20-endcard",
-   "at": 71.802,
+   "at": 73.962,
    "dur": 5.253,
    "scene": "endcard",
    "params": {

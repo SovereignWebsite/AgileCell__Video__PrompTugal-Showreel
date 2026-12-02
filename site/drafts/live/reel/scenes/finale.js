@@ -9,7 +9,7 @@ export async function create({ canvas, params, shot, beats, img, W, H }) {
   const cv = canvas(), g = cv.getContext('2d'), C = params.clips, fps = 24;
   const DOWN = params.wordmarkAt || 76.12, bts = (beats?.beats || []).filter((b) => b >= shot.at - 0.1 && b <= shot.at + shot.dur);
   const O = shot.at - 69.65; // the plan below was timed with the shot at 69.65 s; O moves it with the edit
-  const CUT = 32, [S1, S2] = params.speakers, FOUR = params.four, DOWN2 = params.wordmarkAt || DOWN;
+  const CUT = 0, [S1, S2] = params.speakers, FOUR = params.four, DOWN2 = params.wordmarkAt || DOWN;
   const N = {}; // frame counts, found by probing the first request that fails (clips are about 95 to 217 frames)
   const count = { [S1.clip]: 95, [S2.clip]: 95, [FOUR.farmer]: 217, [FOUR.farmwoman]: 193, [FOUR.fisherman]: 217, [FOUR.harvester]: 169 };
   const plan = [
@@ -44,7 +44,7 @@ export async function create({ canvas, params, shot, beats, img, W, H }) {
         const bs = since(f), local = f - segA, cutaway = seg.clip === FOUR.farmwoman || seg.clip === FOUR.fisherman;
         // slow push over the segment, a small punch on each beat (anticipation: none, the hit lands on the beat)
         const punch = 0.022 * Math.max(0, 1 - bs / 0.22), s = 1 + (cutaway ? 0.1 * (1 - smooth(local / 0.5)) : 0.05 * smooth((f - segA) / 3)) + punch;
-        draw(im, 0, 0, W, H, s, 0.5, 0.35); grade(0, 0, W, H);
+        draw(im, 0, 0, W, H, s, 0.5, 0.15); grade(0, 0, W, H);
         const fa = Math.max(0, 1 - local / 0.12) * (segA > shot.at && f >= 75.0 + O ? 0.22 : 0) + (plan.some((p) => p.a && Math.abs(f - p.a) < 0.3) ? 0 : 0.07 * Math.max(0, 1 - bs / 0.12));
         if (fa > 0) { g.fillStyle = `rgba(246,243,236,${fa.toFixed(3)})`; g.fillRect(0, 0, W, H); }
         if (f >= DOWN - 0.12) { g.fillStyle = `rgba(246,243,236,${((f - DOWN + 0.12) * 0).toFixed(2)})`; }
