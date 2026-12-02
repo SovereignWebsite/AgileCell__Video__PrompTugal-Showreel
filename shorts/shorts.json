@@ -3,34 +3,6 @@
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "items": [
   {
-   "id": "short-01-paydesk",
-   "title": "The payment desk that could not take payment",
-   "who": "O agricultor · the farmer",
-   "kind": "Field report",
-   "clip": "raw:1789fde7-2797-4c3e-bcaa-136fcd8a6797",
-   "vault": "2026/12/02/news-pt-field-farmer-paydesk",
-   "needs_vault": false,
-   "article": "the-payment-desk-that-could-not-take-payment.html",
-   "subs": [
-    [
-     0.36,
-     2.7,
-     "A payment desk that couldn't take payments!"
-    ],
-    [
-     3.16,
-     6.68,
-     "It took two clerks, and they only accepted Multibanco."
-    ],
-    [
-     7.0,
-     9.6,
-     "Carob, it seems, isn't accepted either."
-    ]
-   ],
-   "hold": "higgsfield-portfolio.b (2 Dec 04:14): Dinis is not using this story. Off the page until he says otherwise."
-  },
-  {
    "id": "short-02-alcoutim",
    "title": "Alcoutim's council is a partner in an AI weeding robot project",
    "who": "O agricultor · the farmer",
@@ -118,10 +90,43 @@
    "clip": "raw:446efda2-436d-4282-95bf-5818e95de755",
    "vault": "2026/12/02/news-pt-field-fisherman-aws",
    "needs_vault": false,
-   "hold": "Checker: a real company's story; the joke is on the grill, not Amazon, but it waits for Dinis's word before it is made.",
    "article": "aws-interruption-and-ai-tool-reported-and-denied.html",
-   "subs": [],
-   "end_gag": "2026/12/02/gag-fisherman-aws"
+   "subs": [
+    [
+     0.0,
+     1.2,
+     "Live from the quay."
+    ],
+    [
+     1.41,
+     7.2,
+     "Amazon says a failure in one AWS service was human error, not AI."
+    ],
+    [
+     7.45,
+     10.4,
+     "Some say otherwise, and Amazon denies it."
+    ],
+    [
+     10.59,
+     12.3,
+     "Hey! And this..."
+    ],
+    [
+     12.4,
+     14.0,
+     "...wasn't AI either!"
+    ]
+   ],
+   "end_gag": "2026/12/02/gag-fisherman-aws",
+   "approved": "Dinis, 2 Dec 2026: \"Yes, make the fisherman short. It's funny ... it's a global news, right? So it's fine.\""
+  }
+ ],
+ "dropped": [
+  {
+   "id": "short-01-paydesk",
+   "story": "the-payment-desk-that-could-not-take-payment.html",
+   "why": "Dinis, 2 Dec 2026: \"can we drop the story ... The farmer at the payment desk\""
   }
  ]
 }

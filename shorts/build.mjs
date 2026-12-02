@@ -31,6 +31,10 @@ const css = `
 .mark{font-family:Newsreader;font-weight:700;letter-spacing:-1px;color:var(--ink)}.mark .t{color:var(--red)}.mark .u{color:var(--green)}.mark i{font-weight:400}
 .pill{font-family:Plex;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff;background:var(--red);border-radius:8px;padding:6px 16px}
 `;
+// the two flags, drawn (no emoji font needed): spoken in European Portuguese, subtitled in English
+const PT = (h) => `<svg width="${h*1.5}" height="${h}" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/><circle cx="12" cy="10" r="4.2" fill="#ffe900" stroke="#000" stroke-width=".3"/><path d="M9.6 7.6h4.8v3.6a2.4 2.4 0 0 1-4.8 0z" fill="#da291c" stroke="#fff" stroke-width=".5"/></svg>`;
+const UK = (h) => `<svg width="${h*2}" height="${h}" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="u"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="v"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#u)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#v)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>`;
+const langs = (h, size) => `<span style="display:inline-flex;align-items:center;gap:10px;font-family:Plex;font-weight:600;font-size:${size}px;color:var(--ink)">${PT(h)}<span>Em português</span><span style="color:var(--muted)">·</span>${UK(h)}<span>English subtitles</span></span>`;
 const mark = (size) => `<span class="mark" style="font-size:${size}px">Promp<span class="t">T</span><span class="u">ugal</span><i>.news</i></span>`;
 
 function frameHtml(it, art) {
@@ -39,10 +43,11 @@ function frameHtml(it, art) {
   body{background:var(--paper)}
   .hole{position:absolute;background:#00ff00}
   </style>
-  <div style="position:absolute;left:0;top:0;width:1080px;height:150px;display:flex;align-items:center;justify-content:center;gap:22px;border-bottom:3px solid var(--ink)">${mark(76)}<span class="pill" style="font-size:26px">Shorts</span></div>
-  <div style="position:absolute;left:0;top:150px;width:1080px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:0 40px">
+  <div style="position:absolute;left:0;top:0;width:1080px;height:112px;display:flex;align-items:center;justify-content:center;gap:22px">${mark(72)}<span class="pill" style="font-size:26px">Shorts</span></div>
+  <div style="position:absolute;left:0;top:112px;width:1080px;height:58px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--ink)">${langs(32, 27)}</div>
+  <div style="position:absolute;left:0;top:172px;width:1080px;height:128px;display:flex;flex-direction:column;justify-content:center;padding:0 40px">
     <div style="font-family:Plex;font-weight:700;font-size:26px;letter-spacing:2px;text-transform:uppercase;color:var(--green)">${esc(it.kind)} · ${esc(it.who)}</div>
-    <div style="font-family:Newsreader;font-weight:600;font-size:40px;line-height:1.1;color:var(--ink);margin-top:6px">${esc(art.title)}</div>
+    <div style="font-family:Newsreader;font-weight:600;font-size:38px;line-height:1.1;color:var(--ink);margin-top:4px">${esc(art.title)}</div>
   </div>
   <div class="hole" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px"></div>
   <div style="position:absolute;left:24px;top:${cy + 18}px;background:#121317e6;color:#fff;font-family:Plex;font-weight:600;font-size:25px;line-height:1.25;padding:8px 14px;border-radius:6px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
@@ -58,7 +63,7 @@ function subHtml(text) {
 function endHtml(it, art) {
   return `<style>${css}body{background:var(--paper)}</style>
   <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:0 70px 260px;text-align:center">
-    ${mark(110)}<span class="pill" style="font-size:30px">Shorts</span>
+    ${mark(110)}<span class="pill" style="font-size:30px">Shorts</span>${langs(40, 32)}
     <div style="font-family:Newsreader;font-weight:600;font-size:56px;line-height:1.12;color:var(--ink)">${esc(art.title)}</div>
     <div style="font-family:Plex;font-size:34px;color:var(--muted)">The real story, with its sources:</div>
     <div style="font-family:Mono;font-size:34px;color:var(--green)">promptugal.news</div>
