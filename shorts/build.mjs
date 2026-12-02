@@ -18,7 +18,7 @@ const A = JSON.parse(readFileSync(join(mediaDir, 'capture/articles.json'), 'utf8
 const out = join(mediaDir, 'out'); mkdirSync(out, { recursive: true });
 
 // layout (px, 1080x1920); everything that matters sits clear of the Reels/Shorts buttons (right edge, bottom 330 px)
-const L = { clip: [0, 300, 1080, 608], subs: [40, 950, 1000, 180], win: [60, 1190, 960, 470], end: 3.0 };
+const L = { clip: [0, 300, 1080, 608], subs: [60, 940, 900, 170], win: [60, 1190, 960, 470], end: 3.0 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(here, 'fonts', f)).toString('base64')}) format('woff2')`; // the site's own fonts (OFL), inlined
 const css = `
@@ -57,8 +57,10 @@ function frameHtml(it, art) {
   <div style="position:absolute;left:${wx}px;top:${wy + wh + 18}px;width:${ww}px;font-family:Mono;font-size:22px;line-height:1.35;color:var(--ink)">${esc(art.url.replace('https://', ''))}<br><span style="color:var(--muted)">the story as published, read ${esc(art.readLabel)}</span></div>`;
 }
 function subHtml(text) {
+  // Dinis: subtitles "a bit bigger and easy to spot": bold white on a dark band, clear of the platforms' buttons
+  // (right 120 px, bottom 340 px)
   const [x, y, w, h] = L.subs;
-  return `<style>${css}</style><div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Newsreader;font-weight:600;font-size:46px;line-height:1.18;color:var(--ink)">${esc(text)}</div>`;
+  return `<style>${css}</style><div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center"><div style="max-width:${w}px;background:#121317f2;color:#fff;border-radius:14px;padding:14px 26px;text-align:center;font-family:Plex;font-weight:700;font-size:50px;line-height:1.16;box-shadow:0 4px 0 var(--red)">${esc(text)}</div></div>`;
 }
 function endHtml(it, art) {
   return `<style>${css}body{background:var(--paper)}</style>

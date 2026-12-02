@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 12:10: Dinis (via b.showreel, then here: "those blue screen overlay look great"): the blank studio monitor in the Alcoutim and Monchique Shorts now shows our own animation (wordmark, the story's topic in PT and EN, the site's line, a slow sweep), warped to the monitor's corners and keyed so the presenter and the basket stay in front (shorts/screen.mjs, shorts/screen.py; no paid generation). Subtitles bigger and easy to spot: bold white on a dark band with a red rule, two lines at most, long lines split and timed to the speech.
+
 - 2026-12-02 05:00: Dinis (via b.showreel): the black AI box over the presenter should go, "You can put it in a smaller location, somewhere else". Moved: a small one-line tag with a red rule under the clip, on every frame; the closing card keeps its label. All five rebuilt.
 
 - 2026-12-02 04:50: Vault 556k0zqh read (read only; key from the public higgsfield.platform.sovereignweb.site/data/vault.json, kept outside git). All five Shorts rebuilt from the labelled vault clips, subtitles re-timed to them, each with its 4 s end gag ("Entretanto... · Meanwhile..."); our label moved to the clip's bottom left so the vault's own AI strip stays readable. 17 to 21 s each.
