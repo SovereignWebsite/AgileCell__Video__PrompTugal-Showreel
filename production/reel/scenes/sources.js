@@ -19,12 +19,12 @@ export async function create(ctx) {
   const rec = await json('../' + p.record), im = await img('../' + p.page);
   root.style.background = '#f6f3ec';
   backdrop(root, seed, 1500, 100);
-  const CW = 1130, CH = 690, CX = 96, CY = 160;
+  const CW = 1130, CH = 640, CX = 96, CY = 160;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url, pageSrc: im.src, pageH: im.naturalHeight });
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('width', 1920); svg.setAttribute('height', 1080); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;pointer-events:none';
   root.append(svg);
-  const sc = CW / 1920, y0 = 80, y1 = 420;
+  const sc = 0.84, y0 = 80, y1 = 420;
   const chips = SRC.map(([, py, host, path], i) => {
     const c = chip(C.stage, { host, path, max: 40 });
     const ln = document.createElementNS(NS, 'path'); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', '#006600'); ln.setAttribute('stroke-width', 2.5); ln.setAttribute('stroke-linecap', 'round'); ln.setAttribute('stroke-dasharray', '2 7'); svg.append(ln);
@@ -34,12 +34,12 @@ export async function create(ctx) {
   const bs = localBeats(ctx.beats, shot, shot.dur + 1);
   const at = chips.map((_, i) => nextBeat(bs, 0.3 + i * 0.52));
   // fan: slots on a shallow arc down the right-hand side
-  const slot = (i) => ({ x: 1824, y: 215 + i * 112, r: -4 + i * 1.6 });
+  const slot = (i) => ({ x: 1824, y: 200 + i * 108, r: -4 + i * 1.6 });
   return {
     render(t, d) {
       t = clamp(t, 0, d);
       const k = smooth(t / d), top = y0 + (y1 - y0) * k;
-      const cam = C.cam(960, top + CH / 2 / sc, sc * (1 + 0.04 * k));
+      const cam = C.cam(990, top + CH / 2 / sc, sc * (1 + 0.04 * k));
       const s = smooth(t / 1.4);
       C.tilt(8 - 5.6 * s, 3.4 - 2.4 * s, 0, 8);
       chips.forEach((o, i) => {
@@ -55,7 +55,7 @@ export async function create(ctx) {
         // a dotted line back to the story it belongs to, drawn while it flies, then held
         const show = a > 0 && vis ? clamp(a * 3) : 0, ex = x + 4, ey = y + 28;
         o.ln.setAttribute('d', `M${ox.toFixed(1)},${oy.toFixed(1)} C${(ox + 120).toFixed(1)},${oy.toFixed(1)} ${(ex - 140).toFixed(1)},${ey.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);
-        o.ln.setAttribute('opacity', (show * 0.9).toFixed(2));
+        o.ln.setAttribute('opacity', (show * 0.6).toFixed(2));
         o.dot.setAttribute('cx', ox.toFixed(1)); o.dot.setAttribute('cy', oy.toFixed(1)); o.dot.setAttribute('opacity', show.toFixed(2));
       });
     },

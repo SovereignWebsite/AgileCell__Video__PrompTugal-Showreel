@@ -19,7 +19,7 @@ export async function create(ctx) {
     async render(t, d) {
       t = clamp(t, 0, d);
       const n = Math.max(1, Math.min(N, Math.floor((shot.at + t - shot.at) * 30) + 1));
-      if (n !== last) { const im = await img(fr(n)); pageImg.src = im.src; last = n; }
+      if (n !== last) { const im = await img(fr(n)); pageImg.src = im.src; await pageImg.decode().catch(() => {}); last = n; }
       // camera: whole page first, then in to the lower right where the box sits, easing with the typing
       const k = inOutCubic((t - 0.25) / 2.6), sc0 = CW / 1920, sc1 = 1.42;
       const sc = Math.exp(Math.log(sc0) + (Math.log(sc1) - Math.log(sc0)) * k);

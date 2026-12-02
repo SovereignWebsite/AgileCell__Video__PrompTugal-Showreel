@@ -17,17 +17,18 @@ export async function create(ctx) {
   // the fact
   const fact = el(root, 'div', { position: 'absolute', left: '128px', top: '262px', width: '1000px', font: '500 64px/1.2 var(--serif)', color: '#121317', letterSpacing: '-.012em', opacity: '0' });
   const words = [['In 2025, '], ['60.4%', 'fig'], [' of Portuguese firms that had considered AI but did not use it said the cost seemed too high.']];
-  let fig = null;
+  let fig = null, endEl = null;
   for (const [w, k] of words) { const s = el(fact, 'span', { position: 'relative', display: 'inline' }, w); if (k) { fig = s; s.style.color = '#006600'; s.style.fontWeight = '600'; } }
+  endEl = el(fact, 'span', { display: 'inline-block', width: '1px', height: '1px' });
   // marker under the figure (drawn on)
   const hl = el(root, 'div', { position: 'absolute', height: '12px', background: 'rgba(243,182,72,.7)', borderRadius: '3px', transformOrigin: '0 50%', transform: 'scaleX(0)' });
   // the source card
-  const sc = el(root, 'div', { position: 'absolute', left: '1050px', top: '610px', width: '740px', padding: '28px 34px 30px', background: '#fffdf8', border: '1.5px solid #d8d4cb', borderLeft: '8px solid #006600', borderRadius: '6px', boxShadow: '0 30px 60px -24px rgba(58,42,20,.45), 0 6px 16px rgba(58,42,20,.12)', opacity: '0', transformOrigin: '0 50%' });
+  const sc = el(root, 'div', { position: 'absolute', left: '1050px', top: '560px', width: '740px', padding: '28px 34px 30px', background: '#fffdf8', border: '1.5px solid #d8d4cb', borderLeft: '8px solid #006600', borderRadius: '6px', boxShadow: '0 30px 60px -24px rgba(58,42,20,.45), 0 6px 16px rgba(58,42,20,.12)', opacity: '0', transformOrigin: '0 50%' });
   el(sc, 'div', { font: '500 21px/1 var(--sans)', letterSpacing: '.08em', color: '#006600', textTransform: 'uppercase', marginBottom: '14px' }, 'Where this comes from');
   el(sc, 'div', { font: '500 38px/1.15 var(--serif)', color: '#121317' }, 'Eurostat, “Artificial intelligence by size class of enterprise” (isoc_eb_ai)');
   el(sc, 'div', { font: '400 19px/1.35 var(--mono)', color: '#444', marginTop: '18px', paddingTop: '16px', borderTop: '1px solid #d8d4cb', wordBreak: 'break-all' }, 'ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table');
   // the date stamp
-  const st = el(root, 'div', { position: 'absolute', left: '1190px', top: '846px', padding: '12px 26px', border: '4px solid #006600', borderRadius: '10px', color: '#006600', font: '600 34px/1.1 var(--serif)', background: 'rgba(255,253,248,.82)', opacity: '0', transformOrigin: '50% 50%', whiteSpace: 'nowrap' }, 'read 23 November 2026');
+  const st = el(root, 'div', { position: 'absolute', left: '1250px', top: '790px', padding: '12px 26px', border: '4px solid #006600', borderRadius: '10px', color: '#006600', font: '600 34px/1.1 var(--serif)', background: 'rgba(255,253,248,.82)', opacity: '0', transformOrigin: '50% 50%', whiteSpace: 'nowrap' }, 'read 23 November 2026');
   // the line
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('width', 1920); svg.setAttribute('height', 1080); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
@@ -44,7 +45,7 @@ export async function create(ctx) {
       t = clamp(t, 0, d);
       if (!geo) { // offsets inside the (untransformed) fact block, so a transition's scale cannot skew them
         const fx = 128 + fig.offsetLeft, fy = 262 + fig.offsetTop;
-        geo = { x: fx, y: fy, w: fig.offsetWidth, h: fig.offsetHeight };
+        geo = { x: fx, y: fy, w: fig.offsetWidth, h: fig.offsetHeight, ex: 128 + endEl.offsetLeft + 12, ey: 262 + endEl.offsetTop + 40 };
         hl.style.left = geo.x + 'px'; hl.style.top = geo.y + geo.h - 14 + 'px'; hl.style.width = geo.w + 'px';
       }
       const a = outExpo((t - T.fact) / 0.7);
@@ -52,8 +53,8 @@ export async function create(ctx) {
       from.style.opacity = clamp((t - T.from - 0.1) / 0.4);
       hl.style.transform = `scaleX(${smooth((t - T.mark) / 0.4)})`;
       // curve from under the figure down and across to the card's left edge
-      const sx = geo.x + geo.w / 2, sy = geo.y + geo.h + 8, ex = 1050, ey = 740, mx = sx;
-      line.setAttribute('d', `M${sx},${sy} C${sx},${ey} ${sx + 40},${ey} ${ex - 14},${ey}`);
+      const sx = geo.ex, sy = geo.ey, ex = 1050, ey = 690;
+      line.setAttribute('d', `M${sx},${sy} C${sx + 260},${sy} ${ex - 330},${ey} ${ex - 14},${ey}`);
       const l = smooth((t - T.line) / 1.0); line.setAttribute('stroke-dasharray', '1000'); line.setAttribute('stroke-dashoffset', (1000 * (1 - l)).toFixed(1));
       d0.setAttribute('cx', sx); d0.setAttribute('cy', sy); d0.setAttribute('opacity', clamp((t - T.line) / 0.1));
       d1.setAttribute('cx', ex - 14); d1.setAttribute('cy', ey); d1.setAttribute('opacity', l > 0.98 ? 1 : 0);
