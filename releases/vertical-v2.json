@@ -1,0 +1,20 @@
+{
+  "title": "vertical v2: the PrompTugal.news showreel for Instagram, inside the Reels safe zone (87.8 s, 9:16)",
+  "notes": "v2 of the vertical cut (v1 was live as Reel DgcrITvKI0U, but cropped and covered by Instagram's own text on a tall phone). The picture is drawn at 66% inside the stricter published Reels zone (top 14%, bottom 35%, sides 6%), the same as the Shorts; label, stamp and subtitles inside it. 1080x1920, 30 fps, H.264 crf 17, AAC, -14.5 LUFS, -2.5 dBTP, metadata stripped. Dinis asked for the Reels to be reissued with the fix (2 Dec, via b.social); the exact post waits on his yes. Caption: production/post/caption-vertical-v1.md.",
+  "files": [
+    {
+      "name": "promptugal-showreel-vertical-v2.mp4",
+      "size": 77910890,
+      "sha256": "1a0fc24bc01f4ab42ab7d81af1fe28764b6d835e08b976e504d1e5deb2374729",
+      "vault": {
+        "id": "rs7tarlj",
+        "path": "releases/promptugal-showreel-vertical-v2.mp4",
+        "read_key": "987e6b8b2626724e5648bb8e6f400b287b8234de5da5b5b931934f89089283d2"
+      }
+    },
+    {
+      "name": "captions.en.vtt",
+      "url": "https://promptugal-showreel.video.cells.sovereignweb.site/drafts/vertical/captions.en.vtt"
+    }
+  ]
+}
