@@ -1,0 +1,14 @@
+{
+ "about": "The vertical cut for Instagram (Dinis, 2 Dec: the true vertical recut, not a framed 16:9). Overrides merged over timeline.json by tools/vertical.py; the edit, the sound and the subtitles are the approved v0.5.",
+ "top": {
+  "id": "promptugal-showreel-vertical",
+  "size": [1080, 1920],
+  "pip": {"big": [60, 300, 960, 540], "small": [540, 250, 480, 270], "move": 0.6}
+ },
+ "shots": {
+  "s02-farmer": {"windowRect": [60, 250, 960, 540]},
+  "s05-farmwoman": {"windowRect": [60, 250, 960, 540]},
+  "s10-fisherman": {"windowRect": [60, 250, 960, 540]},
+  "s14-harvester": {"windowRect": [60, 250, 960, 540]}
+ }
+}

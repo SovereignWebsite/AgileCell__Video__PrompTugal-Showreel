@@ -17,13 +17,15 @@ const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k);
 const flag = (k) => { const i = args.indexOf(k); if (i < 0) return false; args.splice(i, 1); return true; };
 const stillsArg = (() => { const i = args.indexOf('--stills'); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v.split(',').map(Number); })();
 const fps = opt('--fps', 30), from = opt('--from', 0), to = opt('--to', Infinity), scale = opt('--scale', 1), draft = flag('--draft'), silent = flag('--silent'), audioOnly = flag('--audio-only');
-const TL = JSON.parse(readFileSync(join(here, 'timeline.json'), 'utf8'));
+const tlArg = (() => { const i = args.indexOf('--timeline'); if (i < 0) return 'timeline.json'; const v = args[i + 1]; args.splice(i, 2); return v; })();
+const TL = JSON.parse(readFileSync(join(here, tlArg), 'utf8'));
+const [SW, SH] = TL.size || [1920, 1080], TLQ = tlArg === 'timeline.json' ? '' : `&tl=${tlArg}`;
 mkdirSync('/home/user/media/renders', { recursive: true });
 const out = resolve(args[0] || `/home/user/media/renders/${TL.id}-${TL.version}${draft ? '-draft' : ''}.mp4`);
 let total = 0; for (const s of TL.shots) total = Math.max(total, (s.at ?? total) + s.dur);
 total = TL.duration || total;
 const t0 = Math.max(0, from), t1 = Math.min(total, to), n0 = Math.round(t0 * fps), n1 = Math.round(t1 * fps), dur = (n1 - n0) / fps;
-const W = Math.round(1920 * scale / 2) * 2, H = Math.round(1080 * scale / 2) * 2;
+const W = Math.round(SW * scale / 2) * 2, H = Math.round(SH * scale / 2) * 2;
 
 // a tiny static server for production/ (media is a symlink to the working-media folder)
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
@@ -79,19 +81,19 @@ const clock = Date.now();
 if (stillsArg) { // review stills: node production/render.mjs <dir> --stills 1,7.5,30  (PNG per time, no film)
   const dir = resolve(args[0] || '/home/user/media/stills'); mkdirSync(dir, { recursive: true }); ff.kill();
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--force-color-profile=srgb'] });
-  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => { if (r.status() >= 400) errs.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}`); });
-  await p.goto(`http://127.0.0.1:${port}/reel/index.html?t=${stillsArg[0]}`); await p.waitForSelector('[data-reel][data-ready]', { timeout: 180000 });
-  for (const t of stillsArg) { await p.evaluate((x) => window.render(x), t); await p.screenshot({ path: join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`), clip: { x: 0, y: 0, width: 1920, height: 1080 } }); }
+  const p = await b.newPage({ viewport: { width: SW, height: SH } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => { if (r.status() >= 400) errs.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}`); });
+  await p.goto(`http://127.0.0.1:${port}/reel/index.html?t=${stillsArg[0]}${TLQ}`); await p.waitForSelector('[data-reel][data-ready]', { timeout: 180000 });
+  for (const t of stillsArg) { await p.evaluate((x) => window.render(x), t); await p.screenshot({ path: join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`), clip: { x: 0, y: 0, width: SW, height: SH } }); }
   await b.close(); server.close(); console.log(`stills in ${dir}; page errors: ${JSON.stringify(errs.slice(0, 5))}`); process.exit(errs.length ? 1 : 0);
 }
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--force-color-profile=srgb', '--font-render-hinting=none'] });
-const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }); const errs = [];
+const p = await b.newPage({ viewport: { width: SW, height: SH }, deviceScaleFactor: 1 }); const errs = [];
 p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => { if (r.status() >= 400) errs.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}`); });
-await p.goto(`http://127.0.0.1:${port}/reel/index.html?t=${t0}`); await p.waitForSelector('[data-reel][data-ready]', { timeout: 180000 });
+await p.goto(`http://127.0.0.1:${port}/reel/index.html?t=${t0}${TLQ}`); await p.waitForSelector('[data-reel][data-ready]', { timeout: 180000 });
 try {
   for (let n = n0; n < n1; n++) {
     await p.evaluate((t) => window.render(t), n / fps);
-    await put(await p.screenshot({ type: 'jpeg', quality: draft ? 85 : 95, clip: { x: 0, y: 0, width: 1920, height: 1080 } }));
+    await put(await p.screenshot({ type: 'jpeg', quality: draft ? 85 : 95, clip: { x: 0, y: 0, width: SW, height: SH } }));
     if ((n - n0) % (fps * 5) === 0) process.stdout.write(`${(n / fps).toFixed(0)}s `);
   }
 } finally { ff.stdin.end(); await b.close(); server.close(); }
