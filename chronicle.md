@@ -71,3 +71,6 @@ b.showreel.shorts: Shorts captions English only, lit word by word (Dinis); AWS v
 
 ## 2 Dec, about 13:30 UTC: four Shorts approved
 Dinis approved four Shorts for publishing today, about an hour apart, through b.social: AWS (v2), Alcoutim, Olhão, the cash machine ("local" no longer clipped). Finals sealed to b.social: Alcoutim 0ed48a3f...bea4 (transfer 8c91d95ca030), Olhão 90451b61...f296 (cbfe27c0748b), cash machine 397aac78...40ea (02f73c30372d). Monchique has the new tablet end gag Dinis picked, waiting for his review. Dinis asked b.social for the vertical showreel first (master rendering now), then the Shorts one per hour.
+
+## 2 Dec, 13:30 UTC: the vertical master
+Dinis: "render the vertical master for instagram, that one is perfect". Rendered in 14.8 min: 87.83 s, 1080x1920, 30 fps, -14.5 LUFS, -2.5 dBTP, PSNR 44 dB against the approved draft, metadata stripped. In the vault rs7tarlj (releases/promptugal-showreel-vertical-v1.mp4, sha256 48f4599d...1868) and sent to b.social as SG/Send transfer 454242c15a6f, the link sealed to its key. Record: releases/vertical-v1.json. b.social posts it first, then the four Shorts an hour apart.

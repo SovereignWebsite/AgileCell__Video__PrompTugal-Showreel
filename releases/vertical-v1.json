@@ -1,0 +1,20 @@
+{
+  "title": "vertical v1: the PrompTugal.news showreel for Instagram (87.8 s, 9:16)",
+  "notes": "The vertical cut of the approved showreel: the same edit, voices, music and subtitles as video-v1, every scene laid out again for 1080x1920. 30 fps, H.264 crf 17, AAC, -14.5 LUFS, -2.5 dBTP, metadata stripped. English subtitles burned in (64 px bold, bottom band); the AI label on every frame. Approved by Dinis Cruz on 2 Dec 2026 ('render the vertical master for instagram, that one is perfect'). Channel: Instagram (Reel), through b.social, on his yes. Post draft: production/post/caption-vertical-v1.md.",
+  "files": [
+    {
+      "name": "promptugal-showreel-vertical-v1.mp4",
+      "size": 90425402,
+      "sha256": "48f4599d255a44a4b995db71013371079f0c0d545ea6c61dddd4e71160e21868",
+      "vault": {
+        "id": "rs7tarlj",
+        "path": "releases/promptugal-showreel-vertical-v1.mp4",
+        "read_key": "987e6b8b2626724e5648bb8e6f400b287b8234de5da5b5b931934f89089283d2"
+      }
+    },
+    {
+      "name": "captions.en.vtt",
+      "url": "https://promptugal-showreel.video.cells.sovereignweb.site/drafts/vertical/captions.en.vtt"
+    }
+  ]
+}
