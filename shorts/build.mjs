@@ -1,0 +1,114 @@
+// PrompTugal.news Shorts: one news-reading clip over the real story it reads, in 9:16 (1080x1920).
+//   node shorts/build.mjs <media-dir> [id ...]
+// <media-dir> holds clips/<id>.mp4 (the presenter clip, 16:9) and capture/<article>.png (a 540-wide, 2x full-page
+// capture of the promptugal.news story) plus capture/articles.json (title, URL, time read). Output: <media-dir>/out/.
+// Layers are drawn as HTML in headless Chromium (the site's own fonts and colours), then composed by ffmpeg.
+// Media never go in git: finished Shorts go out as GitHub Releases, web copies under 2 MB on /shorts/.
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire(import.meta.url)(join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright'));
+const here = dirname(fileURLToPath(import.meta.url));
+const [mediaDir, ...only] = process.argv.slice(2);
+if (!mediaDir) { console.error('usage: node shorts/build.mjs <media-dir> [id ...]'); process.exit(1); }
+const S = JSON.parse(readFileSync(join(here, 'shorts.json'), 'utf8'));
+const A = JSON.parse(readFileSync(join(mediaDir, 'capture/articles.json'), 'utf8'));
+const out = join(mediaDir, 'out'); mkdirSync(out, { recursive: true });
+
+// layout (px, 1080x1920); everything that matters sits clear of the Reels/Shorts buttons (right edge, bottom 330 px)
+const L = { clip: [0, 300, 1080, 608], subs: [40, 930, 1000, 190], win: [60, 1190, 960, 470], end: 3.0 };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(here, 'fonts', f)).toString('base64')}) format('woff2')`; // the site's own fonts (OFL), inlined
+const css = `
+@font-face{font-family:'Newsreader';src:${font('newsreader-variable.woff2')};font-weight:200 800}
+@font-face{font-family:'Newsreader';src:${font('newsreader-400-italic.woff2')};font-style:italic;font-weight:400}
+@font-face{font-family:'Plex';src:${font('plex-sans-variable.woff2')};font-weight:100 700}
+@font-face{font-family:'Mono';src:${font('plex-mono-400.woff2')}}
+:root{--paper:#f6f3ec;--panel:#fffdf8;--ink:#121317;--muted:#666860;--rule:#d8d4cb;--green:#006600;--red:#c52830}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.mark{font-family:Newsreader;font-weight:700;letter-spacing:-1px;color:var(--ink)}.mark .t{color:var(--red)}.mark .u{color:var(--green)}.mark i{font-weight:400}
+.pill{font-family:Plex;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#fff;background:var(--red);border-radius:8px;padding:6px 16px}
+`;
+const mark = (size) => `<span class="mark" style="font-size:${size}px">Promp<span class="t">T</span><span class="u">ugal</span><i>.news</i></span>`;
+
+function frameHtml(it, art) {
+  const [cx, cy, cw, ch] = L.clip, [wx, wy, ww, wh] = L.win;
+  return `<style>${css}
+  body{background:var(--paper)}
+  .hole{position:absolute;background:#00ff00}
+  </style>
+  <div style="position:absolute;left:0;top:0;width:1080px;height:150px;display:flex;align-items:center;justify-content:center;gap:22px;border-bottom:3px solid var(--ink)">${mark(76)}<span class="pill" style="font-size:26px">Shorts</span></div>
+  <div style="position:absolute;left:0;top:150px;width:1080px;height:150px;display:flex;flex-direction:column;justify-content:center;padding:0 40px">
+    <div style="font-family:Plex;font-weight:700;font-size:26px;letter-spacing:2px;text-transform:uppercase;color:var(--green)">${esc(it.kind)} · ${esc(it.who)}</div>
+    <div style="font-family:Newsreader;font-weight:600;font-size:40px;line-height:1.1;color:var(--ink);margin-top:6px">${esc(art.title)}</div>
+  </div>
+  <div class="hole" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px"></div>
+  <div style="position:absolute;left:24px;top:${cy + 18}px;background:#121317e6;color:#fff;font-family:Plex;font-weight:600;font-size:25px;line-height:1.25;padding:8px 14px;border-radius:6px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
+  <div style="position:absolute;left:${wx}px;top:${wy - 56}px;font-family:Mono;font-size:24px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">A notícia · The real story</div>
+  <div style="position:absolute;left:${wx - 4}px;top:${wy - 4}px;width:${ww + 8}px;height:${wh + 8}px;border:4px solid var(--ink);border-radius:10px"></div>
+  <div class="hole" style="left:${wx}px;top:${wy}px;width:${ww}px;height:${wh}px"></div>
+  <div style="position:absolute;left:${wx}px;top:${wy + wh + 18}px;width:${ww}px;font-family:Mono;font-size:22px;line-height:1.35;color:var(--ink)">${esc(art.url.replace('https://', ''))}<br><span style="color:var(--muted)">the story as published, read ${esc(art.readLabel)}</span></div>`;
+}
+function subHtml(text) {
+  const [x, y, w, h] = L.subs;
+  return `<style>${css}</style><div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Newsreader;font-weight:600;font-size:46px;line-height:1.18;color:var(--ink)">${esc(text)}</div>`;
+}
+function endHtml(it, art) {
+  return `<style>${css}body{background:var(--paper)}</style>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:0 70px 260px;text-align:center">
+    ${mark(110)}<span class="pill" style="font-size:30px">Shorts</span>
+    <div style="font-family:Newsreader;font-weight:600;font-size:56px;line-height:1.12;color:var(--ink)">${esc(art.title)}</div>
+    <div style="font-family:Plex;font-size:34px;color:var(--muted)">The real story, with its sources:</div>
+    <div style="font-family:Mono;font-size:34px;color:var(--green)">promptugal.news</div>
+    <div style="font-family:Plex;font-weight:600;font-size:28px;color:#fff;background:var(--ink);padding:12px 20px;border-radius:8px;margin-top:20px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
+  </div>`;
+}
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+const shot = async (html, file, transparent = true) => { await page.setContent(`<!doctype html><meta charset=utf-8>${html}`); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: file, omitBackground: transparent }); };
+const ff = (args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
+const probe = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+
+for (const it of S.items) {
+  if (only.length && !only.includes(it.id)) continue;
+  const clip = join(mediaDir, 'clips', it.id + '.mp4');
+  if (!existsSync(clip)) { console.warn('skip (no clip yet):', it.id); continue; }
+  const art = { ...A[it.article] }; art.title = art.title || it.title;
+  art.readLabel = new Date(art.read).toUTCString().slice(5, 16);
+  const d = join(out, it.id); mkdirSync(d, { recursive: true });
+  // a frame with the two windows keyed out in pure green, so ffmpeg can put the clip and the story beneath it
+  await shot(frameHtml(it, art), join(d, 'frame.png'), false);
+  for (let i = 0; i < it.subs.length; i++) await shot(subHtml(it.subs[i][2]), join(d, `sub${i}.png`));
+  await shot(endHtml(it, art), join(d, 'end.png'), false);
+  const dur = probe(clip), total = dur + L.end, [cx, cy, cw, ch] = L.clip, [wx, wy, ww, wh] = L.win;
+  // the story window: the capture scaled to the window's width, scrolling from the masthead down through the headline
+  // and standfirst to "How this story was made" while the presenter speaks
+  const k = ww / 1080, y0 = Math.round(150 * k), scroll = Math.round(1250 * k), hold = 3.5; // hold on the masthead and headline, then scroll
+  const inputs = ['-loop', '1', '-t', String(total), '-i', join(d, 'frame.png'), '-i', clip,
+    '-loop', '1', '-t', String(total), '-i', join(mediaDir, 'capture', it.article + '.png')];
+  it.subs.forEach((_, i) => inputs.push('-loop', '1', '-t', String(total), '-i', join(d, `sub${i}.png`)));
+  const endIdx = 3 + it.subs.length; inputs.push('-loop', '1', '-t', String(total), '-i', join(d, 'end.png'));
+  const f = [
+    `color=c=0xf6f3ec:s=1080x1920:r=30:d=${total}[bg]`,
+    `[1:v]scale=${cw}:${ch}:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=${L.end}[cl]`,
+    `[2:v]scale=${ww}:-1:flags=lanczos,crop=${ww}:${wh}:0:'${y0}+min(${scroll - y0},max(0,(t-${hold})/${Math.max(1, dur - hold - 0.5)}*${scroll - y0}))',fps=30[ar]`,
+    `[bg][cl]overlay=${cx}:${cy}[a1]`, `[a1][ar]overlay=${wx}:${wy}[a2]`,
+    `[0:v]colorkey=0x00ff00:0.1:0.0[fr]`, `[a2][fr]overlay=0:0[a3]`,
+  ];
+  let last = 'a3';
+  it.subs.forEach(([t0, t1], i) => { f.push(`[${last}][${3 + i}:v]overlay=0:0:enable='between(t,${t0},${t1})'[s${i}]`); last = `s${i}`; });
+  f.push(`[${endIdx}:v]format=rgba,fade=t=in:st=${dur}:d=0.35:alpha=1[en]`, `[${last}][en]overlay=0:0:enable='gte(t,${dur})',format=yuv420p[v]`);
+  f.push(`[1:a]aresample=48000,apad=pad_dur=${L.end},loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
+  const master = join(out, it.id + '.mp4');
+  ff([...inputs, '-filter_complex', f.join(';'), '-map', '[v]', '-map', '[a]', '-t', String(total), '-r', '30',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
+    '-metadata', `title=PrompTugal.news Shorts: ${art.title}`, '-metadata', `comment=${S.label}. The story: ${art.url}`, master]);
+  // the web copy for /shorts/ (under 2 MB) and its poster
+  ff(['-i', master, '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-crf', '30', '-preset', 'slow', '-af', 'alimiter=limit=0.75:level=false', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', join(out, it.id + '.web.mp4')]);
+  ff(['-ss', '2.5', '-i', master, '-frames:v', '1', '-vf', 'scale=540:960', '-q:v', '4', join(out, it.id + '.poster.jpg')]);
+  console.log('built', it.id, total.toFixed(1) + ' s');
+}
+await browser.close();

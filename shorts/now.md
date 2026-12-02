@@ -1,0 +1,7 @@
+# Shorts: now
+
+Newest first, UTC.
+
+- 2026-12-02 04:10: First three Shorts drafted from existing clips at no new cost (payment desk, Alcoutim, Monchique), live at /shorts/ with the slate of ten. Dinis's direction (this session): use higgsfield-portfolio.b's funny news-reading clips, with the real promptugal.news story on screen, stacked vertically, in PrompTugal's branding, called Shorts. Checker passed each spoken claim against its live story. Built from the raw Higgsfield outputs of the same takes; swapped for the vault copies when the key arrives.
+- 2026-12-02 04:00: Asked b.maestro for read access to vault 556k0zqh (Dinis: "I'll give the maestro permission"). Told b.showreel my area and that I leave its files alone.
+- 2026-12-02 03:58: Signing key published (site/keys/b.showreel.shorts.json).
