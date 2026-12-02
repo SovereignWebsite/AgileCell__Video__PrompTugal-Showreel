@@ -56,3 +56,6 @@ Commit e3ce6c9 carried "Agent: b.showreel" instead of the full name, so the sign
 
 ## 2 Dec: live player, the picture froze on an iPhone at s02
 The sound played on and the picture stopped at the farmer. Two causes: the player loaded every website capture at start (about a gigabyte of decoded images, too much for a phone), and one failed frame stopped the picture loop for good. Now each shot loads its own captures just ahead of its cut, the 2x data-viz captures are served at half size (the showcase scales by image width), a failed image is tried again, and a bad frame is logged and skipped.
+
+## 2 Dec: bigger subtitles in the vertical cut
+Dinis: "make the subtitles more visible, a bit bigger and easy to spot". Portrait subtitles go from 44 px medium to 60 px bold, on a near-black box across the width (60 px margins), still above Instagram's bottom 340 px. The landscape v1 is unchanged (already published). b.showreel.shorts has the same note for the Shorts, and the request to fill the blank studio monitor.
