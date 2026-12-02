@@ -262,7 +262,7 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
       if (t > 4.88) for (const b of BEATS) { const k = (t - b) / 0.9; if (k < 0 || k > 1 || b < 4.8) continue; for (const p of places) { const q = px(p.X, p.Y); g2.strokeStyle = css(C.green, 0.28 * (1 - k)); g2.lineWidth = 1.6; g2.beginPath(); g2.arc(q[0], q[1], 6 + 14 * outCubic(k), 0, 7); g2.stroke(); } }
 
       // one wordmark, one continuous move: night first screen (top left, smaller) to the dawn title; paper to ink with the sky
-      { const mm = smooth((t - 1.75) / 0.98), cc = smooth((t - 2.0) / 0.35), push = smooth((t - 2.73) / 4.31);
+      { const mm = smooth((t - 1.75) / 0.98), cc = smooth((t - 2.05) / 0.25), push = smooth((t - 2.73) / 4.31);
         const ink = css(mixc(C.paper, C.ink, cc)), sub = css(mixc(hex('#d9d4c6'), hex('#666860'), cc));
         wm.style.transform = `translate(150px, ${lerp(236, 410, mm).toFixed(2)}px) scale(${lerp(0.803, 1, mm).toFixed(4)})`;
         wmA.style.color = wmB.style.color = ink; wmDot.style.color = css(mixc(hex('#4fbf4f'), C.green, cc));

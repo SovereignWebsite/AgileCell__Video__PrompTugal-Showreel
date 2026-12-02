@@ -382,22 +382,28 @@
    "id": "s05-farmwoman",
    "at": 24.323,
    "dur": 4.316,
-   "scene": "clip",
+   "scene": "weather-pt",
    "params": {
     "clip": "media/clips/line-b-farmwoman",
-    "fps": 24,
-    "clipAt": 24.4,
-    "who": "A lavradora",
-    "role": "the farm woman",
-    "place": "Barrocal farmhouse",
-    "push": 0.04,
-    "framed": true,
-    "nframes": 176
+    "data": "data-weather-snapshot.json",
+    "region": [
+     880,
+     70,
+     944,
+     800
+    ]
    },
    "in": {
     "kind": "glide",
     "d": 0.5
-   }
+   },
+   "windowRect": [
+    96,
+    196,
+    720,
+    405
+   ],
+   "notes": "Dinis: she sits in the window on the left; on the right the 3D Portugal weather map with real temperatures (IPMA via weather.promptugal.news, readings of 1 Dec 2026, 17:00 UTC, dated on screen)."
   },
   {
    "id": "s06-weather-map",
@@ -431,27 +437,9 @@
    }
   },
   {
-   "id": "s08-farmwoman",
-   "at": 35.121,
-   "dur": 2.162,
-   "scene": "clip",
-   "params": {
-    "clip": "media/clips/line-c-farmwoman",
-    "fps": 24,
-    "clipAt": 32.96,
-    "push": 0.03,
-    "framed": true,
-    "nframes": 121
-   },
-   "in": {
-    "kind": "glide",
-    "d": 0.5
-   }
-  },
-  {
    "id": "s09-no-warning",
-   "at": 37.283,
-   "dur": 2.158,
+   "at": 35.121,
+   "dur": 4.32,
    "scene": "page",
    "params": {
     "shot": "media/capture/weather-home.full.png",
@@ -459,7 +447,7 @@
     "highlight": "no-warning"
    },
    "stamp": true,
-   "notes": "Music up. The live line: No warning is not the same as no risk.",
+   "notes": "She says 'And no warning does not mean no risk' over the live line (Dinis: no hand-brake back to her big shot).",
    "in": {
     "kind": "glide",
     "d": 0.5

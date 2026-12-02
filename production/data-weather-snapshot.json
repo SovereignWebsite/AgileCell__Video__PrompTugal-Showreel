@@ -1,0 +1,204 @@
+{
+ "source": "weather.promptugal.news/places/<place>/ (\"Now\", IPMA observations)",
+ "read_at": "2026-12-02T02:55Z",
+ "places": [
+  {
+   "id": "aveiro",
+   "name": "Aveiro",
+   "at": [
+    -8.645,
+    40.641
+   ],
+   "temp_c": 15.0,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/aveiro/"
+  },
+  {
+   "id": "beja",
+   "name": "Beja",
+   "at": [
+    -7.865,
+    38.015
+   ],
+   "temp_c": 14.6,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/beja/"
+  },
+  {
+   "id": "braga",
+   "name": "Braga",
+   "at": [
+    -8.426,
+    41.545
+   ],
+   "temp_c": 14.0,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/braga/"
+  },
+  {
+   "id": "braganca",
+   "name": "Bragança",
+   "at": [
+    -6.757,
+    41.806
+   ],
+   "temp_c": 6.9,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/braganca/"
+  },
+  {
+   "id": "castelo-branco",
+   "name": "Castelo Branco",
+   "at": [
+    -7.491,
+    39.822
+   ],
+   "temp_c": 9.4,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/castelo-branco/"
+  },
+  {
+   "id": "coimbra",
+   "name": "Coimbra",
+   "at": [
+    -8.429,
+    40.203
+   ],
+   "temp_c": 13.7,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/coimbra/"
+  },
+  {
+   "id": "evora",
+   "name": "Évora",
+   "at": [
+    -7.909,
+    38.571
+   ],
+   "temp_c": 14.9,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/evora/"
+  },
+  {
+   "id": "guarda",
+   "name": "Guarda",
+   "at": [
+    -7.268,
+    40.537
+   ],
+   "temp_c": 5.0,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/guarda/"
+  },
+  {
+   "id": "leiria",
+   "name": "Leiria",
+   "at": [
+    -8.807,
+    39.744
+   ],
+   "temp_c": 12.1,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/leiria/"
+  },
+  {
+   "id": "lisboa",
+   "name": "Lisboa",
+   "at": [
+    -9.139,
+    38.722
+   ],
+   "temp_c": 12.8,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/lisboa/"
+  },
+  {
+   "id": "portalegre",
+   "name": "Portalegre",
+   "at": [
+    -7.431,
+    39.297
+   ],
+   "temp_c": 10.5,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/portalegre/"
+  },
+  {
+   "id": "porto",
+   "name": "Porto",
+   "at": [
+    -8.611,
+    41.15
+   ],
+   "temp_c": 14.8,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/porto/"
+  },
+  {
+   "id": "santarem",
+   "name": "Santarém",
+   "at": [
+    -8.686,
+    39.236
+   ],
+   "temp_c": 12.4,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/santarem/"
+  },
+  {
+   "id": "setubal",
+   "name": "Setúbal",
+   "at": [
+    -8.891,
+    38.524
+   ],
+   "temp_c": 15.2,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/setubal/"
+  },
+  {
+   "id": "viana-do-castelo",
+   "name": "Viana do Castelo",
+   "at": [
+    -8.834,
+    41.693
+   ],
+   "temp_c": 15.0,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/viana-do-castelo/"
+  },
+  {
+   "id": "vila-real",
+   "name": "Vila Real",
+   "at": [
+    -7.744,
+    41.3
+   ],
+   "temp_c": 9.5,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/vila-real/"
+  },
+  {
+   "id": "viseu",
+   "name": "Viseu",
+   "at": [
+    -7.914,
+    40.661
+   ],
+   "temp_c": 13.2,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/viseu/"
+  },
+  {
+   "id": "faro",
+   "name": "Faro",
+   "at": [
+    -7.935,
+    37.019
+   ],
+   "temp_c": 17.2,
+   "reading": "1 Dec 2026, 17:00 UTC",
+   "url": "https://weather.promptugal.news/places/faro/"
+  }
+ ]
+}

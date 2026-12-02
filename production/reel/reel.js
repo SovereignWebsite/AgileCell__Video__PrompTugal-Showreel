@@ -120,10 +120,13 @@ async function presenter(t, top) {
   // size: big (1) on a presenter shot, small (0) over a website shot; it moves over MOVE seconds after a cut
   const i = shots.indexOf(top), prev = i > 0 ? source(shots[i - 1], top.at - 0.001) : null, x = Math.min(1, Math.max(0, (t - top.at) / MOVE)), e = x * x * (3 - 2 * x);
   let k = src.big, op = 1;
-  if (prev && prev.big !== src.big && !src.own) k = prev.big + (src.big - prev.big) * e;
+  // where the window sits: a shot may place it (windowRect); otherwise big on a presenter's shot, small over a website shot
+  const rectOf = (sh, sr) => sh?.windowRect || (sr.big >= 1 ? BIG : SMALL);
+  const cr = src.own ? null : rectOf(top, src), pr = prev && !src.own ? rectOf(shots[i - 1], prev) : null;
   if (!prev && i > 0) op = e; // appears: fade in
   if (!src.big) { const v = VOICES.find((y) => y.frames === src.frames && t >= y.speech[0] - 0.3); if (v) { const f = Math.min((t - (v.speech[0] - 0.3)) / 0.3, ((v.speech[1] + 0.4) - t) / 0.3, 1); if (prev?.frames !== src.frames) op = Math.min(op, f * f * (3 - 2 * f)); else op = Math.min(op, Math.min(1, ((v.speech[1] + 0.4) - t) / 0.3)); } }
-  const r = SMALL.map((a, j) => a + (BIG[j] - a) * k);
+  const r = src.own ? SMALL.map((a, j) => a + (BIG[j] - a) * k) : pr && pr.join() !== cr.join() ? pr.map((a, j) => a + (cr[j] - a) * e) : cr;
+  k = (r[2] - SMALL[2]) / (BIG[2] - SMALL[2]); // the tag scales with the window
   pip.hidden = false; pip.style.opacity = op; pip.style.transform = `translate(${r[0]}px, ${r[1]}px)`; pip.style.width = `${r[2]}px`; pip.style.height = `${r[3]}px`;
   const fs = 28 + 20 * k; pipWho.style.fontSize = `${fs}px`; pipRole.style.fontSize = `${19 + 9 * k}px`; pipTag.style.padding = `${8 + 8 * k}px ${14 + 14 * k}px ${9 + 9 * k}px`;
   pipWho.textContent = src.who?.[0] || ''; pipRole.textContent = src.who?.[1] || ''; pipTag.hidden = !src.who;
