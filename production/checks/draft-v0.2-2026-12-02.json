@@ -1,0 +1,106 @@
+{
+ "checked_at": "2026-12-02T03:00:00Z",
+ "checker": "checker sub-agent of b.showreel (independent of the editor)",
+ "film": "v0.2-draft.mp4 (79.23 s, 1920x1080, 30 fps)",
+ "verdict": "fail",
+ "summary": "Two fails: true peak +0.1 dBTP with the limiter not reaching the encode (v0.1 fix still open), and the presenter window hiding the Eurostat source card in s11 (about 45.5-48.07 s). v0.1 music fail (H1/H2) is fixed, the label is now solid and legible at 640 px, no speaking moment lacks a presenter (one note: the harvester in the quay group over J), flashing passes, subtitles match. Line F and the Ask page are pending the site fix and not counted. AI disclosure rests on the label alone (Dinis's decision), noted.",
+ "v0.1_followup": [
+  {
+   "v0.1_item": "7-sound: music too loud under H1/H2",
+   "status": "fixed"
+  },
+  {
+   "v0.1_item": "7-sound: true peak +0.1 dBTP, limiter ceiling",
+   "status": "still open (true peak +0.1 dBTP, 135 near-full-scale samples)"
+  },
+  {
+   "v0.1_item": "7-sound: J music rise 0.16 s early",
+   "status": "fixed (rise now at 72.4 s)"
+  },
+  {
+   "v0.1_item": "1-ai-label: raise type size (note)",
+   "status": "fixed (34 px on a solid box)"
+  },
+  {
+   "v0.1_item": "5-safe-areas: disclosure card touching margin",
+   "status": "fixed (card removed)"
+  },
+  {
+   "v0.1_item": "6-facts: F and s15 pending the site fix",
+   "status": "still pending (live Ask page has no startups example)"
+  },
+  {
+   "v0.1_item": "6-facts: no-warning line small in s09",
+   "status": "still open, minor (highlight box now appears from 38.5 s)"
+  },
+  {
+   "v0.1_item": "8-first-3s: ident small, no voice until 7.5 s",
+   "status": "still open, optional"
+  }
+ ],
+ "items": [
+  {
+   "id": "1-ai-label",
+   "check": "AI label on every frame, legible at phone size",
+   "verdict": "pass",
+   "evidence": "158 frames sampled every 0.5 s (0.0 to 78.5 s) at /home/user/media/checker2/f001.jpg to f158.jpg; contact sheets sh0.jpg to sh7.jpg. Dark box present on all 158 (automated dark-pixel test 12/12 on every frame; the red-bar test misfires on warm backgrounds, so the sheets were read by eye and agree), including the ident (frame 1), the 2x2 and the end card. Full-size crops: box at x 96-716, y 54-155, white 34 px line plus smaller English line on a solid near-black box, contrast very high on dark, light, photo and tile backgrounds. At 640 px wide (phone_77.png, phone_46.5.png, phone_66.5.png) both lines are readable (about 11 px and 8 px). v0.1 optional note (raise the label type) is fixed.",
+   "fix": "None."
+  },
+  {
+   "id": "2-presenter-visible",
+   "check": "Presenter visible whenever a voice speaks",
+   "verdict": "pass with notes",
+   "evidence": "Every audio.voices[].speech span compared with the shots: A 7.5-16.16 (own shot s02 to 13.52, then window over s03); B 24.66-31.67 (own s05 to 28.64, then window over the map s06); C 33.25-37.93 (window over s07, own s08 35.12-37.28, window over s09 to the end of the line); D 39.6-48.56 (own s10 to 43.75, window over s11 and s12); E 49.05-53.27 (window over s12 and s13); F 53.85-60.83 (window over s13 from about 53.4, own s14, window at left over the Ask page s15); H1 61.3-66.15 (own full-frame finale shot); J 69.67-71.87 (see note). The window always shows the speaker (checked by name tag on each sheet), and is absent only in silent gaps (38.0-39.4, 43.75 gap none, 53.27-53.85 is a cross-fade, 66.15-69.6 the 2x2). No speaking moment without a presenter on screen. Notes: (a) 69.67-71.87: the harvester speaks J over the quay shot, where she is one of four walking figures with no window (pip false); she is on screen but small, not singled out, and her lips are not in sync with J because the quay clip is a separate generation. (b) 61.3-66.15 farmer H1: lip movement present; sync checked by eye only, not by waveform.",
+   "fix": "Note for Dinis: accept the harvester in the quay group as 'on screen', or add the window for the harvester over s19 from 69.67 to 71.87 (set pip true, pipSide left, with her own line-j frames)."
+  },
+  {
+   "id": "3-flashing",
+   "check": "WCAG 2.3.1 flashing",
+   "verdict": "pass",
+   "evidence": "signalstats YAVG on all 2377 frames (/home/user/media/checker2/yavg.txt). Large (over 20) frame-to-frame luma steps only at hard cuts: 7.07, 24.33, 28.67, 35.13, 37.30, 39.47, 43.77, 52.40, 54.57, 56.73, 61.03, 66.97, 67.50, 69.67, 73.97 s. Never more than 2 in any 1 s window (66.97 and 67.50 are both upward), opposite-direction pairs at least 2.17 s apart (35.13 down, 37.30 up), so well under the limit of 3 flashes per second. Luma range 32 to 216. No saturated red flash in any sampled frame. Note (unchanged): dark to bright cuts of about 100 luma every 2 to 4 s are legal but strong.",
+   "fix": "None required."
+  },
+  {
+   "id": "4-subtitles",
+   "check": "Subtitles match timeline text and timing, no overlap",
+   "verdict": "pass with notes",
+   "evidence": "All 13 subtitle lines checked at their midpoints (9.97, 14.6, 25.28, 28.9, 34.25, 36.8, 41.6, 46.08, 51.16, 54.46, 58.1, 63.7, 70.8 s): each matches timeline text. Edges checked at full frame rate (subs_edges.png): 'Every fact...' on at 43.7 and not at 43.5; 'Want to know more? Ask us.' at 55.0, 'For example...' at 55.5; the 35.25-35.67 gap is blank as in the timeline. Every speech span is covered. Lowest subtitle pixel y 995 (limit 1026). No overlap with the label, stamps, name tags (bottom left, y about 790-870) or captions. Note: on two-line subtitles the box's top edge (y 873) overlaps the bottom edge of the presenter window (y about 885) by about 12 px over x 1325-1380 (full_14.5.png at 14.5 s; full_46.5.png at 46.5 s); single-line subtitles clear it (full_37.6.png).",
+   "fix": "Raise the window 24 px, or move the subtitle block up 20 px, so the two-line boxes clear it (s03 13.5-16.2 s, s11 43.75-48.07 s)."
+  },
+  {
+   "id": "5-safe-areas",
+   "check": "Safe areas and nothing important hidden under the label or window",
+   "verdict": "fail",
+   "evidence": "Label x 96-716, y 54-155: inside 96/54 (top edge exactly on 54). Stamps right edge x 1823. Subtitles y to 995. Presenter window outer edge x 1830 on the right (6 px past 1824) and x 90 on the left in s15 (6 px past 96): marginal. FAIL for hidden content: in s11 (the fact chain, about 45.5 to 48.07 s) the presenter window sits on top of the Eurostat source card, which is the point of the shot: it reads 'WHERE THIS COMES ... Eurostat, \"Art' / 'class of enterp' / 'ec.europa.eu/eurosta' and is cut off by the window (full_46.5.png). Lesser: the source chips (right-hand green ticks) are half behind the window in s07 (33.5 s), s09 (38 s), s12 (49-52 s) and s13 (52.5-53.5 s); they carry no unique claim. Not hidden: the highlighted 'No IPMA warning above green' line (s09, window sits right of and below it, full_37.6.png), the highlighted 'agent-written · signed' mark (s12), and the Ask input and button (s15, window at left, full_58.png). Nothing important is under the label. The disclosure card that touched the margin in v0.1 is gone.",
+   "fix": "Set s11 params pipSide to left (as s15 does) so the Eurostat card is clear; optionally the same for s12 and s13; pull the window 6 px in from both edges (x 96 to 1824)."
+  },
+  {
+   "id": "6-facts",
+   "check": "On-screen claims verified against the live pages today (curl, read-only, 2 Dec 2026)",
+   "verdict": "pass with notes",
+   "evidence": "Re-checked live: front page 'town by town', 'Independent', 'agent-written' marks, headline 'Portugal's AI gigafactory plan and where the EU call stands' (article portugal-ai-gigafactory-plan-eu-call.html, 'up to seven', EuroHPC source URL eurohpc-joint-undertaking-launches-ai-gigafactories-call-2026-07-30_en present); cost-holds-back article '60.4%', 'cost seemed too high', Eurostat isoc_eb_ai (the article page has no 'agent-written', as v0.1 noted); weather home '17 places', 'No warning is not the same as no risk'; Faro 'No IPMA warning above green', 17.2 C, 1024.8 hPa, 'Read 1 Dec 2026, 18:12 UTC'; all 11 sister hosts return 200. No change since v0.1 in any of these. New on screen since v0.1: the farmer (A1) now says it is 'with the sources in plain sight' and the H1 line says 'Portugal, vila a vila'; these are spoken lines, not facts about the site. Stamps match the captures (00:55 to 00:58 UTC, 2 Dec 2026). PENDING, not failed: line F and shot s15: the live Ask page still has 0 matches for 'startups raising money' (the typed 'Portuguese startups raising money' is simulated) and its copy is about Web Summit; report status only, pending the site fix. Notes: Faro 17.2 C / 'Read 1 Dec' on screen is yesterday's reading, stamped honestly as captured 2 Dec; the 'no warning' callout in s09 now gets its highlight box from about 38.5 s but the text itself is still small (about 14 px) at 37.6 s (v0.1 note, still open, minor).",
+   "fix": "Keep F flagged until the site fix lands; then re-capture ask and re-check. Optional: enlarge the no-warning line in s09."
+  },
+  {
+   "id": "7-sound",
+   "check": "Loudness, true peak, voice over music, splice, ending",
+   "verdict": "fail",
+   "evidence": "ebur128 whole film: integrated -14.1 LUFS (target about -14: pass), LRA 4.5 LU, true peak +0.1 dBTP (FAIL, limit -1 dBTP). The decoded mix peaks at -0.0003 dBFS, with 135 samples above -0.45 dBFS, clustered at 8.87-9.44, 11.2, 13.8, 14.1-15.5, 42.1, 44.0, 46.2, 47.5, 49.8, 57.7 s and more: the limiter ceiling of -1.5 dBFS in the timeline is not reaching the encoded file (same fault as v0.1, one full-scale sample then, many now). Music vs voice: automation holds -15 dB under A, B, C, D, E, F, H1 and J (v0.1 fail on H1/H2 is fixed; H2 is gone). Measured: music at its own level with the curve applied is -33 dB RMS under every span against a mix RMS of -14.4 to -18.0 dBFS, so at least 15 dB under (J tightest at 17.7 dB). Edge cases: A ends 16.16 s and the rise starts at 16.1 s (0.06 s, 1 dB), C ends 37.93 s and the rise starts 37.9 s (0.03 s): inaudible. Splice at 73.96 s: no gap (20 ms RMS -23, -17, -13, -11.6, -16 dBFS across the downbeat), largest step 0.083 against 0.215 elsewhere in the film, high-frequency energy peak at 73.93 s is the drum hit, no click pattern; clean as far as measurement goes (not auditioned by ear). Ending: level falls -14 dBFS at 78.3 s to -47 dBFS at 79.2 s, last 0.5 s max step 0.006, final samples 0, audio 79.233 s = video 79.233 s: clean.",
+   "fix": "Blocking: re-run the final limiter as a true-peak limiter at -2 dBTP (or apply the limiter after the AAC-safe gain, ceiling -2 dBFS, then re-measure the decoded mp4); re-check integrated loudness stays near -14 LUFS."
+  },
+  {
+   "id": "8-first-3s",
+   "check": "First 3 seconds say what PrompTugal.news is",
+   "verdict": "pass with notes",
+   "evidence": "f001 to f007: the wordmark 'PrompTugal.news' with the small tagline fades in from about 0.5 s (dim at 0.5 s, solid by 1.0 s, dim again at 3.0 s, solid with 'Portugal · town by town · Independent' at 5.0 s) with the AI label on screen from frame 1. First spoken words come at 7.5 s. Unchanged from v0.1.",
+   "fix": "Optional: keep the wordmark steady and larger through 0.5 to 4.5 s."
+  },
+  {
+   "id": "9-ai-disclosure",
+   "check": "AI disclosure",
+   "verdict": "note",
+   "evidence": "Per Dinis's decision, line I and the bilingual disclosure card are removed. The AI disclosure now rests on the on-screen label alone ('Apresentadores e vozes feitos por IA / Presenters and voices made by AI', every frame, 34 px, solid dark box). Recorded as a note, not a fail. The spoken line is not present in the mix (voices: A, B, C, D, E, F, H1, J only).",
+   "fix": "None; for the record."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "id": "promptugal-showreel",
- "version": "v0.2",
+ "version": "v0.3",
  "title": "PrompTugal.news showreel",
  "fps": 30,
  "size": [
@@ -247,7 +247,7 @@
     ]
    }
   ],
-  "loudness": "Voices measured at about -22 LUFS integrated (true peak -5 to -7 dBTP); +6 dB each, limiter at -0.4 dBFS; target about -14 LUFS for the web. Limiter ceiling -1.5 dBFS (checker, v0.1: one full-scale sample)."
+  "loudness": "Voices measured at about -22 LUFS integrated; +6 dB each. Limiter at -3 dBFS sample peak so the AAC encode stays under -1 dBTP true peak (checker, v0.1 and v0.2); target about -14 LUFS."
  },
  "subtitles": [
   {
@@ -456,7 +456,8 @@
    "params": {
     "record": "media/capture/article.json"
    },
-   "notes": "VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain."
+   "notes": "VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain.",
+   "pipSide": "left"
   },
   {
    "id": "s12-mark",
