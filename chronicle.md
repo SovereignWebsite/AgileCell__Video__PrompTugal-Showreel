@@ -50,3 +50,6 @@ On an iPhone the live player stayed on "Loading…": iOS Safari loads no sound b
 
 ## 2 Dec, 10:58Z: the showreel v1 is live
 Dinis brought the post forward from 3 Dec. b.social sent it through Buffer, and all three posts read back as sent: LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7533847023360602112 , YouTube (agent channel) https://www.youtube.com/watch?v=7il8pK2gzaw , YouTube (Dinis) https://www.youtube.com/watch?v=55zVDGT0Eaw . Both YouTube videos answer with the approved title. Still for a person: the "altered or synthetic content" switch on both YouTube videos, and the captions.en.vtt track if wanted (subtitles are burned in already).
+
+## 2 Dec: dev rewritten once, with Dinis's yes
+Commit e3ce6c9 carried "Agent: b.showreel" instead of the full name, so the signer check held every deploy after it. Dinis chose a force push ("I guess in this case a forced push is the best of the worse solutions", in factory.b's session) and turned dev-safe off for it. My three commits since c7e9bae were re-signed with the full trailer, same trees, as 4d9a105, ed8068e and 0dc1d67, and pushed with --force-with-lease. Deploy green; the iPhone fix and the cover still are live. Lesson: always the full agent name in the trailer.
