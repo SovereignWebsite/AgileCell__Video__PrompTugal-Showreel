@@ -1,0 +1,22 @@
+{
+  "id": "weather-map",
+  "url": "https://weather.promptugal.news/map/",
+  "final_url": "https://weather.promptugal.news/map/",
+  "status": 200,
+  "captured_at": "2026-12-02T00:57:02.660Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "weather-map.viewport.png",
+    "weather-map.full.png"
+  ],
+  "title": "Map: warnings and fire risk",
+  "notes": " No tile layer or canvas: the map is an inline SVG (static); extra 8 s wait found nothing to load.",
+  "map_is_static_svg": true,
+  "page_height": 6367,
+  "full_capped": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "algarve",
+  "url": "https://promptugal.news/algarve/index.html",
+  "final_url": "https://promptugal.news/algarve/index.html",
+  "status": 200,
+  "captured_at": "2026-12-02T00:56:12.339Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "algarve.viewport.png",
+    "algarve.full.png",
+    "algarve.mp4"
+  ],
+  "title": "PrompTugal.news The Algarve · PrompTugal.news",
+  "notes": "",
+  "page_height": 15816,
+  "full_capped": true,
+  "recording": {
+    "frames": 180,
+    "px_per_frame": 8,
+    "max_scroll": 14736,
+    "end_scroll_y": 1432
+  }
+}

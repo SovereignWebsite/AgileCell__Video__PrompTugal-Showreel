@@ -1,0 +1,18 @@
+{
+  "id": "sister-library",
+  "url": "https://library.promptugal.news/",
+  "final_url": "https://library.promptugal.news/",
+  "status": 200,
+  "captured_at": "2026-12-02T01:00:40.315Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "sister-library.viewport.png"
+  ],
+  "title": "PrompTugal.news Library",
+  "notes": ""
+}

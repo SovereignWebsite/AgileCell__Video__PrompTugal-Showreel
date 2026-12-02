@@ -1,0 +1,35 @@
+{
+  "id": "brief",
+  "url": "https://promptugal.news/brief/",
+  "final_url": "https://promptugal.news/brief/",
+  "status": 200,
+  "captured_at": "2026-12-02T00:58:19.215Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "brief.viewport.png",
+    "brief.full.png",
+    "brief.mp4"
+  ],
+  "title": "The brief: how this newsroom is meant to work · PrompTugal.news",
+  "notes": "No page shows 'Today's brief'; /brief/ is the brief pack and articles/daily-newsletter.html is about the newsletter. See 'newsletter' id for the latest edition.",
+  "page_height": 3553,
+  "full_capped": false,
+  "recording": {
+    "frames": 240,
+    "px_per_frame": 8,
+    "max_scroll": 2473,
+    "end_scroll_y": 1912
+  },
+  "headings": [
+    "H1 The brief: how this newsroom is meant to work",
+    "H2 Read in this order",
+    "H2 The first prompt",
+    "H2 Licences on this page",
+    "H2 Talk to us about this page"
+  ]
+}

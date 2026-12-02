@@ -16,7 +16,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); if (i < 0) return d; const v = args[i + 1]; args.splice(i, 2); return Number(v); };
 const flag = (k) => { const i = args.indexOf(k); if (i < 0) return false; args.splice(i, 1); return true; };
 const stillsArg = (() => { const i = args.indexOf('--stills'); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v.split(',').map(Number); })();
-const fps = opt('--fps', 30), from = opt('--from', 0), to = opt('--to', Infinity), scale = opt('--scale', 1), draft = flag('--draft'), silent = flag('--silent');
+const fps = opt('--fps', 30), from = opt('--from', 0), to = opt('--to', Infinity), scale = opt('--scale', 1), draft = flag('--draft'), silent = flag('--silent'), audioOnly = flag('--audio-only');
 const TL = JSON.parse(readFileSync(join(here, 'timeline.json'), 'utf8'));
 mkdirSync('/home/user/media/renders', { recursive: true });
 const out = resolve(args[0] || `/home/user/media/renders/${TL.id}-${TL.version}${draft ? '-draft' : ''}.mp4`);
@@ -63,6 +63,11 @@ if (!silent) for (const v of A.voices || []) {
 const na = tags.length;
 const mix = na ? `${filt.join(';')};${tags.join('')}amix=inputs=${na}:duration=longest:normalize=0,apad,atrim=end=${dur},alimiter=limit=0.95[a]` : '';
 const vq = draft ? ['-preset', 'veryfast', '-crf', '26'] : ['-preset', 'medium', '-crf', '17'];
+if (audioOnly) { // the soundtrack alone (the live page plays it and keeps the picture to its clock): node render.mjs out.m4a --audio-only
+  const a = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-t', String(dur), '-i', 'anullsrc=r=48000:cl=stereo', ...ain, '-filter_complex', mix, '-map', '[a]', '-c:a', 'aac', '-b:a', '112k', '-ar', '48000', '-movflags', '+faststart', '-map_metadata', '-1', out], { stdio: 'inherit' });
+  a.on('close', (c) => { server.close(); console.log(`${out}: soundtrack ${dur.toFixed(2)} s, exit ${c}`); process.exit(c); });
+  await new Promise(() => {});
+}
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', ...ain,
   ...(na ? ['-filter_complex', mix, '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2'] : ['-map', '0:v']),
   '-c:v', 'libx264', ...vq, '-pix_fmt', 'yuv420p', '-vf', `scale=${W}:${H}:flags=lanczos,format=yuv420p`, '-r', String(fps),

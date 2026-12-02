@@ -1,0 +1,66 @@
+{
+ "_note": "Measured live 2026-12-02 in Playwright at 1920x1080, scrollY=0 (page coordinates). Read-only.",
+ "no-warning": {
+  "url": "https://weather.promptugal.news/",
+  "image": "media/capture/weather-home.full.png",
+  "text": "No warning is not the same as no risk.",
+  "box": {
+   "x": 424,
+   "y": 524,
+   "w": 594,
+   "h": 53
+  },
+  "card": {
+   "x": 400,
+   "y": 493,
+   "w": 635,
+   "h": 148
+  }
+ },
+ "source-time": {
+  "url": "https://weather.promptugal.news/places/faro/",
+  "image": "media/capture/weather-place.full.png",
+  "text": "IPMA station Faro (Aeródromo) (4 km away), reading of 1 Dec 2026, 17:00 UTC. IPMA observations.",
+  "box": {
+   "x": 400,
+   "y": 521,
+   "w": 552,
+   "h": 296
+  },
+  "href": "https://www.ipma.pt/en/otempo/obs.superficie/"
+ },
+ "mark": {
+  "url": "https://promptugal.news/",
+  "image": "media/capture/now.full.png",
+  "text": "✦ agent-written · signed",
+  "box": {
+   "x": 384,
+   "y": 628,
+   "w": 176,
+   "h": 18
+  }
+ },
+ "heading": {
+  "url": "https://promptugal.news/newsletter/index.html",
+  "image": "media/capture/newsletter.full.png",
+  "text": "The daily newsletter",
+  "box": {
+   "x": 384,
+   "y": 264,
+   "w": 666,
+   "h": 53
+  }
+ },
+ "sources": {
+  "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+  "image": "media/capture/article.full.png",
+  "text": "Where this comes from",
+  "box": {
+   "x": 384,
+   "y": 3630,
+   "w": 1068,
+   "h": 464
+  },
+  "from": "article.json highlights sources-section"
+ }
+}

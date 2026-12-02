@@ -49,6 +49,8 @@ if waits:
     out.append('<h2>Waiting on Dinis</h2>')
     for w in waits:
         out.append(f'<div class="wait"><strong>{e(w["what"])}</strong><br>{e(w["detail"])}</div>')
+if os.path.exists(os.path.join(ROOT, 'site/drafts/live/reel/index.html')):
+    out += ['<h2>Watch it live</h2>', '<p><a href="live/reel/"><strong>Play the live draft</strong></a>: the film drawn in your browser, on your own graphics card, from the same code and timeline as the render, with the music and the voices. Best on a laptop or desktop.</p>']
 if video:
     out += ['<h2>The draft cut</h2>',
             f'<video controls preload="metadata" poster="{VER}/poster.jpg" src="{VER}/draft.mp4"><track kind="captions" srclang="en" label="English" src="{VER}/captions.en.vtt" default></video>',

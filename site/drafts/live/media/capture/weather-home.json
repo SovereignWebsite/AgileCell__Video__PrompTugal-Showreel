@@ -1,0 +1,43 @@
+{
+  "id": "weather-home",
+  "url": "https://weather.promptugal.news/",
+  "final_url": "https://weather.promptugal.news/",
+  "status": 200,
+  "captured_at": "2026-12-02T00:56:42.201Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "weather-home.viewport.png",
+    "weather-home.full.png",
+    "weather-home.mp4"
+  ],
+  "title": "PrompTugal.news Weather: the Algarve now",
+  "notes": "",
+  "page_height": 3325,
+  "full_capped": false,
+  "recording": {
+    "frames": 180,
+    "px_per_frame": 8,
+    "max_scroll": 2245,
+    "end_scroll_y": 1432
+  },
+  "algarve_places_text": "Algarve's 17 places",
+  "algarve_place_links": 35,
+  "phrase_wording": " No warning is not the same as no risk.",
+  "highlights": [
+    {
+      "label": "no-warning-line",
+      "tag": "p",
+      "cls": "",
+      "text": "No IPMA warning above green for FAR (the Faro district) in the file read. No warning is not the same as no risk.",
+      "x": 424,
+      "y": 524,
+      "w": 594,
+      "h": 53
+    }
+  ]
+}

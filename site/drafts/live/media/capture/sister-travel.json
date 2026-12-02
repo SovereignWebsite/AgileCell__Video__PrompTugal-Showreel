@@ -1,0 +1,18 @@
+{
+  "id": "sister-travel",
+  "url": "https://travel.promptugal.news/",
+  "final_url": "https://travel.promptugal.news/",
+  "status": 200,
+  "captured_at": "2026-12-02T01:00:28.495Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "sister-travel.viewport.png"
+  ],
+  "title": "PrompTugal.news Travel",
+  "notes": ""
+}

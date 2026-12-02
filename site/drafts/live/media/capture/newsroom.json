@@ -1,0 +1,33 @@
+{
+  "id": "newsroom",
+  "url": "https://promptugal.news/newsroom/index.html",
+  "final_url": "https://promptugal.news/newsroom/index.html",
+  "status": 200,
+  "captured_at": "2026-12-02T00:58:50.251Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "newsroom.viewport.png",
+    "newsroom.full.png",
+    "newsroom.mp4"
+  ],
+  "title": "The newsroom · PrompTugal.news",
+  "notes": "",
+  "page_height": 6745,
+  "full_capped": true,
+  "recording": {
+    "frames": 180,
+    "px_per_frame": 8,
+    "max_scroll": 5665,
+    "end_scroll_y": 1432
+  },
+  "headings": [
+    "H1 The newsroom",
+    "H2 The newsroom in numbers",
+    "H2 Talk to us about this page"
+  ]
+}

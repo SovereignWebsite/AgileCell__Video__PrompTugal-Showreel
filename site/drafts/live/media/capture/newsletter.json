@@ -1,0 +1,25 @@
+{
+  "id": "newsletter",
+  "url": "https://promptugal.news/newsletter/index.html",
+  "final_url": "https://promptugal.news/newsletter/index.html",
+  "status": 200,
+  "captured_at": "2026-12-02T00:58:46.394Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "newsletter.viewport.png",
+    "newsletter.full.png"
+  ],
+  "title": "The daily newsletter · PrompTugal.news",
+  "notes": "",
+  "page_height": 3246,
+  "full_capped": false,
+  "headings": [
+    "H1 The daily newsletter",
+    "H2 Talk to us about this page"
+  ]
+}

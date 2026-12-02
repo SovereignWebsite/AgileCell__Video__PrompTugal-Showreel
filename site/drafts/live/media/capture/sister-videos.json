@@ -1,0 +1,18 @@
+{
+  "id": "sister-videos",
+  "url": "https://videos.promptugal.news/",
+  "final_url": "https://videos.promptugal.news/",
+  "status": 200,
+  "captured_at": "2026-12-02T01:00:16.585Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "sister-videos.viewport.png"
+  ],
+  "title": "PrompTugal.news Videos: talks and recordings, in their own players",
+  "notes": ""
+}

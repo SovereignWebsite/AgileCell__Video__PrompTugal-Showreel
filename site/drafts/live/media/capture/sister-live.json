@@ -1,0 +1,18 @@
+{
+  "id": "sister-live",
+  "url": "https://live.promptugal.news/",
+  "final_url": "https://live.promptugal.news/",
+  "status": 200,
+  "captured_at": "2026-12-02T01:00:44.596Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "sister-live.viewport.png"
+  ],
+  "title": "PrompTugal.news Live: public cameras in the places we cover",
+  "notes": ""
+}

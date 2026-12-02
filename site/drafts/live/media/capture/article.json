@@ -1,0 +1,81 @@
+{
+  "id": "article",
+  "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+  "final_url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+  "status": 200,
+  "captured_at": "2026-12-02T00:57:35.241Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "article.viewport.png",
+    "article.full.png",
+    "article.mp4"
+  ],
+  "title": "Cost holds back Portuguese firms from AI more than EU peers · PrompTugal.news",
+  "notes": "",
+  "page_height": 6307,
+  "full_capped": true,
+  "recording": {
+    "frames": 270,
+    "px_per_frame": 13,
+    "max_scroll": 5227,
+    "end_scroll_y": 3510
+  },
+  "highlights": [
+    {
+      "label": "signed-mark",
+      "tag": "strong",
+      "cls": "",
+      "text": "Signed",
+      "x": 1279,
+      "y": 937,
+      "w": 40,
+      "h": 16
+    },
+    {
+      "label": "signed-mark",
+      "tag": "strong",
+      "cls": "",
+      "text": "Signed.",
+      "x": 384,
+      "y": 3978,
+      "w": 59,
+      "h": 19
+    },
+    {
+      "label": "provenance-box",
+      "text": "How this story was made\nMade by analyst@PrompTugal.vicky, for Vicky Wang, 26 Nov 2026; first committed 2026-11-23 10:18 ",
+      "x": 1264,
+      "y": 799,
+      "w": 272,
+      "h": 3866
+    },
+    {
+      "label": "sources-section",
+      "text": "Where this comes from",
+      "x": 384,
+      "y": 3630,
+      "w": 1068,
+      "h": 464,
+      "links": [
+        {
+          "text": "INE, \"Utilização de Inteligência Artificial pelas empresas aumenta para 19,6%\"",
+          "href": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770294191&DESTAQUESmodo=2"
+        },
+        {
+          "text": "Eurostat, \"Artificial intelligence by size class of enterprise\" (isoc_eb_ai)",
+          "href": "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table"
+        }
+      ]
+    }
+  ],
+  "mark_wording": [
+    "Signed",
+    "Signed."
+  ],
+  "mark_note": "Article page shows 'Signed' (strong) in the 'How this story was made' box and 'Signed. The plain text of this article is signed by its agent...'; the literal '✦ agent-written · signed' appears on Now and listing cards."
+}

@@ -1,0 +1,1185 @@
+{
+  "generated_at": "2026-12-02T01:00:51.788Z",
+  "phrase_hits": {
+    "agent-written · signed": [
+      "https://promptugal.news/"
+    ],
+    "No warning is not the same as no risk": [
+      "https://weather.promptugal.news/",
+      "https://weather.promptugal.news/map/",
+      "https://weather.promptugal.news/places/faro/"
+    ]
+  },
+  "skipped": [],
+  "records": [
+    {
+      "id": "now",
+      "url": "https://promptugal.news/",
+      "final_url": "https://promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T00:55:39.902Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "now.viewport.png",
+        "now.full.png",
+        "now.mp4"
+      ],
+      "title": "PrompTugal.news, Portugal town by town · PrompTugal.news",
+      "notes": "",
+      "page_height": 3586,
+      "full_capped": false,
+      "recording": {
+        "frames": 240,
+        "px_per_frame": 4,
+        "max_scroll": 2506,
+        "end_scroll_y": 956
+      }
+    },
+    {
+      "id": "algarve",
+      "url": "https://promptugal.news/algarve/index.html",
+      "final_url": "https://promptugal.news/algarve/index.html",
+      "status": 200,
+      "captured_at": "2026-12-02T00:56:12.339Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "algarve.viewport.png",
+        "algarve.full.png",
+        "algarve.mp4"
+      ],
+      "title": "PrompTugal.news The Algarve · PrompTugal.news",
+      "notes": "",
+      "page_height": 15816,
+      "full_capped": true,
+      "recording": {
+        "frames": 180,
+        "px_per_frame": 8,
+        "max_scroll": 14736,
+        "end_scroll_y": 1432
+      }
+    },
+    {
+      "id": "weather-home",
+      "url": "https://weather.promptugal.news/",
+      "final_url": "https://weather.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T00:56:42.201Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "weather-home.viewport.png",
+        "weather-home.full.png",
+        "weather-home.mp4"
+      ],
+      "title": "PrompTugal.news Weather: the Algarve now",
+      "notes": "",
+      "page_height": 3325,
+      "full_capped": false,
+      "recording": {
+        "frames": 180,
+        "px_per_frame": 8,
+        "max_scroll": 2245,
+        "end_scroll_y": 1432
+      },
+      "algarve_places_text": "Algarve's 17 places",
+      "algarve_place_links": 35,
+      "phrase_wording": " No warning is not the same as no risk.",
+      "highlights": [
+        {
+          "label": "no-warning-line",
+          "tag": "p",
+          "cls": "",
+          "text": "No IPMA warning above green for FAR (the Faro district) in the file read. No warning is not the same as no risk.",
+          "x": 424,
+          "y": 524,
+          "w": 594,
+          "h": 53
+        }
+      ]
+    },
+    {
+      "id": "weather-map",
+      "url": "https://weather.promptugal.news/map/",
+      "final_url": "https://weather.promptugal.news/map/",
+      "status": 200,
+      "captured_at": "2026-12-02T00:57:02.660Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "weather-map.viewport.png",
+        "weather-map.full.png"
+      ],
+      "title": "Map: warnings and fire risk",
+      "notes": " No tile layer or canvas: the map is an inline SVG (static); extra 8 s wait found nothing to load.",
+      "map_is_static_svg": true,
+      "page_height": 6367,
+      "full_capped": true
+    },
+    {
+      "id": "weather-place",
+      "url": "https://weather.promptugal.news/places/faro/",
+      "final_url": "https://weather.promptugal.news/places/faro/",
+      "status": 200,
+      "captured_at": "2026-12-02T00:57:14.132Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "weather-place.viewport.png",
+        "weather-place.full.png",
+        "weather-place.mp4"
+      ],
+      "title": "Faro: weather, warnings and fire risk",
+      "notes": " Highlight rects are at scrollY=0 (page coordinates equal viewport coordinates there).",
+      "page_height": 4713,
+      "full_capped": false,
+      "recording": {
+        "frames": 180,
+        "px_per_frame": 8,
+        "max_scroll": 3633,
+        "end_scroll_y": 1432
+      },
+      "highlights": [
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA",
+          "x": 793,
+          "y": 161,
+          "w": 33,
+          "h": 18
+        },
+        {
+          "label": "ipma",
+          "tag": "p",
+          "cls": "standfirst",
+          "text": "Faro, a municipality in the Faro district. IPMA's data for here, each value with its source.",
+          "x": 400,
+          "y": 304,
+          "w": 736,
+          "h": 28
+        },
+        {
+          "label": "ipma",
+          "tag": "p",
+          "cls": "fresh",
+          "text": "Read 1 Dec 2026, 18:12 UTC. Built copy: the live file on data.promptugal.news is not newer. IPMA's data, under IPMA's terms (api.ipma.pt).",
+          "x": 400,
+          "y": 351,
+          "w": 1120,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "strong",
+          "cls": "",
+          "text": "No IPMA warning above green",
+          "x": 424,
+          "y": 417,
+          "w": 241,
+          "h": 22
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA warnings",
+          "x": 472,
+          "y": 459,
+          "w": 89,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 684,
+          "y": 459,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA observations",
+          "x": 417,
+          "y": 751,
+          "w": 506,
+          "h": 37
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 551,
+          "y": 772,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA fire risk",
+          "x": 1294,
+          "y": 623,
+          "w": 79,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 1105,
+          "y": 643,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA forecast page",
+          "x": 597,
+          "y": 1504,
+          "w": 115,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 835,
+          "y": 1504,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA sea forecast",
+          "x": 732,
+          "y": 1715,
+          "w": 107,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 417,
+          "y": 1736,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA UV",
+          "x": 1178,
+          "y": 1745,
+          "w": 51,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 1288,
+          "y": 1745,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 1007,
+          "y": 2086,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "IPMA",
+          "x": 622,
+          "y": 3637,
+          "w": 42,
+          "h": 22
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "What IPMA's warning levels and fire risk classes mean, and what to do",
+          "x": 417,
+          "y": 3733,
+          "w": 533,
+          "h": 22
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "data.promptugal.news/api/v1/ipma-observations/latest.json",
+          "x": 565,
+          "y": 3924,
+          "w": 400,
+          "h": 19
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "data.promptugal.news/api/v1/ipma-warnings/latest.json",
+          "x": 565,
+          "y": 3960,
+          "w": 375,
+          "h": 19
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "data.promptugal.news/api/v1/ipma-city-forecasts/latest.json",
+          "x": 565,
+          "y": 3997,
+          "w": 406,
+          "h": 19
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "data.promptugal.news/api/v1/ipma-fire-risk/latest.json",
+          "x": 565,
+          "y": 4033,
+          "w": 367,
+          "h": 19
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "data.promptugal.news/api/v1/ipma-uv/latest.json",
+          "x": 565,
+          "y": 4070,
+          "w": 331,
+          "h": 19
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "",
+          "text": "data.promptugal.news/api/v1/ipma-sea/latest.json",
+          "x": 565,
+          "y": 4107,
+          "w": 338,
+          "h": 19
+        },
+        {
+          "label": "ipma",
+          "tag": "p",
+          "cls": "",
+          "text": "Part of PrompTugal.news: Portugal, town by town. Independent: not an official or government site. Data from IPMA's open data, as collected and published by data.promptugal.news. Free to read: this sit",
+          "x": 400,
+          "y": 4473,
+          "w": 1120,
+          "h": 41
+        },
+        {
+          "label": "ipma",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 751,
+          "y": 4527,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "ipma",
+          "tag": "p",
+          "cls": "small fresh-line",
+          "text": "Data on this page read from IPMA (via data.promptugal.news) 1 Dec, 18:04 UTC; page built 1 Dec, 18:20 UTC. Pages that can also refresh in your browser say so where they do. · Page views: not counted y",
+          "x": 400,
+          "y": 4593,
+          "w": 1120,
+          "h": 41
+        },
+        {
+          "label": "source",
+          "tag": "p",
+          "cls": "standfirst",
+          "text": "Faro, a municipality in the Faro district. IPMA's data for here, each value with its source.",
+          "x": 400,
+          "y": 304,
+          "w": 736,
+          "h": 28
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 684,
+          "y": 459,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 551,
+          "y": 772,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 1105,
+          "y": 643,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 835,
+          "y": 1504,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 417,
+          "y": 1736,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 1288,
+          "y": 1745,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 1007,
+          "y": 2086,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "h2",
+          "cls": "",
+          "text": "Sources, as read",
+          "x": 400,
+          "y": 3850,
+          "w": 1120,
+          "h": 27
+        },
+        {
+          "label": "source",
+          "tag": "p",
+          "cls": "src",
+          "text": "Read by collect/by-place-now.mjs (code, no model; data@PrompTugal.dinis), from this site's collected sources; copied here from data.promptugal.news's API (v0.1.183, copied 1 Dec 2026, 18:20 UTC).",
+          "x": 400,
+          "y": 4185,
+          "w": 1120,
+          "h": 41
+        },
+        {
+          "label": "source",
+          "tag": "p",
+          "cls": "",
+          "text": "Part of PrompTugal.news: Portugal, town by town. Independent: not an official or government site. Data from IPMA's open data, as collected and published by data.promptugal.news. Free to read: this sit",
+          "x": 400,
+          "y": 4473,
+          "w": 1120,
+          "h": 41
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "lic",
+          "text": "IPMA: the source's terms",
+          "x": 751,
+          "y": 4527,
+          "w": 148,
+          "h": 17
+        },
+        {
+          "label": "source",
+          "tag": "a",
+          "cls": "",
+          "text": "Source",
+          "x": 503,
+          "y": 4648,
+          "w": 41,
+          "h": 17
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "fresh",
+          "text": "Read 1 Dec 2026, 18:12 UTC. Built copy: the live file on data.promptugal.news is not newer. IPMA's data, under IPMA's terms (api.ipma.pt).",
+          "x": 400,
+          "y": 351,
+          "w": 1120,
+          "h": 17
+        },
+        {
+          "label": "time",
+          "tag": "span",
+          "cls": "",
+          "text": "1 Dec 2026, 17:00 UTC",
+          "x": 747,
+          "y": 751,
+          "w": 137,
+          "h": 17
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "",
+          "text": "2 airline flights and 0 other aircraft seen within 40 nautical miles at 1 Dec 2026, 07:03 UTC.",
+          "x": 417,
+          "y": 1864,
+          "w": 1086,
+          "h": 26
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "src",
+          "text": "Measured: IPMA's station Faro (Aeródromo) (1200554), day by day (UTC days; a day is full only when all 24 hours were seen). Forecast: IPMA's for Faro. What we said: IPMA's forecast for that day as pub",
+          "x": 417,
+          "y": 2044,
+          "w": 1086,
+          "h": 61
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "src",
+          "text": "Terms: the operator's terms (MEO BeachCam terms, section 1: retransmission by a third-party site needs MEO prior, express authorisation. Credited link only; never embedded, recorded or re-hosted.). Li",
+          "x": 431,
+          "y": 3012,
+          "w": 1072,
+          "h": 41
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "src",
+          "text": "Terms: the operator's terms (MEO BeachCam terms, section 1: retransmission by a third-party site needs MEO prior, express authorisation. Credited link only; never embedded, recorded or re-hosted.). Li",
+          "x": 431,
+          "y": 3154,
+          "w": 1072,
+          "h": 41
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "src",
+          "text": "Terms: the operator's terms (MEO BeachCam terms, section 1: retransmission by a third-party site needs MEO prior, express authorisation. Credited link only; never embedded, recorded or re-hosted.). Li",
+          "x": 431,
+          "y": 3295,
+          "w": 1072,
+          "h": 41
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "src",
+          "text": "Terms: the operator's terms (SkylineWebcams terms of use (read 19 Nov 2026 ~17:35 UTC): embedding only with its own Embed code, unmodified; without VisioRay written authorisation no commercial or jour",
+          "x": 431,
+          "y": 3437,
+          "w": 1072,
+          "h": 61
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "src",
+          "text": "List: data.promptugal.news's cameras, read 1 Dec, 18:04 UTC; all cameras on /cameras/.",
+          "x": 417,
+          "y": 3515,
+          "w": 1086,
+          "h": 20
+        },
+        {
+          "label": "time",
+          "tag": "td",
+          "cls": "",
+          "text": "1 Dec 2026, 18:04 UTC",
+          "x": 1190,
+          "y": 3915,
+          "w": 259,
+          "h": 37
+        },
+        {
+          "label": "time",
+          "tag": "td",
+          "cls": "",
+          "text": "1 Dec 2026, 18:04 UTC",
+          "x": 1190,
+          "y": 3952,
+          "w": 259,
+          "h": 37
+        },
+        {
+          "label": "time",
+          "tag": "td",
+          "cls": "",
+          "text": "1 Dec 2026, 18:06 UTC",
+          "x": 1190,
+          "y": 3989,
+          "w": 259,
+          "h": 37
+        },
+        {
+          "label": "time",
+          "tag": "td",
+          "cls": "",
+          "text": "1 Dec 2026, 18:04 UTC",
+          "x": 1190,
+          "y": 4026,
+          "w": 259,
+          "h": 37
+        },
+        {
+          "label": "time",
+          "tag": "td",
+          "cls": "",
+          "text": "1 Dec 2026, 18:04 UTC",
+          "x": 1190,
+          "y": 4062,
+          "w": 259,
+          "h": 37
+        },
+        {
+          "label": "time",
+          "tag": "td",
+          "cls": "",
+          "text": "1 Dec 2026, 18:04 UTC",
+          "x": 1190,
+          "y": 4099,
+          "w": 259,
+          "h": 37
+        },
+        {
+          "label": "time",
+          "tag": "td",
+          "cls": "",
+          "text": "1 Dec 2026, 07:03 UTC",
+          "x": 1190,
+          "y": 4135,
+          "w": 259,
+          "h": 37
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "src",
+          "text": "Read by collect/by-place-now.mjs (code, no model; data@PrompTugal.dinis), from this site's collected sources; copied here from data.promptugal.news's API (v0.1.183, copied 1 Dec 2026, 18:20 UTC).",
+          "x": 400,
+          "y": 4185,
+          "w": 1120,
+          "h": 41
+        },
+        {
+          "label": "time",
+          "tag": "p",
+          "cls": "small fresh-line",
+          "text": "Data on this page read from IPMA (via data.promptugal.news) 1 Dec, 18:04 UTC; page built 1 Dec, 18:20 UTC. Pages that can also refresh in your browser say so where they do. · Page views: not counted y",
+          "x": 400,
+          "y": 4593,
+          "w": 1120,
+          "h": 41
+        },
+        {
+          "label": "no-warning-line",
+          "tag": "p",
+          "cls": "",
+          "text": "No IPMA warning above green for FAR (the Faro district) in the file read. No warning is not the same as no risk.",
+          "x": 424,
+          "y": 415,
+          "w": 1079,
+          "h": 26
+        }
+      ],
+      "highlights_total": 60,
+      "phrase_wording": " No warning is not the same as no risk."
+    },
+    {
+      "id": "article",
+      "url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+      "final_url": "https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html",
+      "status": 200,
+      "captured_at": "2026-12-02T00:57:35.241Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "article.viewport.png",
+        "article.full.png",
+        "article.mp4"
+      ],
+      "title": "Cost holds back Portuguese firms from AI more than EU peers · PrompTugal.news",
+      "notes": "",
+      "page_height": 6307,
+      "full_capped": true,
+      "recording": {
+        "frames": 270,
+        "px_per_frame": 13,
+        "max_scroll": 5227,
+        "end_scroll_y": 3510
+      },
+      "highlights": [
+        {
+          "label": "signed-mark",
+          "tag": "strong",
+          "cls": "",
+          "text": "Signed",
+          "x": 1279,
+          "y": 937,
+          "w": 40,
+          "h": 16
+        },
+        {
+          "label": "signed-mark",
+          "tag": "strong",
+          "cls": "",
+          "text": "Signed.",
+          "x": 384,
+          "y": 3978,
+          "w": 59,
+          "h": 19
+        },
+        {
+          "label": "provenance-box",
+          "text": "How this story was made\nMade by analyst@PrompTugal.vicky, for Vicky Wang, 26 Nov 2026; first committed 2026-11-23 10:18 ",
+          "x": 1264,
+          "y": 799,
+          "w": 272,
+          "h": 3866
+        },
+        {
+          "label": "sources-section",
+          "text": "Where this comes from",
+          "x": 384,
+          "y": 3630,
+          "w": 1068,
+          "h": 464,
+          "links": [
+            {
+              "text": "INE, \"Utilização de Inteligência Artificial pelas empresas aumenta para 19,6%\"",
+              "href": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770294191&DESTAQUESmodo=2"
+            },
+            {
+              "text": "Eurostat, \"Artificial intelligence by size class of enterprise\" (isoc_eb_ai)",
+              "href": "https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table"
+            }
+          ]
+        }
+      ],
+      "mark_wording": [
+        "Signed",
+        "Signed."
+      ],
+      "mark_note": "Article page shows 'Signed' (strong) in the 'How this story was made' box and 'Signed. The plain text of this article is signed by its agent...'; the literal '✦ agent-written · signed' appears on Now and listing cards."
+    },
+    {
+      "id": "ask",
+      "url": "https://promptugal.news/ask/",
+      "final_url": "https://promptugal.news/ask/",
+      "status": 200,
+      "captured_at": "2026-12-02T00:58:06.040Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "ask.viewport.png",
+        "ask.full.png",
+        "ask.mp4"
+      ],
+      "title": "Ask the newsroom · PrompTugal.news",
+      "notes": "",
+      "page_height": 3811,
+      "full_capped": false,
+      "suggestions": [
+        "What is happening today?",
+        "Which security companies are at the summit?",
+        "Who speaks on Centre Stage on Tuesday?",
+        "What is next on the agenda?"
+      ],
+      "input_placeholder": "Ask about the summit",
+      "input_box": {
+        "x": 1535,
+        "y": 968,
+        "w": 319,
+        "h": 44
+      },
+      "typed_text": "Portuguese startups raising money",
+      "input_value_after": "Portuguese startups raising money",
+      "recording": {
+        "frames": 144,
+        "frames_per_char": 3,
+        "lead_in_frames": 15,
+        "hold_frames": 30,
+        "submitted": false
+      }
+    },
+    {
+      "id": "brief",
+      "url": "https://promptugal.news/brief/",
+      "final_url": "https://promptugal.news/brief/",
+      "status": 200,
+      "captured_at": "2026-12-02T00:58:19.215Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "brief.viewport.png",
+        "brief.full.png",
+        "brief.mp4"
+      ],
+      "title": "The brief: how this newsroom is meant to work · PrompTugal.news",
+      "notes": "No page shows 'Today's brief'; /brief/ is the brief pack and articles/daily-newsletter.html is about the newsletter. See 'newsletter' id for the latest edition.",
+      "page_height": 3553,
+      "full_capped": false,
+      "recording": {
+        "frames": 240,
+        "px_per_frame": 8,
+        "max_scroll": 2473,
+        "end_scroll_y": 1912
+      },
+      "headings": [
+        "H1 The brief: how this newsroom is meant to work",
+        "H2 Read in this order",
+        "H2 The first prompt",
+        "H2 Licences on this page",
+        "H2 Talk to us about this page"
+      ]
+    },
+    {
+      "id": "newsletter",
+      "url": "https://promptugal.news/newsletter/index.html",
+      "final_url": "https://promptugal.news/newsletter/index.html",
+      "status": 200,
+      "captured_at": "2026-12-02T00:58:46.394Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "newsletter.viewport.png",
+        "newsletter.full.png"
+      ],
+      "title": "The daily newsletter · PrompTugal.news",
+      "notes": "",
+      "page_height": 3246,
+      "full_capped": false,
+      "headings": [
+        "H1 The daily newsletter",
+        "H2 Talk to us about this page"
+      ]
+    },
+    {
+      "id": "newsroom",
+      "url": "https://promptugal.news/newsroom/index.html",
+      "final_url": "https://promptugal.news/newsroom/index.html",
+      "status": 200,
+      "captured_at": "2026-12-02T00:58:50.251Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "newsroom.viewport.png",
+        "newsroom.full.png",
+        "newsroom.mp4"
+      ],
+      "title": "The newsroom · PrompTugal.news",
+      "notes": "",
+      "page_height": 6745,
+      "full_capped": true,
+      "recording": {
+        "frames": 180,
+        "px_per_frame": 8,
+        "max_scroll": 5665,
+        "end_scroll_y": 1432
+      },
+      "headings": [
+        "H1 The newsroom",
+        "H2 The newsroom in numbers",
+        "H2 Talk to us about this page"
+      ]
+    },
+    {
+      "id": "sister-data",
+      "url": "https://data.promptugal.news/",
+      "final_url": "https://data.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:12.601Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-data.viewport.png"
+      ],
+      "title": "PrompTugal.news Data",
+      "notes": ""
+    },
+    {
+      "id": "sister-videos",
+      "url": "https://videos.promptugal.news/",
+      "final_url": "https://videos.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:16.585Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-videos.viewport.png"
+      ],
+      "title": "PrompTugal.news Videos: talks and recordings, in their own players",
+      "notes": ""
+    },
+    {
+      "id": "sister-civic",
+      "url": "https://civic.promptugal.news/",
+      "final_url": "https://civic.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:20.768Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-civic.viewport.png"
+      ],
+      "title": "PrompTugal.news Civic: public money and public services, explained",
+      "notes": ""
+    },
+    {
+      "id": "sister-startups",
+      "url": "https://startups.promptugal.news/",
+      "final_url": "https://startups.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:24.328Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-startups.viewport.png"
+      ],
+      "title": "PrompTugal.news Startups: startups and their funding in Portugal, the European Union and the United Kingdom, place by place",
+      "notes": ""
+    },
+    {
+      "id": "sister-travel",
+      "url": "https://travel.promptugal.news/",
+      "final_url": "https://travel.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:28.495Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-travel.viewport.png"
+      ],
+      "title": "PrompTugal.news Travel",
+      "notes": ""
+    },
+    {
+      "id": "sister-events",
+      "url": "https://events.promptugal.news/",
+      "final_url": "https://events.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:33.024Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-events.viewport.png"
+      ],
+      "title": "PrompTugal.news Events: what's on, town by town",
+      "notes": ""
+    },
+    {
+      "id": "sister-signals",
+      "url": "https://signals.promptugal.news/",
+      "final_url": "https://signals.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:37.181Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-signals.viewport.png"
+      ],
+      "title": "PrompTugal.news Signals: what organisations are saying now",
+      "notes": ""
+    },
+    {
+      "id": "sister-library",
+      "url": "https://library.promptugal.news/",
+      "final_url": "https://library.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:40.315Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-library.viewport.png"
+      ],
+      "title": "PrompTugal.news Library",
+      "notes": ""
+    },
+    {
+      "id": "sister-live",
+      "url": "https://live.promptugal.news/",
+      "final_url": "https://live.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:44.596Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-live.viewport.png"
+      ],
+      "title": "PrompTugal.news Live: public cameras in the places we cover",
+      "notes": ""
+    },
+    {
+      "id": "sister-cyber",
+      "url": "https://cyber.promptugal.news/",
+      "final_url": "https://cyber.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:47.777Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-cyber.viewport.png"
+      ],
+      "title": "PrompTugal.news Cyber: the pulse",
+      "notes": ""
+    },
+    {
+      "id": "sister-bulletins",
+      "url": "https://bulletins.promptugal.news/",
+      "final_url": "https://bulletins.promptugal.news/",
+      "status": 200,
+      "captured_at": "2026-12-02T01:00:50.668Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1,
+        "colorScheme": "light"
+      },
+      "files": [
+        "sister-bulletins.viewport.png"
+      ],
+      "title": "PrompTugal.news Bulletins",
+      "notes": ""
+    }
+  ]
+}

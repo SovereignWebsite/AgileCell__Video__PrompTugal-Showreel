@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB" data-live="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live draft: PrompTugal showreel</title>
+<meta name="description" content="The PrompTugal.news showreel draft, playing live in your browser from the same code as the render. Presenters and voices made by AI.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrompTugal showreel">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://promptugal-showreel.video.cells.sovereignweb.site/drafts/live/reel/">
+<meta property="og:title" content="Live draft: PrompTugal showreel">
+<meta property="og:description" content="The PrompTugal.news showreel draft, playing live in your browser from the same code as the render. Presenters and voices made by AI.">
+<meta property="og:image" content="https://promptugal-showreel.video.cells.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PrompTugal showreel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Live draft: PrompTugal showreel">
+<meta name="twitter:description" content="The PrompTugal.news showreel draft, playing live in your browser from the same code as the render. Presenters and voices made by AI.">
+<meta name="twitter:image" content="https://promptugal-showreel.video.cells.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://promptugal-showreel.video.cells.sovereignweb.site/drafts/live/reel/">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="reel.css">
+<style>
+html,body{background:#121317;color:#f6f3ec;font-family:'IBM Plex Sans',Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow:auto}
+.wrap{position:relative;width:min(100vw,177.78vh - 120px);aspect-ratio:16/9;margin-top:8px}
+.wrap>#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.bar{display:flex;gap:16px;align-items:center;width:min(100vw,177.78vh - 120px);padding:12px 16px;box-sizing:border-box}
+.bar button{font:600 18px/1 'IBM Plex Sans',Arial,sans-serif;padding:12px 22px;border-radius:8px;border:0;background:#006600;color:#fff;cursor:pointer;min-width:120px}
+.bar button:disabled{background:#44453f;cursor:wait}
+.track{flex:1;height:6px;background:#2c2d29;border-radius:3px;overflow:hidden}.track div{height:100%;width:0;background:#f3b648}
+.note{font-size:14px;color:#b4b6ad;padding:0 16px 24px;width:min(100vw,177.78vh - 120px);box-sizing:border-box}
+.note a{color:#f3b648}
+</style>
+</head>
+<body>
+<main id="main" style="display:contents">
+<h1 style="position:absolute;left:-9999px">PrompTugal.news showreel, live draft</h1>
+<div class="bar"><button type="button" data-act="play" aria-pressed="false" disabled>Loading…</button><div class="track" role="presentation"><div data-role="progress"></div></div></div>
+<div class="wrap" data-wrap>
+<div id="stage" data-reel>
+  <div id="shots"></div>
+  <div id="overlay">
+    <div class="ai-label" data-role="label"><span lang="pt-PT">Apresentadores e vozes feitos por IA</span><span>Presenters and voices made by AI</span></div>
+    <div class="stamp" data-role="stamp" hidden></div>
+    <div class="subs" data-role="subs" hidden><span data-role="sub-en"></span></div>
+  </div>
+</div>
+</div>
+<audio data-mix preload="auto" src="../media/mix.m4a"></audio>
+<p class="note">A draft, not for posting. Drawn live by your browser from the film's own code (WebGL and HTML); the presenters and their voices are made by AI; the website shots are captures of the live sites, dated on screen. Space plays and pauses. <a href="/drafts/">Back to the drafts</a>.</p>
+</main>
+<script>
+// fit the 1920x1080 stage to the window
+const fit = () => { const w = document.querySelector('[data-wrap]').clientWidth; document.getElementById('stage').style.transform = `scale(${w / 1920})`; };
+addEventListener('resize', fit); fit();
+</script>
+<script type="module" src="reel.js"></script>
+<script type="module">
+// enable Play once the first frame is drawn and the soundtrack can play through
+const btn = document.querySelector('[data-act=play]'), au = document.querySelector('audio[data-mix]');
+const ready = () => document.querySelector('[data-reel]').dataset.ready === '1' && au.readyState >= 3;
+const poll = setInterval(() => { if (ready()) { clearInterval(poll); btn.disabled = false; btn.textContent = 'Play'; } }, 200);
+</script>
+</body>
+</html>

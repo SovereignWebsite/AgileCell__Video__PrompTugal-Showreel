@@ -1,0 +1,14 @@
+/* PrompTugal.news brand tokens for the showreel, read from the live sites on 2 Dec 2026
+   (weather.promptugal.news/site.css and promptugal.news/assets/site.css). Fonts are the sites' own files (OFL). */
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-variable.woff2) format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:'Newsreader';src:url(fonts/newsreader-400-italic.woff2) format('woff2');font-style:italic;font-weight:400;font-display:block}
+@font-face{font-family:'IBM Plex Sans';src:url(fonts/plex-sans-variable.woff2) format('woff2');font-weight:100 700;font-display:block}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/plex-mono-400.woff2) format('woff2');font-weight:400;font-display:block}
+:root{
+  --paper:#f6f3ec; --panel:#fffdf8; --ink:#121317; --muted:#666860; --rule:#d8d4cb;
+  --green:#006600; --red:#c52830; --sea:#e6eef2; --land:#ece7da;
+  --w-green:#3a8f3a; --w-yellow:#f2c200; --w-orange:#ec7a00; --w-red:#d0202a;
+  /* Algarve light: the film's own warm additions, used for light and grade only, never for brand marks */
+  --sun:#f3b648; --ochre:#d98e3a; --dusk:#3b2a4a; --atlantic:#0f3b4c; --lime:#efe6cf;
+  --serif:'Newsreader',Georgia,serif; --sans:'IBM Plex Sans',Arial,sans-serif; --mono:'IBM Plex Mono',monospace;
+}

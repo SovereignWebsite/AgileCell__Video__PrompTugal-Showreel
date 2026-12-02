@@ -1,0 +1,28 @@
+{
+  "id": "now",
+  "url": "https://promptugal.news/",
+  "final_url": "https://promptugal.news/",
+  "status": 200,
+  "captured_at": "2026-12-02T00:55:39.902Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "now.viewport.png",
+    "now.full.png",
+    "now.mp4"
+  ],
+  "title": "PrompTugal.news, Portugal town by town · PrompTugal.news",
+  "notes": "",
+  "page_height": 3586,
+  "full_capped": false,
+  "recording": {
+    "frames": 240,
+    "px_per_frame": 4,
+    "max_scroll": 2506,
+    "end_scroll_y": 956
+  }
+}

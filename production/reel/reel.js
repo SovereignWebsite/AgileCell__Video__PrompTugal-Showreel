@@ -15,7 +15,30 @@ const shots = TL.shots; let acc = 0; for (const s of shots) { if (s.at == null) 
 const total = TL.duration || acc;
 const BEATS = TL.music_beats ? await (await fetch(new URL('../' + TL.music_beats, import.meta.url))).json() : null;
 const host = $('#shots'), live = new Map(), imgs = new Map(), mods = new Map();
-const img = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { const i = new Image(); i.decoding = 'sync'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error('image ' + p)); i.src = new URL(p, location.href).href; })); return imgs.get(p); };
+const rawImg = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { const i = new Image(); i.decoding = 'sync'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error('image ' + p)); i.src = new URL(p, location.href).href; })); return imgs.get(p); };
+// Live mode (the page published on the site, data-live="1"): the scenes are the same, but their media come from web
+// copies: a clip's frames from a small video of that clip, kept in step with the film; a capture's PNG from its JPEG.
+// The clock is the soundtrack (the render's own mix), so picture and sound stay together on the viewer's machine.
+const LIVE = document.documentElement.dataset.live === '1', vids = new Map(), grab = document.createElement('canvas');
+let PLAYING = false;
+async function vframe(url, t) {
+  let v = vids.get(url);
+  if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = new URL(url, location.href).href; vids.set(url, v);
+    await new Promise((r) => (v.readyState >= 2 ? r() : v.addEventListener('loadeddata', r, { once: true }))); }
+  v.lastUsed = performance.now(); t = Math.min(Math.max(0, t), (v.duration || 1e9) - 0.05);
+  const off = Math.abs(v.currentTime - t);
+  if (off > (PLAYING && !v.paused ? 0.25 : 0.04)) { v.currentTime = t; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); }
+  if (PLAYING && v.paused) v.play().catch(() => {}); if (!PLAYING && !v.paused) v.pause();
+  grab.width = v.videoWidth; grab.height = v.videoHeight; grab.getContext('2d').drawImage(v, 0, 0);
+  const i = new Image(); i.src = grab.toDataURL('image/jpeg', 0.88); await i.decode().catch(() => {}); return i;
+}
+const img = (p) => {
+  if (!LIVE) return rawImg(p);
+  let m = p.match(/^(.*media\/clips\/[^/]+)\/(\d{5})\.jpg$/); if (m) return vframe(m[1] + '.mp4', (+m[2] - 1) / 24);
+  m = p.match(/^(.*media\/capture\/ask)\/frames\/(\d{5})\.png$/); if (m) return vframe(m[1] + '.mp4', (+m[2] - 1) / 30);
+  if (/media\/capture\/[^/]+\.png$/.test(p)) return rawImg(p.replace(/\.png$/, '.jpg'));
+  return rawImg(p);
+};
 const json = async (p) => (await fetch(new URL(p, location.href))).json();
 const scene = async (id) => { if (!mods.has(id)) mods.set(id, import(`./scenes/${id}.js`).catch(() => import('./scenes/_todo.js'))); return mods.get(id); };
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -59,11 +82,14 @@ window.render = async (t) => {
   const cur = shots.filter((s) => t >= s.at && t < s.at + s.dur);
   const keep = new Set(cur.map((s) => s.id));
   for (const s of cur) { const i = shots.indexOf(s); if (s.in?.d && t < s.at + s.in.d && i > 0) keep.add(shots[i - 1].id); }
-  for (const id of [...live.keys()]) if (!keep.has(id)) sleep(id);
+  // live: the next shot is made ahead of its cut (hidden), so a cut never waits for a scene to start
+  const nxt = shots.find((s) => s.at > t && s.at - t < 1.2), warm = LIVE && nxt ? nxt.id : null;
+  for (const id of [...live.keys()]) if (!keep.has(id) && id !== warm) sleep(id);
+  if (warm && !live.has(warm)) wake(nxt, shots.indexOf(nxt) + 1).then((o) => { if (!keep.has(nxt.id)) o.root.style.visibility = 'hidden'; });
   const draw = [];
   for (const id of keep) {
     const s = shots.find((x) => x.id === id), o = await wake(s, shots.indexOf(s) + 1);
-    enter(s, o.root, t);
+    o.root.style.visibility = ''; enter(s, o.root, t);
     draw.push(o.inst.render(t - s.at, s.dur)); // negative or past d for the outgoing shot of a transition: scenes clamp
   }
   await Promise.all(draw);
@@ -72,6 +98,18 @@ window.render = async (t) => {
   return true;
 };
 window.__reel = { total, shots, fps: TL.fps || 30 };
+if (LIVE) { // play against the soundtrack's clock; space or the button plays and pauses (WCAG 2.2.2)
+  const au = document.querySelector('audio[data-mix]'), btn = document.querySelector('[data-act=play]'), bar = document.querySelector('[data-role=progress]');
+  let busy = false;
+  const tick = async () => { if (PLAYING && !busy) { busy = true; await window.render(au.currentTime); busy = false; if (bar) bar.style.width = `${(au.currentTime / total) * 100}%`; }
+    for (const v of vids.values()) if (!v.paused && performance.now() - v.lastUsed > 400) v.pause();
+    if (PLAYING) requestAnimationFrame(tick); };
+  const set = (on) => { PLAYING = on; btn.textContent = on ? 'Pause' : (au.ended ? 'Play again' : 'Play'); btn.setAttribute('aria-pressed', String(on));
+    if (on) { if (au.ended) au.currentTime = 0; au.play(); requestAnimationFrame(tick); } else { au.pause(); for (const v of vids.values()) v.pause(); } };
+  btn.addEventListener('click', () => set(!PLAYING)); au.addEventListener('ended', () => set(false));
+  addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); set(!PLAYING); } });
+  window.__live = { set };
+}
 
 const start = parseFloat(q.get('t') || '0') || (q.get('shot') ? shots.find((s) => s.id === q.get('shot'))?.at || 0 : 0);
 await window.render(start);

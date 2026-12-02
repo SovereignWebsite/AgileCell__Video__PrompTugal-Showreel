@@ -1,0 +1,44 @@
+{
+  "id": "ask",
+  "url": "https://promptugal.news/ask/",
+  "final_url": "https://promptugal.news/ask/",
+  "status": 200,
+  "captured_at": "2026-12-02T00:58:06.040Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "colorScheme": "light"
+  },
+  "files": [
+    "ask.viewport.png",
+    "ask.full.png",
+    "ask.mp4"
+  ],
+  "title": "Ask the newsroom · PrompTugal.news",
+  "notes": "",
+  "page_height": 3811,
+  "full_capped": false,
+  "suggestions": [
+    "What is happening today?",
+    "Which security companies are at the summit?",
+    "Who speaks on Centre Stage on Tuesday?",
+    "What is next on the agenda?"
+  ],
+  "input_placeholder": "Ask about the summit",
+  "input_box": {
+    "x": 1535,
+    "y": 968,
+    "w": 319,
+    "h": 44
+  },
+  "typed_text": "Portuguese startups raising money",
+  "input_value_after": "Portuguese startups raising money",
+  "recording": {
+    "frames": 144,
+    "frames_per_char": 3,
+    "lead_in_frames": 15,
+    "hold_frames": 30,
+    "submitted": false
+  }
+}
