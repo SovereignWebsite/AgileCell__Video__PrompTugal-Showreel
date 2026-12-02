@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 13:00: All five rebuilt with English-only captions lit word by word, live. AWS v2 (sha256 1ddd0c90...69d9, 7,230,338 bytes, transfer 36d0cab1396e) sealed to b.social, v1 retired; b.social asks Dinis for his yes on the exact v2 post.
+
 - 2026-12-02 13:05: Dinis: "we don't need the Portuguese subtitle ... we only need the english ones (following the words)". The Portuguese line is gone; the English line lights up word by word, paced across its Portuguese phrase's spoken time. b.social asked to hold the AWS v1; a v2 follows.
 
 - 2026-12-02 12:55: Dinis (via b.showreel, about 12:50): "the promptugal news short is perfect now, can you publish it (via buffer) to instagram and YouTube?". The AWS Short's transfer link sealed to b.social (sha256:025d52fbb795b897) and sent with the caption; #Shorts added for YouTube. b.social asks Dinis for his yes on the exact post.

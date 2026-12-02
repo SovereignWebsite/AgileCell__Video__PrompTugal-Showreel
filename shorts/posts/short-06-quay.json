@@ -1,5 +1,5 @@
 {
- "status": "sealed to b.social 2026-12-02 12:55 UTC; publish needs Dinis's yes to the exact post in b.social's session",
+ "status": "v2 sealed to b.social 2026-12-02 13:00 UTC; publish needs Dinis's yes to the exact post in b.social's session",
  "short": "short-06-quay",
  "platform": "instagram (Reels)",
  "video": "short-06-quay.mp4, 1080x1920, 21.1 s (the final file: GitHub Release of this repository on Dinis's yes)",
@@ -12,7 +12,7 @@
  "checker": "Every claim in the caption is a line the fisherman says in the Short, and each matches the story: Amazon says user error, not AI; others reported an AI tool was involved; Amazon denies it. The grill line is the Short's joke. No other claim.",
  "kind": "reel",
  "film": "PrompTugal.news Shorts: live from the quay (AWS)",
- "version": "v1",
+ "version": "v2",
  "cut": "vertical",
  "duration_s": 21.1,
  "thumbnail_offset_ms": 4000,
@@ -38,5 +38,17 @@
   "words": "ok, the promptugal news short is perfect now, can you publish it (via buffer) to instagram and YouTube?"
  },
  "draft": true,
- "channels_note": "Dinis named \"instagram and YouTube\"; b.social confirms which YouTube channel(s) with him on the exact post"
+ "channels_note": "Dinis named \"instagram and YouTube\"; b.social confirms which YouTube channel(s) with him on the exact post",
+ "media": {
+  "sha256": "1ddd0c9083ba38d9e25ed2ec030f57b437e554b86c0fc320cde525f20a3d69d9",
+  "bytes": 7230338,
+  "transfer": "36d0cab1396e",
+  "route": "SG/Send transfer sealed to b.social"
+ },
+ "superseded": {
+  "v1": {
+   "sha256": "3d6113ce8cfb9b1d2080eb1fc914c25e59d917051ecc673e905e24e2a14da6e7",
+   "why": "Dinis: English captions only, following the words"
+  }
+ }
 }
