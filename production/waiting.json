@@ -1,10 +1,30 @@
 {
  "about": "What the showreel waits on Dinis for. The drafts page shows these; each is cleared in chronicle.md with his answer.",
  "items": [
-  {"id": "W1", "what": "The music file: one Suno download credit", "detail": "Branco de Alentejo (d517449d) can only be downloaded with one of the account's suno.com download credits (13 left). The beat grid is already read from Suno's free analysis, so the cut is timed to it; the drafts are silent under the voices until the file is in."},
-  {"id": "W2", "what": "Line F: the Ask example is not on the live site", "detail": "The checker found no 'Portuguese startups raising money' on promptugal.news. The live Ask page is 'Ask the newsroom', about Web Summit Lisbon 2026, with its own suggestions (for example 'What is happening today?'). The harvester's clip already says the example. Options: keep the line and show the Ask box only, without typing the example; cut the example from the clip (the line becomes 'Want to know more? Ask us.'); or ask higgsfield-portfolio.b for a new paid clip."},
-  {"id": "W3", "what": "Line G: the daily brief wording is not on the live site", "detail": "No live page says 'Today's brief: the one story to read, the others worth a minute, and what is on next.' The site has a newsletter with morning and evening editions. Options: keep the spoken line over the newsletter page without on-screen wording; trim the line to 'And every day, the daily brief'; or a new paid clip."},
-  {"id": "W4", "what": "9:16 cut: yes or no", "detail": "The cut is 16:9. A portrait version only if you say yes."},
-  {"id": "W5", "what": "Subtitles: English only, or English and Portuguese?", "detail": "The draft burns in English; a Portuguese .srt is easy to add."}
+  {
+   "id": "W1",
+   "what": "The music file: coming from SoundCloud, no Suno credit",
+   "detail": "Dinis asked that the track come from SoundCloud, not with a Suno download credit; higgsfield-portfolio.b is fetching it (SoundCloud was rate limiting). The beat grid is already read from Suno's free analysis, so the cut is timed to it. Nothing needed from Dinis unless SoundCloud stays blocked."
+  },
+  {
+   "id": "W2",
+   "what": "Line F: the Ask example is not on the live site",
+   "detail": "The checker found no 'Portuguese startups raising money' on promptugal.news. The live Ask page is 'Ask the newsroom', about Web Summit Lisbon 2026, with its own suggestions (for example 'What is happening today?'). The harvester's clip already says the example. Options: keep the line and show the Ask box only, without typing the example; cut the example from the clip (the line becomes 'Want to know more? Ask us.'); or ask higgsfield-portfolio.b for a new paid clip."
+  },
+  {
+   "id": "W3",
+   "what": "Line G: the daily brief wording is not on the live site",
+   "detail": "No live page says 'Today's brief: the one story to read, the others worth a minute, and what is on next.' The site has a newsletter with morning and evening editions. Options: keep the spoken line over the newsletter page without on-screen wording; trim the line to 'And every day, the daily brief'; or a new paid clip."
+  },
+  {
+   "id": "W4",
+   "what": "9:16 cut: yes or no",
+   "detail": "The cut is 16:9. A portrait version only if you say yes."
+  },
+  {
+   "id": "W5",
+   "what": "Subtitles: English only, or English and Portuguese?",
+   "detail": "The draft burns in English; a Portuguese .srt is easy to add."
+  }
  ]
 }
