@@ -124,7 +124,8 @@
     "clip": [
      0,
      9.82
-    ]
+    ],
+    "gain": 6
    },
    {
     "file": "media/clips/reel-farmwoman.wav",
@@ -132,7 +133,8 @@
     "clip": [
      0,
      12.96
-    ]
+    ],
+    "gain": 6
    },
    {
     "file": "media/clips/reel-fisherman.wav",
@@ -140,7 +142,8 @@
     "clip": [
      0,
      12.96
-    ]
+    ],
+    "gain": 6
    },
    {
     "file": "media/clips/reel-harvester.wav",
@@ -148,7 +151,8 @@
     "clip": [
      0,
      15.3
-    ]
+    ],
+    "gain": 6
    },
    {
     "file": "media/clips/reel-farmer.wav",
@@ -156,7 +160,8 @@
     "clip": [
      9.82,
      11.82
-    ]
+    ],
+    "gain": 6
    },
    {
     "file": "media/clips/reel-harvester.wav",
@@ -164,7 +169,8 @@
     "clip": [
      15.3,
      17.3
-    ]
+    ],
+    "gain": 6
    },
    {
     "file": "media/clips/reel-harvester.wav",
@@ -172,9 +178,11 @@
     "clip": [
      17.3,
      23.0
-    ]
+    ],
+    "gain": 6
    }
-  ]
+  ],
+  "loudness": "Voices measured at about -22 LUFS integrated (true peak -5 to -7 dBTP); +6 dB each, limiter at -0.4 dBFS; target about -14 LUFS for the web."
  },
  "subtitles": [
   {
