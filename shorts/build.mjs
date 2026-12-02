@@ -18,7 +18,7 @@ const A = JSON.parse(readFileSync(join(mediaDir, 'capture/articles.json'), 'utf8
 const out = join(mediaDir, 'out'); mkdirSync(out, { recursive: true });
 
 // layout (px, 1080x1920); everything that matters sits clear of the Reels/Shorts buttons (right edge, bottom 330 px)
-const L = { clip: [0, 300, 1080, 608], subs: [40, 930, 1000, 190], win: [60, 1190, 960, 470], end: 3.0 };
+const L = { clip: [0, 300, 1080, 608], subs: [40, 950, 1000, 180], win: [60, 1190, 960, 470], end: 3.0 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(here, 'fonts', f)).toString('base64')}) format('woff2')`; // the site's own fonts (OFL), inlined
 const css = `
@@ -50,7 +50,7 @@ function frameHtml(it, art) {
     <div style="font-family:Newsreader;font-weight:600;font-size:38px;line-height:1.1;color:var(--ink);margin-top:4px">${esc(art.title)}</div>
   </div>
   <div class="hole" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px"></div>
-  <div style="position:absolute;left:20px;top:${cy + ch - 92}px;background:#121317e6;color:#fff;font-family:Plex;font-weight:600;font-size:25px;line-height:1.25;padding:8px 14px;border-radius:6px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
+  <div style="position:absolute;left:40px;top:${cy + ch + 12}px;border-left:4px solid var(--red);padding:2px 0 2px 10px;font-family:Plex;font-weight:600;font-size:21px;line-height:1.2;color:var(--muted)">Apresentadores e vozes feitos por IA · Presenters and voices made by AI</div>
   <div style="position:absolute;left:${wx}px;top:${wy - 56}px;font-family:Mono;font-size:24px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">A notícia · The real story</div>
   <div style="position:absolute;left:${wx - 4}px;top:${wy - 4}px;width:${ww + 8}px;height:${wh + 8}px;border:4px solid var(--ink);border-radius:10px"></div>
   <div class="hole" style="left:${wx}px;top:${wy}px;width:${ww}px;height:${wh}px"></div>
