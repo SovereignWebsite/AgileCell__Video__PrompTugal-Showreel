@@ -1,5 +1,5 @@
 {
- "status": "draft: facts for b.social's card; waits for Dinis's yes on the exact post, typed in b.social's session",
+ "status": "sealed to b.social 2026-12-02 12:55 UTC; publish needs Dinis's yes to the exact post in b.social's session",
  "short": "short-06-quay",
  "platform": "instagram (Reels)",
  "video": "short-06-quay.mp4, 1080x1920, 21.1 s (the final file: GitHub Release of this repository on Dinis's yes)",
@@ -19,12 +19,11 @@
  "presenter": true,
  "channels": [
   "instagram",
-  "youtube",
-  "youtube@d8924f"
+  "youtube"
  ],
  "captions": {
   "instagram": "Em direto do cais. Live from the quay.\n\nAmazon says a failure in one AWS service was human error, not AI. Some say otherwise, and Amazon denies it.\n\nAnd the sardine grill? That wasn't AI either.\n\nThe real story, with its sources, is on promptugal.news (link in bio).\n\nA synthetic presenter, voice made by AI. Apresentadores e vozes feitos por IA.\n\n#PrompTugal #Portugal #NewsShorts #AI",
-  "youtube": "Em direto do cais. Live from the quay.\n\nAmazon says a failure in one AWS service was human error, not AI. Some say otherwise, and Amazon denies it.\n\nAnd the sardine grill? That wasn't AI either.\n\nThe real story, with its sources, is on PrompTugal.news: https://promptugal.news/articles/aws-interruption-and-ai-tool-reported-and-denied.html\n\nA synthetic presenter, voice made by AI. Apresentadores e vozes feitos por IA.\n\n#PrompTugal #Portugal #NewsShorts #AI"
+  "youtube": "Em direto do cais. Live from the quay.\n\nAmazon says a failure in one AWS service was human error, not AI. Some say otherwise, and Amazon denies it.\n\nAnd the sardine grill? That wasn't AI either.\n\nThe real story, with its sources, is on PrompTugal.news: https://promptugal.news/articles/aws-interruption-and-ai-tool-reported-and-denied.html\n\nA synthetic presenter, voice made by AI. Apresentadores e vozes feitos por IA.\n\n#Shorts #PrompTugal #Portugal #NewsShorts #AI"
  },
  "youtube": {
   "title": "Live from the quay: the AWS story, and a sardine grill | PrompTugal.news Shorts",
@@ -33,10 +32,11 @@
  "source": "Presenter clip and end gag by higgsfield-portfolio.b (Higgsfield Seedance, vault 556k0zqh, Round 13), voice by ElevenLabs (voice made by AI), approved by Dinis Cruz; layout, subtitles and closing card by b.showreel.shorts; the story by PrompTugal.news. No music.",
  "approved": {
   "by": "Dinis Cruz",
-  "at": "2026-12-02",
+  "at": "2026-12-02T12:50Z",
   "where": "b.showreel's session (relayed)",
   "scope": "draft",
-  "words": "this one is just perfect, just those little fixes on the captions, and it is ready for publishing"
+  "words": "ok, the promptugal news short is perfect now, can you publish it (via buffer) to instagram and YouTube?"
  },
- "draft": true
+ "draft": true,
+ "channels_note": "Dinis named \"instagram and YouTube\"; b.social confirms which YouTube channel(s) with him on the exact post"
 }
