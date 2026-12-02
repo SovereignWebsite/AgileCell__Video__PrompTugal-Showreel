@@ -25,17 +25,18 @@ export async function create(ctx) {
   const pageH = im.naturalHeight, box = hl.box;
   root.style.background = '#f6f3ec';
   backdrop(root, seed, 1560, 140);
-  const CW = 1180, CH = 676, CX = 96, CY = 164;
+  const CW = 1180, CH = 660, CY = 164, CX = p.caption ? 96 : Math.round((1920 - CW) / 2);
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url || hl.url, pageSrc: im.src, pageH });
   // marker, inside the page layer so it moves with the page
   const pad = box.h < 30 ? 6 : 12, mx = box.x - pad, my = box.y - pad, mw = box.w + 2 * pad, mh = box.h + 2 * pad;
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('width', 1920); svg.setAttribute('height', pageH); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible';
-  const fill = document.createElementNS(NS, 'rect'); fill.setAttribute('x', mx); fill.setAttribute('y', my); fill.setAttribute('width', mw); fill.setAttribute('height', mh); fill.setAttribute('rx', 10); fill.setAttribute('fill', 'rgba(0,102,0,.08)');
+  const fill = document.createElementNS(NS, 'rect'); fill.setAttribute('x', mx); fill.setAttribute('y', my); fill.setAttribute('width', mw); fill.setAttribute('height', mh); fill.setAttribute('rx', 10); fill.setAttribute('fill', 'rgba(0,102,0,.10)');
   const rr = Math.min(12, mh / 2), path = document.createElementNS(NS, 'path');
   path.setAttribute('d', `M${mx + rr},${my} H${mx + mw - rr} Q${mx + mw},${my} ${mx + mw},${my + rr} V${my + mh - rr} Q${mx + mw},${my + mh} ${mx + mw - rr},${my + mh} H${mx + rr} Q${mx},${my + mh} ${mx},${my + mh - rr} V${my + rr} Q${mx},${my} ${mx + rr},${my} H${mx + rr + 30}`);
-  path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#006600'); path.setAttribute('stroke-width', 5); path.setAttribute('stroke-linecap', 'round'); path.setAttribute('pathLength', 1000); path.setAttribute('vector-effect', 'non-scaling-stroke');
-  svg.append(fill, path); C.layer.append(svg);
+  path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#006600'); path.setAttribute('stroke-width', 7); path.setAttribute('stroke-linecap', 'round'); path.setAttribute('pathLength', 1000); path.setAttribute('vector-effect', 'non-scaling-stroke');
+  const halo = path.cloneNode(); halo.setAttribute('stroke', '#fffdf8'); halo.setAttribute('stroke-width', 13); halo.setAttribute('opacity', '.95');
+  svg.append(fill, halo, path); C.layer.append(svg);
   // caption + chip live in the perspective stage, to the side of the card
   const colX = CX + CW + 56, colW = 1920 - 96 - colX;
   let cap = null;
@@ -47,11 +48,11 @@ export async function create(ctx) {
   const cdef = CHIPS[p.highlight], ch = chip(C.stage, cdef);
   const d0 = shot.dur;
   const bs = localBeats(ctx.beats, shot, d0 + 1);
-  const mStart = nextBeat(bs, Math.min(0.5 * d0, 1.6) - 0.05), chipAt = nextBeat(bs, mStart + 0.3), capAt = nextBeat(bs, 0.2);
+  const mStart = d0 < 3 ? 0.7 : nextBeat(bs, Math.min(0.5 * d0, 1.6) - 0.05), chipAt = nextBeat(bs, mStart + 0.3), capAt = nextBeat(bs, 0.2);
   // camera ends: base fit, then the highlight
   const sc0 = CW / 1920;
   const fit = Math.min((CW * 0.9) / box.w, (CH * 0.8) / box.h);
-  const sc1 = clamp(fit, sc0, p.highlight === 'mark' ? 1.12 : 1.25);
+  const sc1 = clamp(fit, sc0, { mark: 1.8, 'no-warning': 1.8 }[p.highlight] || 1.25);
   const c0 = { cx: 960, cy: CH / 2 / sc0 }, c1 = { cx: box.x + box.w / 2, cy: box.y + box.h / 2 - 0.08 * CH / sc1 };
   const tScroll = mStart + 0.05;
   return {
@@ -62,11 +63,11 @@ export async function create(ctx) {
       const cx = c0.cx + (c1.cx - c0.cx) * k, cy = c0.cy + (c1.cy - c0.cy) * k;
       C.cam(cx, cy, sc);
       const s = smooth(t / 1.4), e = outExpo(t / 0.5);
-      C.tilt(9 - 6.2 * s, 4 - 2.7 * s, 0, 8);
+      C.tilt(9 - 6.2 * s, 4 - 2.7 * s, 0, p.caption ? 8 : 50);
       C.card.style.opacity = clamp(t / 0.12 + 0.3);
       // marker draws on
       const m = smooth((t - mStart) / 0.55);
-      path.setAttribute('stroke-dasharray', '1000'); path.setAttribute('stroke-dashoffset', (1000 * (1 - m)).toFixed(1));
+      for (const q of [path, halo]) { q.setAttribute('stroke-dasharray', '1000'); q.setAttribute('stroke-dashoffset', (1000 * (1 - m)).toFixed(1)); }
       fill.setAttribute('opacity', smooth((t - mStart - 0.35) / 0.3));
       // chip pops with a little overshoot
       const cp = outBack((t - chipAt) / 0.4, 1.7), cy0 = CY + 46 + CH - 120;
