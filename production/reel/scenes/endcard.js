@@ -9,22 +9,34 @@
 import { clamp, lerp, smooth, outCubic, outExpo, prng, el } from '../lib/kit.js';
 export const meta = { id: 'endcard', title: 'End card: azulejo wave to PrompTugal.news' };
 
-const S = 120, COLS = 16, ROWS = 9;
-const GREEN = '#006600', PAPER = '#f6f3ec', INK = '#121317', SUN = '#f3b648', RED = '#c52830', RULE = '#d8d4cb';
+const S = 216, COLS = 9, ROWS = 5, OX = -12;   // 9 large tiles across (the outer two are cropped by 12 px each side)
+const GREEN = '#006600', PAPER = '#f6f3ec', INK = '#121317', SUN = '#f3b648', RED = '#c52830';
 
-function face(bg, fg, accent, kind) {
+// a classic four-fold tile: quarter circles at the corners that join across the joints into full circles, a quatrefoil
+// in the middle, a sun centre. Drawn procedurally (our own pattern, not a copy of a real tile).
+function face(bg, fg, accent, plain) {
   const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0, 0, S, S);
-  g.strokeStyle = fg; g.fillStyle = fg; g.lineWidth = 3.5;
-  for (const [x, y] of [[0, 0], [S, 0], [0, S], [S, S]]) { // quarter rings at the corners join into circles across the joints
-    for (const [r, w] of [[S * 0.5, 3.5], [S * 0.36, 2.2]]) { g.lineWidth = w; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); }
-    g.beginPath(); g.arc(x, y, S * 0.17, 0, 7); g.fill();
+  if (!plain) {
+    g.fillStyle = fg; g.strokeStyle = fg;
+    for (const [x, y] of [[0, 0], [S, 0], [0, S], [S, S]]) {
+      g.lineWidth = 5; g.beginPath(); g.arc(x, y, S * 0.43, 0, 7); g.stroke();
+      g.beginPath(); g.arc(x, y, S * 0.31, 0, 7); g.fill();
+      g.fillStyle = bg; g.beginPath(); g.arc(x, y, S * 0.15, 0, 7); g.fill();
+      g.fillStyle = accent; g.beginPath(); g.arc(x, y, S * 0.075, 0, 7); g.fill(); g.fillStyle = fg;
+    }
+    for (const [x, y] of [[S / 2, 0], [S / 2, S], [0, S / 2], [S, S / 2]]) { g.beginPath(); g.arc(x, y, S * 0.045, 0, 7); g.fill(); }
+    g.save(); g.translate(S / 2, S / 2);
+    g.lineWidth = 5; g.beginPath(); g.arc(0, 0, S * 0.3, 0, 7); g.stroke();
+    for (let k = 0; k < 4; k++) { g.save(); g.rotate(k * Math.PI / 2); g.beginPath(); g.arc(S * 0.145, 0, S * 0.115, 0, 7); g.fill(); g.restore(); }
+    g.fillStyle = bg; g.beginPath(); g.arc(0, 0, S * 0.1, 0, 7); g.fill();
+    g.fillStyle = accent; g.beginPath(); g.arc(0, 0, S * 0.06, 0, 7); g.fill();
+    g.restore();
   }
-  g.lineWidth = 3; g.save(); g.translate(S / 2, S / 2);
-  g.beginPath(); g.moveTo(0, -S * 0.3); g.lineTo(S * 0.3, 0); g.lineTo(0, S * 0.3); g.lineTo(-S * 0.3, 0); g.closePath(); g.stroke();
-  g.fillStyle = accent; for (let k = 0; k < 2; k++) { g.rotate(Math.PI / 4 * k); g.fillRect(-S * 0.13, -S * 0.13, S * 0.26, S * 0.26); }
-  g.restore(); g.fillStyle = kind === 'plain' ? fg : bg; g.beginPath(); g.arc(S / 2, S / 2, S * 0.05, 0, 7); g.fill();
-  g.strokeStyle = 'rgba(0,0,0,.22)'; g.lineWidth = 2; g.strokeRect(0, 0, S, S); // the grout
+  if (plain) return c;
+  const gl = g.createLinearGradient(0, 0, S, S); gl.addColorStop(0, 'rgba(255,255,255,.10)'); gl.addColorStop(0.5, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.10)');
+  g.fillStyle = gl; g.fillRect(0, 0, S, S);
+  g.strokeStyle = 'rgba(0,0,0,.2)'; g.lineWidth = 3; g.strokeRect(0, 0, S, S);
   return c;
 }
 
@@ -33,22 +45,22 @@ export async function create({ root, canvas, beats, shot, seed }) {
   root.style.background = PAPER; root.style.overflow = 'hidden';
   const wrap = el(root, 'div', { position: 'absolute', inset: '0', transformOrigin: '50% 50%' });
   const cv = canvas(); wrap.append(cv); const g = cv.getContext('2d');
-  const A = [face(GREEN, PAPER, SUN, 'a'), face('#005200', PAPER, SUN, 'a')];
-  const B = [face(PAPER, GREEN, GREEN, 'b'), face(PAPER, GREEN, SUN, 'b'), face('#fffdf8', GREEN, RED, 'b')];
+  const A = [face(GREEN, PAPER, SUN), face('#005a00', PAPER, SUN)];
+  const B = [face(PAPER, GREEN, SUN), face(PAPER, GREEN, SUN), face('#fffdf8', GREEN, RED)], PLAIN = face(PAPER, PAPER, PAPER, true);
   // the beats, local to the shot
   const bt = (beats?.beats || []).map((x) => x - shot.at).filter((x) => x >= -0.01 && x < 3.2);
   const BS = [bt[0] ?? 0, bt[1] ?? 0.535, bt[2] ?? 1.07, bt[3] ?? 1.6];
   const T_B = 86.88 - shot.at, T_WM = BS[3] ?? 1.6;
-  // per-tile timing
+  // per-tile timing: one wave travelling diagonally in three steps on the beats, then the middle clears, centre outwards
   const tiles = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-    const d = c + r, band = Math.min(2, Math.floor(d / 8)), f1 = BS[band] + ((d % 8) / 8) * 0.22 + rnd() * 0.06;
-    const ring = Math.max(Math.abs(c - 7.5), Math.abs(r - 4)) , edge = c === 0 || r === 0 || c === COLS - 1 || r === ROWS - 1;
-    const f2 = edge ? 1e9 : Math.max(1.12 + (ring - 0.5) * 0.065, f1 + 0.4 + 0.03);
-    const pick = rnd(), bi = pick < 0.14 ? 2 : pick < 0.36 ? 1 : 0;
-    tiles.push({ c, r, f1, f2, a: A[rnd() < 0.5 ? 0 : 1], b: B[bi], edge });
+    const d = c + r, band = Math.min(2, Math.floor(d / 4.4)), f1 = BS[band] + ((d % 4.4) / 4.4) * 0.15 + rnd() * 0.04;
+    const ring = Math.max(Math.abs(c - 4), Math.abs(r - 2) * 1.6);
+    const f2 = Math.max(1.1 + ring * 0.09, f1 + 0.44);
+    const pick = rnd(), bi = pick < 0.14 ? 2 : pick < 0.45 ? 1 : 0;
+    tiles.push({ c, r, f1, f2, a: A[rnd() < 0.5 ? 0 : 1], b: B[bi] });
   }
-  const DUR = 0.4;
+  const DUR = 0.42, INSET = [120, 120, 1680, 840];
   // text
   const card = el(wrap, 'div', { position: 'absolute', left: '0', top: '0', width: '1920px', height: '1080px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)', paddingBottom: '6px' });
   const wm = el(card, 'div', { position: 'relative', overflow: 'hidden', padding: '0 14px 34px', margin: '0 0 -30px', whiteSpace: 'nowrap', font: '600 164px/1.12 var(--serif)', letterSpacing: '-0.025em' });
@@ -60,27 +72,24 @@ export async function create({ root, canvas, beats, shot, seed }) {
   const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '.06', mixBlendMode: 'multiply', pointerEvents: 'none' });
   grain.width = 480; grain.height = 270; const gg = grain.getContext('2d'), gi = gg.createImageData(480, 270);
 
-  const flip = (g, img, back, cx, cy, p, from, to) => { // one flip: a tile turning about its vertical axis
-    const k = clamp(p); if (k <= 0) return img === from; return false; };
-  void flip;
+  // a card turning: the old face squeezes about its middle, darkening as it goes, and the new face is revealed under it
+  const turn = (x, y, from, to, k) => {
+    const e = smooth(k), w = Math.max(0.001, 1 - e), sh = Math.sin(Math.PI * e);
+    g.drawImage(to, x - S / 2, y - S / 2); g.fillStyle = `rgba(40,30,10,${0.1 * sh})`; g.fillRect(x - S / 2, y - S / 2, S, S);
+    if (e > 0.95) return;
+    g.save(); g.translate(x, y); g.scale(w, 1 + 0.05 * sh); g.drawImage(from, -S / 2, -S / 2); g.fillStyle = `rgba(40,30,10,${0.3 * e})`; g.fillRect(-S / 2, -S / 2, S, S); g.restore();
+  };
   return {
     render(t) {
       t = clamp(t, 0, 5.2529);
-      g.fillStyle = '#d8d4cb'; g.fillRect(0, 0, W, H);
+      g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
       for (const T of tiles) {
-        const p1 = clamp((t - T.f1) / DUR), p2 = clamp((t - T.f2) / DUR);
-        const x = T.c * S + S / 2, y = T.r * S + S / 2;
-        let img, w = 1, h = 1, back = null;
-        // before the first flip: green; the first flip: green to paper pattern; the second flip: pattern to plain paper
-        if (p1 <= 0) img = T.a;
-        else if (p1 < 1) { const a = Math.PI * p1; w = Math.abs(Math.cos(a)); h = 1 + 0.07 * Math.sin(a); img = p1 < 0.5 ? T.a : T.b; back = 'old'; }
-        else if (p2 <= 0) img = T.b;
-        else if (p2 < 1) { const a = Math.PI * p2; w = Math.abs(Math.cos(a)); h = 1 + 0.07 * Math.sin(a); img = p2 < 0.5 ? T.b : null; back = '#ece8dc'; }
-        else img = null;
-        if (back && w < 0.999) { if (back === 'old') { g.save(); g.translate(x, y); g.drawImage(p1 > 0 && p1 < 1 ? T.a : T.b, -S / 2, -S / 2); g.fillStyle = 'rgba(0,25,5,.66)'; g.fillRect(-S / 2, -S / 2, S, S); g.restore(); } else { g.fillStyle = back; g.fillRect(x - S / 2, y - S / 2, S, S); } }
-        if (img) { g.save(); g.translate(x, y); g.scale(Math.max(0.001, w), h); g.drawImage(img, -S / 2, -S / 2); g.restore(); }
-        else { g.save(); g.translate(x, y); g.scale(Math.max(0.001, w), h); g.fillStyle = PAPER; g.fillRect(-S / 2, -S / 2, S, S); g.restore(); }
+        const p1 = clamp((t - T.f1) / DUR), p2 = clamp((t - T.f2) / DUR), x = OX + T.c * S + S / 2, y = T.r * S + S / 2;
+        if (p1 < 1) { if (p1 <= 0) g.drawImage(T.a, x - S / 2, y - S / 2); else turn(x, y, T.a, T.b, p1); continue; }
+        g.drawImage(T.b, x - S / 2, y - S / 2);   // the patterned tile stays in the border
+        if (p2 > 0) { g.save(); g.beginPath(); g.rect(...INSET); g.clip(); if (p2 < 1) turn(x, y, T.b, PLAIN, p2); else g.drawImage(PLAIN, x - S / 2, y - S / 2); g.restore(); }
       }
+      g.fillStyle = PAPER;
       // the clean card: a soft paper plate under the type once the middle has cleared (so the grout lines do not read through)
       const n = ls.length;
       ls.forEach((l, i) => { const a0 = T_WM - 0.28 + i * 0.012, k = outCubic((t - a0) / 0.42); l.style.transform = `translateY(${(1 - k) * 112}%)`; l.style.opacity = k > 0 ? '1' : '0'; });

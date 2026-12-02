@@ -50,12 +50,12 @@ void main() {
 const DOT_FS = `precision highp float; uniform float uLevel; uniform float uPaper; uniform vec3 uWhite; uniform vec3 uGold; uniform vec3 uInkDot; uniform vec2 uRes; uniform float uBeat;
 varying float vSeed; varying float vW; varying vec2 vPx;
 void main() {
-  float d = length(gl_PointCoord - 0.5) * 2.0; float a = smoothstep(1.0, 0.35, d);
+  float d = length(gl_PointCoord - 0.5) * 2.0; float a = max(smoothstep(1.0, 0.4, d), 0.3 * smoothstep(1.0, 0.0, d));
   vec3 night = mix(uWhite, uGold, step(0.62, vSeed) * 0.9 + 0.1 * vSeed);
   vec3 col = mix(night, uInkDot, uPaper);
-  vec2 q = (vPx / uRes - 0.5) * vec2(1.0, 0.9); float vig = 1.0 - 0.55 * smoothstep(0.35, 0.95, length(q));
-  float alpha = a * vW * uLevel * vig * mix(0.9 + 0.5 * uBeat, 0.5, uPaper);
-  gl_FragColor = vec4(col, alpha);
+  vec2 q = (vPx / uRes - 0.5) * vec2(1.0, 0.9); float vig = 1.0 - 0.4 * smoothstep(0.35, 0.95, length(q));
+  float alpha = a * vW * uLevel * vig * mix(1.25 + 0.5 * uBeat, 0.5, uPaper);
+  gl_FragColor = vec4(col, min(alpha, 1.0));
 }`;
 const GROUND_FS = `precision highp float; uniform vec2 uRes; uniform vec3 uTop; uniform vec3 uBot; uniform vec3 uGlowC; uniform vec2 uGlowP; uniform float uGlowR; uniform float uGlowA; uniform vec3 uPaperC; uniform float uPaper;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -85,12 +85,13 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   // ---- geography -------------------------------------------------------------------------------------------------
   const geo = await (await fetch(new URL('../lib/geo.json', import.meta.url))).json();
   const w = (lon, lat) => [lon * KX, lat];
-  const ptRaw = geo.outline.pt[0][0].map(([a, b]) => w(a, b)), esRaw = geo.outline.es[0][0].map(([a, b]) => w(a, b));
+  const pt50 = await (await fetch(new URL('../lib/weather-map-pt50.json', import.meta.url))).json();
+  const ptRaw = pt50.ring.slice(0, -1).map(([a, b]) => w(a, b)), esRaw = geo.outline.es[0][0].map(([a, b]) => w(a, b));
   // the pen's path: start at the Guadiana mouth (east end of the Algarve coast) and run west along the south coast
-  let ptRing = smoothRing(ptRaw, 6);
+  let ptRing = ptRaw.slice(); // the finer 1:50m outline, used as it is
   { const s0 = w(-7.42, 37.17); let bi = 0, bd = 1e9; ptRing.forEach((p, i) => { const d = Math.hypot(p[0] - s0[0], p[1] - s0[1]); if (d < bd) { bd = d; bi = i; } });
     ptRing = [...ptRing.slice(bi), ...ptRing.slice(0, bi)];
-    const nx = ptRing[Math.min(12, ptRing.length - 1)]; if (nx[0] > ptRing[0][0] + 0.0 && nx[1] > ptRing[0][1] + 0.05) ptRing.reverse(), ptRing.unshift(ptRing.pop()); }
+    if (ptRing[8][0] > ptRing[0][0] - 0.05) { ptRing.reverse(); ptRing.unshift(ptRing.pop()); } }
   const esRing = smoothRing(esRaw, 4);
   // arc length of the path (world units)
   const cum = [0]; for (let i = 1; i < ptRing.length; i++) cum.push(cum[i - 1] + Math.hypot(ptRing[i][0] - ptRing[i - 1][0], ptRing[i][1] - ptRing[i - 1][1]));
@@ -118,12 +119,12 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   for (const r of rings) { let carry = 0;
     for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], len = Math.hypot((b[0] - a[0]) / KO * KX, b[1] - a[1]); if (len < 1e-6) continue;
       for (let d = carry; d < len; d += 0.22) { const u = d / len, lon = (a[0] + (b[0] - a[0]) * u) / KO, lat = a[1] + (b[1] - a[1]) * u; if (lon < -26 || lon > 45 || lat < 34 || lat > 72) continue;
-        const ew = europeW(lon, lat) * clamp((38 - lon) / 14) * clamp((71 - lat) / 5); if (ew <= 0) continue; euPos.push(lon * KX, lat, 0); euSeed.push(0.35 + 0.65 * rnd()); euW.push(0.95 * ew); carry = d + 0.22 - len; }
+        const ew = europeW(lon, lat) * clamp((38 - lon) / 14) * clamp((71 - lat) / 5); if (ew <= 0) continue; euPos.push(lon * KX, lat, 0); euSeed.push(0.35 + 0.65 * rnd()); euW.push(1.0 * ew); carry = d + 0.22 - len; }
       carry = Math.max(0, carry - 0); if (carry >= 0.22) carry = 0; } }
   // land dots: a staggered grid nudged a little, inside the land only
   { let row = 0; for (let lat = 35.9; lat < 71; lat += 0.38 * 0.87, row++) for (let X = -26 * KX + (row % 2) * 0.19; X < 42 * KX; X += 0.38) {
       const x = X + (rnd() - 0.5) * 0.2, y = lat + (rnd() - 0.5) * 0.16, lon = x / KX;
-      if (europeW(lon, y) > 0 && landIn(lon, y)) { euPos.push(x, y, 0); euSeed.push(rnd() * 0.7); euW.push(0.42 * clamp((38 - lon) / 14) * clamp((71 - y) / 5)); } } }
+      if (europeW(lon, y) > 0 && landIn(lon, y)) { euPos.push(x, y, 0); euSeed.push(rnd() * 0.7); euW.push(0.6 * clamp((38 - lon) / 14) * clamp((71 - y) / 5)); } } }
   // the fine grid over Iberia: Portugal bright, Spain faint (Spain fades out as the paper comes)
   const fiPos = [], fiSeed = [], fiW = [];
   { const step = 0.082; let row = 0; for (let lat = 35.9; lat < 43.9; lat += step * 0.87, row++) for (let X = -11 * KX + (row % 2) * step / 2; X < 3.8 * KX; X += step) {
@@ -181,7 +182,7 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
       gU.uGlowC.value.set(...mixc(C.sun, C.warm, sstep(3.9, 4.5, t) * 0.6)); gU.uGlowP.value.set(alg[0] + 60, alg[1] + 340 - 470 * rise); gU.uGlowR.value = 420 + 560 * rise; gU.uGlowA.value = smooth((t - 2.8) / 0.9) * 0.8 * (1 - 0.4 * paper);
       // dots
       const euLevel = clamp((1 - sstep(1.4, 2.9, t)) * Math.min(1, t / 0.7 + 0.05), 0, 1), fiLevel = sstep(1.5, 2.7, t) * Math.min(1, t / 0.7);
-      euMat.uniforms.uLevel.value = euLevel; euMat.uniforms.uSize.value = 2.5; euMat.uniforms.uPaper.value = paper;
+      euMat.uniforms.uLevel.value = euLevel; euMat.uniforms.uSize.value = 3.6; euMat.uniforms.uPaper.value = paper;
       fiMat.uniforms.uLevel.value = fiLevel; fiMat.uniforms.uSize.value = 1.9; fiMat.uniforms.uPaper.value = paper;
       renderer.render(scene, cam3);
 
