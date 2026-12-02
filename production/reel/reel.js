@@ -109,7 +109,9 @@ function source(s, t) {
   if (s.scene === 'clip' && s.params?.framed) { const k = s.params.clip.split('/').pop().replace(/^line-[a-z0-9]+-/, ''), n = Math.round(((s.params.nframes) || 1e9));
     return { big: 1, frames: s.params.clip, at: s.params.clipAt, who: s.params.who ? [s.params.who, `${s.params.role} · ${s.params.place}`] : NAMES[k], nf: n }; }
   if (s.params?.window) { const w = s.params.window, g = Math.min(1, Math.max(0, (t - w.grow[0]) / (w.grow[1] - w.grow[0])));
-    return { big: g * g * (3 - 2 * g), frames: w.clip, at: w.clipAt, who: w.who || null, nf: w.nframes, own: true }; }
+    // a slow-motion stretch (the wave): from w.slow.from the clip runs at w.slow.rate; expressed as a shifted start for this t
+    const at = w.slow && t > w.slow.from ? t - ((t - w.slow.from) * w.slow.rate + (w.slow.from - w.clipAt)) : w.clipAt;
+    return { big: g * g * (3 - 2 * g), frames: w.clip, at, who: w.who || null, nf: w.nframes, own: true, rate: w.slow && t > w.slow.from ? w.slow.rate : 1 }; }
   if (s.scene === 'clip' || s.scene === 'finale' || s.pip === false) return null;
   const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.speech[1] + 0.4);
   return v ? { big: 0, frames: v.frames, at: v.at, who: v.who, nf: v.nframes } : null;
@@ -135,7 +137,7 @@ async function presenter(t, top) {
     if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url; v.className = 'pip-video'; pip.insertBefore(v, pipTag); pipVids.set(url, v); v.load(); }
     for (const [u, o] of pipVids) if (o !== v) { o.hidden = true; if (!o.paused) o.pause(); }
     v.hidden = false; pipImg.hidden = true;
-    const want = Math.min(Math.max(0, t - src.at), (v.duration || 1e9) - 0.04);
+    const want = Math.min(Math.max(0, t - src.at), (v.duration || 1e9) - 0.04); if (v.playbackRate !== (src.rate || 1)) v.playbackRate = src.rate || 1;
     if (v.readyState >= 1 && Math.abs(v.currentTime - want) > (PLAYING ? 0.2 : 0.03)) v.currentTime = want;
     if (PLAYING && v.paused && t - src.at < (v.duration || 1e9)) v.play().catch(() => {}); if (!PLAYING && !v.paused) v.pause();
     return;

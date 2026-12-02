@@ -7,7 +7,7 @@
   1920,
   1080
  ],
- "duration": 79.22,
+ "duration": 81.37,
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "script": "Site__Agent__Maestro site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7)",
  "cut_rule": "Every cut on a downbeat of Branco de Alentejo (music/branco-beats.json). The presenters' own clips carry the voices; they play as voice-over across the screen montages.",
@@ -97,7 +97,7 @@
      -2
     ],
     [
-     79.22,
+     81.37,
      -2
     ]
    ],
@@ -105,14 +105,14 @@
    "segments": [
     {
      "from": 0,
-     "to": 74.012,
+     "to": 76.168,
      "at": 0,
      "fade_out": 0.06
     },
     {
      "from": 185.765,
      "to": 191.2,
-     "at": 73.962,
+     "at": 76.118,
      "fade_in": 0.04,
      "fade_out": 0.3
     }
@@ -329,22 +329,25 @@
    "id": "s02-farmer",
    "at": 7.041,
    "dur": 6.475,
-   "scene": "clip",
+   "scene": "page",
    "params": {
-    "clip": "media/clips/line-a1-farmer",
-    "fps": 24,
-    "clipAt": 7.2,
-    "who": "O agricultor",
-    "role": "the farmer",
-    "place": "Barrocal",
-    "push": 0.04,
-    "framed": true,
-    "nframes": 217
+    "side": "right",
+    "shot": "media/capture/now.full.png",
+    "record": "media/capture/now.json",
+    "highlight": "heading"
    },
    "in": {
     "kind": "glide",
     "d": 0.5
-   }
+   },
+   "windowRect": [
+    96,
+    196,
+    720,
+    405
+   ],
+   "stamp": true,
+   "notes": "Dinis: no big centred presenter; the window on the left, the site on the right."
   },
   {
    "id": "s03-showcase",
@@ -457,22 +460,25 @@
    "id": "s10-fisherman",
    "at": 39.441,
    "dur": 4.311,
-   "scene": "clip",
+   "scene": "page",
    "params": {
-    "clip": "media/clips/line-d-fisherman",
-    "fps": 24,
-    "clipAt": 39.6,
-    "who": "O pescador",
-    "role": "the fisherman",
-    "place": "Harbour quay",
-    "push": 0.04,
-    "framed": true,
-    "nframes": 217
+    "side": "right",
+    "shot": "media/capture/newsroom.full.png",
+    "record": "media/capture/newsroom.json",
+    "highlight": "heading"
    },
    "in": {
     "kind": "glide",
     "d": 0.5
-   }
+   },
+   "windowRect": [
+    96,
+    196,
+    720,
+    405
+   ],
+   "stamp": true,
+   "notes": "Dinis: no big centred presenter; the window on the left, the site on the right."
   },
   {
    "id": "s11-fact-chain",
@@ -527,22 +533,25 @@
    "id": "s14-harvester",
    "at": 54.546,
    "dur": 2.156,
-   "scene": "clip",
+   "scene": "ask",
    "params": {
-    "clip": "media/clips/line-f-harvester",
-    "fps": 24,
-    "clipAt": 53.85,
-    "who": "A mariscadora",
-    "role": "the shellfish harvester",
-    "place": "Ria Formosa",
-    "push": 0.04,
-    "framed": true,
-    "nframes": 169
+    "side": "right",
+    "typed": false,
+    "frames": "media/capture/ask/frames/",
+    "record": "media/capture/ask.json"
    },
    "in": {
     "kind": "glide",
     "d": 0.5
-   }
+   },
+   "windowRect": [
+    96,
+    196,
+    720,
+    405
+   ],
+   "stamp": true,
+   "notes": "Dinis: no big centred presenter; the window on the left, the site on the right."
   },
   {
    "id": "s15-ask",
@@ -593,7 +602,7 @@
   {
    "id": "s19-quay",
    "at": 69.645,
-   "dur": 4.317,
+   "dur": 6.473,
    "scene": "showcase",
    "params": {
     "mode": "quay",
@@ -601,10 +610,14 @@
      "clip": "media/clips/close-four-quay",
      "clipAt": 67.945,
      "grow": [
-      72.75,
-      73.45
+      71.95,
+      72.75
      ],
-     "nframes": 145
+     "nframes": 145,
+     "slow": {
+      "from": 72.55,
+      "rate": 0.5
+     }
     }
    },
    "notes": "Dinis: the four are not the focus at first: they walk on the quay in the presenter window at the side while the site's visuals play; the attention moves to them when they wave (the window grows at 72.75 s). Line J over it.",
@@ -615,7 +628,7 @@
   },
   {
    "id": "s20-endcard",
-   "at": 73.962,
+   "at": 76.118,
    "dur": 5.253,
    "scene": "endcard",
    "params": {
@@ -652,8 +665,8 @@
    7.04
   ],
   [
-   73.962,
-   80.22
+   76.118,
+   82.37
   ]
  ],
  "label_note": "Dinis: the AI label in full on the first screen and the end card; a small tag bottom right in between (the brief asks for it throughout).",
