@@ -18,7 +18,7 @@ const A = JSON.parse(readFileSync(join(mediaDir, 'capture/articles.json'), 'utf8
 const out = join(mediaDir, 'out'); mkdirSync(out, { recursive: true });
 
 // layout (px, 1080x1920); everything that matters sits clear of the Reels/Shorts buttons (right edge, bottom 330 px)
-const L = { clip: [0, 300, 1080, 608], subs: [60, 940, 900, 170], win: [60, 1190, 960, 470], end: 3.0 };
+const L = { clip: [0, 300, 1080, 608], subs: [60, 926, 900, 214], win: [60, 1214, 960, 446], end: 3.0 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(here, 'fonts', f)).toString('base64')}) format('woff2')`; // the site's own fonts (OFL), inlined
 const css = `
@@ -55,6 +55,12 @@ function frameHtml(it, art) {
   <div style="position:absolute;left:${wx - 4}px;top:${wy - 4}px;width:${ww + 8}px;height:${wh + 8}px;border:4px solid var(--ink);border-radius:10px"></div>
   <div class="hole" style="left:${wx}px;top:${wy}px;width:${ww}px;height:${wh}px"></div>
   <div style="position:absolute;left:${wx}px;top:${wy + wh + 18}px;width:${ww}px;font-family:Mono;font-size:22px;line-height:1.35;color:var(--ink)">${esc(art.url.replace('https://', ''))}<br><span style="color:var(--muted)">the story as published, read ${esc(art.readLabel)}</span></div>`;
+}
+// The Portuguese line lights up word by word as it is spoken (timings from shorts/words.py), the English line under it
+function karaokeHtml(words, k, en) {
+  const [x, y, w, h] = L.subs;
+  const pt = words.map(([wd], j) => `<span style="color:${j < k ? '#ffffff' : j === k ? '#ffcf33' : '#8a8c92'}">${esc(wd)}</span>`).join(' ');
+  return `<style>${css}</style><div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center"><div style="max-width:${w}px;background:#121317f2;border-radius:14px;padding:12px 24px 14px;text-align:center;box-shadow:0 4px 0 var(--red)"><div style="font-family:Plex;font-weight:700;font-size:44px;line-height:1.14">${pt}</div><div style="font-family:Plex;font-weight:500;font-size:31px;line-height:1.2;color:#e9e5dc;margin-top:6px">${esc(en)}</div></div></div>`;
 }
 function subHtml(text) {
   // Dinis: subtitles "a bit bigger and easy to spot": bold white on a dark band, clear of the platforms' buttons
@@ -96,7 +102,23 @@ for (const it of S.items) {
   const d = join(out, it.id); mkdirSync(d, { recursive: true });
   // a frame with the two windows keyed out in pure green, so ffmpeg can put the clip and the story beneath it
   await shot(frameHtml(it, art), join(d, 'frame.png'), false);
-  for (let i = 0; i < subs.length; i++) await shot(subHtml(subs[i][2]), join(d, `sub${i}.png`));
+  const wf = join(here, 'words', it.id + '.json'), layers = [];
+  if (existsSync(wf)) {
+    // each Portuguese word joins the English chunk whose time it falls in; one layer per spoken word
+    const W = JSON.parse(readFileSync(wf, 'utf8')).words, chunks = it.subs.map(() => []);
+    if (it.chunks) it.chunks.forEach(([i0], c) => chunks[c].push(...W.slice(i0, c + 1 < it.chunks.length ? it.chunks[c + 1][0] : W.length))); // split by the Portuguese phrases
+    else for (const wd of W) { let best = 0; it.subs.forEach(([a], c) => { if (wd[1] >= a - 0.3) best = c; }); chunks[best].push(wd); }
+    it.subs.forEach(([a, b, en], c) => {
+      const ws = chunks[c]; if (!ws.length) { layers.push([a, b, subHtml(en)]); return; }
+      ws.forEach((wd, k) => layers.push([k ? wd[1] : Math.min(a, wd[1]), k + 1 < ws.length ? ws[k + 1][1] : b, karaokeHtml(ws, k, en)]));
+      layers.push([Math.max(b, ws[ws.length - 1][2]), Math.max(b, ws[ws.length - 1][2]), karaokeHtml(ws, ws.length, en)]);
+    });
+    // hold the fully lit line until the chunk's end (or the next chunk)
+    for (let q = 0; q < layers.length - 1; q++) if (layers[q][1] < layers[q][0]) layers[q][1] = layers[q][0];
+  } else for (const [a, b, en] of it.subs) layers.push([a, b, subHtml(en)]);
+  for (const g of subs.slice(it.subs.length)) layers.push([g[0], g[1], subHtml(g[2])]);
+  subs.length = 0; layers.filter(([a, b]) => b > a).forEach((l) => subs.push(l));
+  for (let i = 0; i < subs.length; i++) await shot(subs[i][2], join(d, `sub${i}.png`));
   await shot(endHtml(it, art), join(d, 'end.png'), false);
   const dur = probe(clip), total = dur + L.end, [cx, cy, cw, ch] = L.clip, [wx, wy, ww, wh] = L.win;
   // the story window: the capture scaled to the window's width, scrolling from the masthead down through the headline

@@ -13,27 +13,55 @@
    "article": "alcoutim-council-in-a-weeding-robot-project.html",
    "subs": [
     [
-     0.2,
-     0.95,
+     0,
+     1.18,
      "Good evening."
     ],
     [
-     1.25,
-     6.4,
+     1.15,
+     3.94,
      "In Alcoutim, the council is a partner in a project"
     ],
     [
-     6.55,
-     8.95,
-     "for an AI robot that removes weeds without herbicides."
+     3.91,
+     6.16,
+     "for an AI robot"
     ],
     [
-     9.37,
-     12.9,
+     6.13,
+     9.76,
+     "that removes weeds without herbicides."
+    ],
+    [
+     9.73,
+     12.98,
      "Now there's a helper who never complains about his back!"
     ]
    ],
-   "end_gag": "2026/12/02/gag-farmer-alcoutim-v2"
+   "end_gag": "2026/12/02/gag-farmer-alcoutim-v2",
+   "chunks": [
+    [
+     0,
+     "Good evening."
+    ],
+    [
+     2,
+     "In Alcoutim, the council is a partner in a project"
+    ],
+    [
+     11,
+     "for an AI robot"
+    ],
+    [
+     17,
+     "that removes weeds without herbicides."
+    ],
+    [
+     24,
+     "Now there's a helper who never complains about his back!"
+    ]
+   ],
+   "chunks_about": "[first Portuguese word index in shorts/words/<id>.json, English line]; times come from the words"
   },
   {
    "id": "short-03-monchique",
@@ -46,22 +74,46 @@
    "article": "monchique-ai-in-the-accounts-not-the-forest.html",
    "subs": [
     [
-     0.3,
-     5.0,
-     "In Monchique, the AI is in the accounts, not the forest."
+     0,
+     3.86,
+     "In Monchique, the AI is in the accounts,"
     ],
     [
-     5.4,
-     9.15,
+     3.83,
+     5.32,
+     "not the forest."
+    ],
+    [
+     5.29,
+     9.5,
      "A local company pairs AI with flesh-and-blood accountants."
     ],
     [
-     9.6,
-     12.0,
+     9.47,
+     12.06,
      "At last, someone to do the household sums!"
     ]
    ],
-   "end_gag": "2026/12/02/gag-farmwoman-monchique"
+   "end_gag": "2026/12/02/gag-farmwoman-monchique",
+   "chunks": [
+    [
+     0,
+     "In Monchique, the AI is in the accounts,"
+    ],
+    [
+     8,
+     "not the forest."
+    ],
+    [
+     12,
+     "A local company pairs AI with flesh-and-blood accountants."
+    ],
+    [
+     24,
+     "At last, someone to do the household sums!"
+    ]
+   ],
+   "chunks_about": "[first Portuguese word index in shorts/words/<id>.json, English line]; times come from the words"
   },
   {
    "id": "short-04-olhao",
@@ -74,27 +126,46 @@
    "article": "olhao-the-ai-path-runs-through-the-fish-farm.html",
    "subs": [
     [
-     0.0,
-     1.25,
+     0,
+     1.38,
      "Here on the Ria Formosa."
     ],
     [
-     1.43,
-     3.6,
+     1.35,
+     4.28,
      "In Olhão, SPAROS wants to use AI"
     ],
     [
-     3.65,
-     6.2,
+     4.25,
+     7.04,
      "to make fish feed."
     ],
     [
-     7.17,
-     10.0,
+     7.01,
+     9.96,
      "The fish, for now, have declined to comment."
     ]
    ],
-   "end_gag": "2026/12/02/gag-harvester-olhao"
+   "end_gag": "2026/12/02/gag-harvester-olhao",
+   "chunks": [
+    [
+     0,
+     "Here on the Ria Formosa."
+    ],
+    [
+     4,
+     "In Olhão, SPAROS wants to use AI"
+    ],
+    [
+     12,
+     "to make fish feed."
+    ],
+    [
+     17,
+     "The fish, for now, have declined to comment."
+    ]
+   ],
+   "chunks_about": "[first Portuguese word index in shorts/words/<id>.json, English line]; times come from the words"
   },
   {
    "id": "short-05-atm",
@@ -107,27 +178,55 @@
    "article": "atm-currency-conversion-portugal-mark-up.html",
    "subs": [
     [
-     0.5,
-     1.2,
+     0,
+     1.26,
      "Attention!"
     ],
     [
-     1.34,
-     3.9,
+     1.23,
+     2.74,
      "At a cash machine in Portugal,"
     ],
     [
-     3.95,
-     6.8,
-     "the machine wanted to convert to pounds at 13.6% more."
+     2.71,
+     4.6,
+     "the machine wanted to convert to pounds"
     ],
     [
-     7.0,
-     10.0,
+     4.57,
+     7.06,
+     "at 13.6% more."
+    ],
+    [
+     7.03,
+     10.36,
      "Grandma's advice: always choose the local currency!"
     ]
    ],
-   "end_gag": "2026/12/02/gag-farmwoman-atm"
+   "end_gag": "2026/12/02/gag-farmwoman-atm",
+   "chunks": [
+    [
+     0,
+     "Attention!"
+    ],
+    [
+     1,
+     "At a cash machine in Portugal,"
+    ],
+    [
+     5,
+     "the machine wanted to convert to pounds"
+    ],
+    [
+     11,
+     "at 13.6% more."
+    ],
+    [
+     19,
+     "Grandma's advice: always choose the local currency!"
+    ]
+   ],
+   "chunks_about": "[first Portuguese word index in shorts/words/<id>.json, English line]; times come from the words"
   },
   {
    "id": "short-06-quay",
@@ -140,38 +239,65 @@
    "article": "aws-interruption-and-ai-tool-reported-and-denied.html",
    "subs": [
     [
-     0.3,
-     1.6,
+     0,
+     1.68,
      "Live from the quay."
     ],
     [
-     1.95,
-     4.75,
+     1.65,
+     4.42,
      "Amazon says a failure in one AWS service"
     ],
     [
-     4.95,
-     7.65,
+     4.39,
+     8.02,
      "was human error, not AI."
     ],
     [
-     8.2,
-     10.4,
+     7.99,
+     11.36,
      "Some say otherwise, and Amazon denies it."
     ],
     [
-     10.56,
-     11.95,
+     11.33,
+     12.62,
      "Hey! And this..."
     ],
     [
-     12.15,
-     13.9,
+     12.59,
+     13.94,
      "...wasn't AI either!"
     ]
    ],
    "end_gag": "2026/12/02/gag-fisherman-aws",
-   "approved": "Dinis, 2 Dec 2026: \"Yes, make the fisherman short. It's funny ... it's a global news, right? So it's fine.\""
+   "approved": "Dinis, 2 Dec 2026: \"Yes, make the fisherman short. It's funny ... it's a global news, right? So it's fine.\"",
+   "chunks": [
+    [
+     0,
+     "Live from the quay."
+    ],
+    [
+     4,
+     "Amazon says a failure in one AWS service"
+    ],
+    [
+     14,
+     "was human error, not AI."
+    ],
+    [
+     22,
+     "Some say otherwise, and Amazon denies it."
+    ],
+    [
+     31,
+     "Hey! And this..."
+    ],
+    [
+     35,
+     "...wasn't AI either!"
+    ]
+   ],
+   "chunks_about": "[first Portuguese word index in shorts/words/<id>.json, English line]; times come from the words"
   }
  ],
  "dropped": [
