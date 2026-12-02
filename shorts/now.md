@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 04:50: Vault 556k0zqh read (read only; key from the public higgsfield.platform.sovereignweb.site/data/vault.json, kept outside git). All five Shorts rebuilt from the labelled vault clips, subtitles re-timed to them, each with its 4 s end gag ("Entretanto... · Meanwhile..."); our label moved to the clip's bottom left so the vault's own AI strip stays readable. 17 to 21 s each.
+
 - 2026-12-02 04:35: All five Portuguese Shorts made (Dinis: "use the Portuguese ones"). Olhão and the ATM carry the approved ElevenLabs recordings (read from their flows, no credits), placed on the lips as the vault copies were; the ATM says 13.6%, as the story does. Checker passed both stories. End gags: asked higgsfield-portfolio.b for their files.
 
 - 2026-12-02 04:25: Dinis: make the fisherman AWS Short (done, 17 s); Portuguese and UK flags on every Short (done: "Em português · English subtitles"); drop the payment desk story (dropped). Alcoutim and Monchique rebuilt with the flags.

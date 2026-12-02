@@ -1,5 +1,5 @@
 {
- "about": "The PrompTugal.news Shorts: each is one news-reading clip by higgsfield-portfolio.b (vault 556k0zqh, Round 13) with the real promptugal.news story it reads, stacked in 9:16. Built by shorts/build.mjs. Raw = the Higgsfield output of the same take, used until the vault copy arrives; 'vault' = the copy with its audio fix and label.",
+ "about": "The PrompTugal.news Shorts: each is one news-reading clip by higgsfield-portfolio.b (vault 556k0zqh, Round 13) with the real promptugal.news story it reads, stacked in 9:16. Built by shorts/build.mjs. Clips and end gags come from the vault (read only, the read key from higgsfield.platform.sovereignweb.site/data/vault.json, never in git).",
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "items": [
   {
@@ -7,24 +7,24 @@
    "title": "Alcoutim's council is a partner in an AI weeding robot project",
    "who": "O agricultor · the farmer",
    "kind": "News desk",
-   "clip": "raw:b9258fa0-0241-41e5-9ffa-4e615a8bebf8",
+   "clip": "vault 556k0zqh 2026/12/02/news-pt-anchor-farmer-alcoutim",
    "vault": "2026/12/02/news-pt-anchor-farmer-alcoutim",
    "needs_vault": false,
    "article": "alcoutim-council-in-a-weeding-robot-project.html",
    "subs": [
     [
-     0.37,
-     0.86,
+     0.2,
+     0.95,
      "Good evening."
     ],
     [
-     1.5,
-     9.0,
+     1.25,
+     8.95,
      "In Alcoutim, the council is a partner in a project for an AI robot that removes weeds without herbicides."
     ],
     [
-     9.28,
-     12.6,
+     9.37,
+     12.9,
      "Now there's a helper who never complains about his back!"
     ]
    ],
@@ -35,24 +35,24 @@
    "title": "In Monchique, the AI is in the accounts, not the forest",
    "who": "A lavradora · the farm woman",
    "kind": "News desk",
-   "clip": "raw:5f3dd041-9319-4385-a39f-0df1bf46931f",
+   "clip": "vault 556k0zqh 2026/12/02/news-pt-anchor-farmwoman-monchique",
    "vault": "2026/12/02/news-pt-anchor-farmwoman-monchique",
    "needs_vault": false,
    "article": "monchique-ai-in-the-accounts-not-the-forest.html",
    "subs": [
     [
-     0.31,
-     4.34,
+     0.3,
+     5.0,
      "In Monchique, the AI is in the accounts, not the forest."
     ],
     [
-     4.81,
-     8.86,
+     5.4,
+     9.15,
      "A local company pairs AI with flesh-and-blood accountants."
     ],
     [
-     9.22,
-     11.8,
+     9.6,
+     12.0,
      "At last, someone to do the household sums!"
     ]
    ],
@@ -63,24 +63,24 @@
    "title": "In Olhão, the AI path runs through the fish farm",
    "who": "A mariscadora · the shellfish harvester",
    "kind": "Field report",
-   "clip": "raw:b0a8ded8-88b7-408a-a969-82257d5229f8 + ElevenLabs 0NL648iLCh6N7ZbfbovA/486voulezIUTzWQ2D87M placed phrase by phrase at 0, 2.35, 7.38 s",
+   "clip": "vault 556k0zqh 2026/12/02/news-pt-field-harvester-olhao",
    "vault": "2026/12/02/news-pt-field-harvester-olhao",
    "needs_vault": false,
    "article": "olhao-the-ai-path-runs-through-the-fish-farm.html",
    "subs": [
     [
      0.0,
-     1.2,
+     1.25,
      "Here on the Ria Formosa."
     ],
     [
-     1.4,
-     6.4,
+     1.43,
+     6.2,
      "In Olhão, SPAROS wants to use AI to make fish feed."
     ],
     [
-     7.46,
-     10.2,
+     7.17,
+     10.0,
      "The fish, for now, have declined to comment."
     ]
    ],
@@ -91,7 +91,7 @@
    "title": "A Portuguese ATM offered a 13.6% mark-up, twice, with a flag",
    "who": "A lavradora · the farm woman",
    "kind": "Field report",
-   "clip": "raw:c495ad69-7682-46c7-a3cb-dd8cb8fe40f5 + ElevenLabs h8jEZsvNCblg7kBaK7vv/i33JdZgjfWyvjEFhBLuq shifted 0.47 s (says 13.6%, as the story does)",
+   "clip": "vault 556k0zqh 2026/12/02/news-pt-field-farmwoman-atm",
    "vault": "2026/12/02/news-pt-field-farmwoman-atm",
    "needs_vault": false,
    "article": "atm-currency-conversion-portugal-mark-up.html",
@@ -103,12 +103,12 @@
     ],
     [
      1.34,
-     6.78,
+     6.8,
      "At a cash machine in Portugal, the machine wanted to convert to pounds at 13.6% more."
     ],
     [
      7.0,
-     10.2,
+     10.0,
      "Grandma's advice: always choose the local currency!"
     ]
    ],
@@ -119,34 +119,34 @@
    "title": "AWS interruption and an AI tool: what is reported and denied",
    "who": "O pescador · the fisherman",
    "kind": "Field report",
-   "clip": "raw:446efda2-436d-4282-95bf-5818e95de755",
+   "clip": "vault 556k0zqh 2026/12/02/news-pt-field-fisherman-aws",
    "vault": "2026/12/02/news-pt-field-fisherman-aws",
    "needs_vault": false,
    "article": "aws-interruption-and-ai-tool-reported-and-denied.html",
    "subs": [
     [
-     0.0,
-     1.2,
+     0.3,
+     1.6,
      "Live from the quay."
     ],
     [
-     1.41,
-     7.2,
+     1.95,
+     7.65,
      "Amazon says a failure in one AWS service was human error, not AI."
     ],
     [
-     7.45,
+     8.2,
      10.4,
      "Some say otherwise, and Amazon denies it."
     ],
     [
-     10.59,
-     12.3,
+     10.56,
+     11.95,
      "Hey! And this..."
     ],
     [
-     12.4,
-     14.0,
+     12.15,
+     13.9,
      "...wasn't AI either!"
     ]
    ],

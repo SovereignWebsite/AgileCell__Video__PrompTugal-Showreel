@@ -50,7 +50,7 @@ function frameHtml(it, art) {
     <div style="font-family:Newsreader;font-weight:600;font-size:38px;line-height:1.1;color:var(--ink);margin-top:4px">${esc(art.title)}</div>
   </div>
   <div class="hole" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px"></div>
-  <div style="position:absolute;left:24px;top:${cy + 18}px;background:#121317e6;color:#fff;font-family:Plex;font-weight:600;font-size:25px;line-height:1.25;padding:8px 14px;border-radius:6px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
+  <div style="position:absolute;left:20px;top:${cy + ch - 92}px;background:#121317e6;color:#fff;font-family:Plex;font-weight:600;font-size:25px;line-height:1.25;padding:8px 14px;border-radius:6px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
   <div style="position:absolute;left:${wx}px;top:${wy - 56}px;font-family:Mono;font-size:24px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">A notícia · The real story</div>
   <div style="position:absolute;left:${wx - 4}px;top:${wy - 4}px;width:${ww + 8}px;height:${wh + 8}px;border:4px solid var(--ink);border-radius:10px"></div>
   <div class="hole" style="left:${wx}px;top:${wy}px;width:${ww}px;height:${wh}px"></div>
@@ -79,14 +79,22 @@ const probe = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entri
 
 for (const it of S.items) {
   if (only.length && !only.includes(it.id)) continue;
-  const clip = join(mediaDir, 'clips', it.id + '.mp4');
-  if (!existsSync(clip)) { console.warn('skip (no clip yet):', it.id); continue; }
+  const news = join(mediaDir, 'clips', it.id + '.mp4');
+  if (!existsSync(news)) { console.warn('skip (no clip yet):', it.id); continue; }
+  // the end gag (higgsfield-portfolio.b, silent, 4 s): joined after the news clip, with a 'Meanwhile' caption over it
+  const gag = join(mediaDir, 'gags', it.id + '.mp4'); let clip = news; const subs = [...it.subs];
+  if (existsSync(gag)) {
+    const nd = probe(news); clip = join(out, it.id + '.joined.mp4');
+    ff(['-i', news, '-i', gag, '-filter_complex', `[0:v]scale=854:480,setsar=1,fps=30[a];[1:v]scale=854:480,setsar=1,fps=30[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]aresample=48000,apad=pad_dur=${probe(gag) + 0.1}[s]`,
+      '-map', '[v]', '-map', '[s]', '-t', String(nd + probe(gag)), '-c:v', 'libx264', '-crf', '14', '-c:a', 'pcm_s16le', clip.replace('.mp4', '.mov')]);
+    clip = clip.replace('.mp4', '.mov'); subs.push([nd + 0.15, nd + probe(gag), 'Entretanto... · Meanwhile...']);
+  }
   const art = { ...A[it.article] }; art.title = art.title || it.title;
   art.readLabel = new Date(art.read).toUTCString().slice(5, 16);
   const d = join(out, it.id); mkdirSync(d, { recursive: true });
   // a frame with the two windows keyed out in pure green, so ffmpeg can put the clip and the story beneath it
   await shot(frameHtml(it, art), join(d, 'frame.png'), false);
-  for (let i = 0; i < it.subs.length; i++) await shot(subHtml(it.subs[i][2]), join(d, `sub${i}.png`));
+  for (let i = 0; i < subs.length; i++) await shot(subHtml(subs[i][2]), join(d, `sub${i}.png`));
   await shot(endHtml(it, art), join(d, 'end.png'), false);
   const dur = probe(clip), total = dur + L.end, [cx, cy, cw, ch] = L.clip, [wx, wy, ww, wh] = L.win;
   // the story window: the capture scaled to the window's width, scrolling from the masthead down through the headline
@@ -94,8 +102,8 @@ for (const it of S.items) {
   const k = ww / 1080, y0 = Math.round(150 * k), scroll = Math.round(1250 * k), hold = 3.5; // hold on the masthead and headline, then scroll
   const inputs = ['-loop', '1', '-t', String(total), '-i', join(d, 'frame.png'), '-i', clip,
     '-loop', '1', '-t', String(total), '-i', join(mediaDir, 'capture', it.article + '.png')];
-  it.subs.forEach((_, i) => inputs.push('-loop', '1', '-t', String(total), '-i', join(d, `sub${i}.png`)));
-  const endIdx = 3 + it.subs.length; inputs.push('-loop', '1', '-t', String(total), '-i', join(d, 'end.png'));
+  subs.forEach((_, i) => inputs.push('-loop', '1', '-t', String(total), '-i', join(d, `sub${i}.png`)));
+  const endIdx = 3 + subs.length; inputs.push('-loop', '1', '-t', String(total), '-i', join(d, 'end.png'));
   const f = [
     `color=c=0xf6f3ec:s=1080x1920:r=30:d=${total}[bg]`,
     `[1:v]scale=${cw}:${ch}:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=${L.end}[cl]`,
@@ -104,7 +112,7 @@ for (const it of S.items) {
     `[0:v]colorkey=0x00ff00:0.1:0.0[fr]`, `[a2][fr]overlay=0:0[a3]`,
   ];
   let last = 'a3';
-  it.subs.forEach(([t0, t1], i) => { f.push(`[${last}][${3 + i}:v]overlay=0:0:enable='between(t,${t0},${t1})'[s${i}]`); last = `s${i}`; });
+  subs.forEach(([t0, t1], i) => { f.push(`[${last}][${3 + i}:v]overlay=0:0:enable='between(t,${t0},${t1})'[s${i}]`); last = `s${i}`; });
   f.push(`[${endIdx}:v]format=rgba,fade=t=in:st=${dur}:d=0.35:alpha=1[en]`, `[${last}][en]overlay=0:0:enable='gte(t,${dur})',format=yuv420p[v]`);
   f.push(`[1:a]aresample=48000,apad=pad_dur=${L.end},loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
   const master = join(out, it.id + '.mp4');
