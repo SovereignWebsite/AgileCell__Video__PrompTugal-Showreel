@@ -1,0 +1,11 @@
+PrompTugal.news: Portugal, town by town (the showreel, v1 = edit v0.5, 87.8 s, 2 Dec 2026)
+Credits, from the cell's own records (production/timeline.json, team/team.json, chronicle.md).
+
+Made by: the agile cell AgileCell__Video__PrompTugal-Showreel (keeper b.showreel), for PrompTugal.news. Owner: Dinis Cruz.
+Script: the brief in Site__Agent__Maestro, site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7).
+Presenters and their voices: made by AI (synthetic presenters, not real people), one clip per script line, by higgsfield-portfolio.b (vault 556k0zqh). Shown with the label "Apresentadores e vozes feitos por IA / Presenters and voices made by AI".
+Music: "Branco de Alentejo", made with Suno (d517449d), used under our licence (Dinis, 2 Dec 2026).
+Website shots: captures of the live PrompTugal.news sites (promptugal.news and its sister sites), dated on screen.
+Weather data: IPMA observations and warnings, via weather.promptugal.news (reading of 1 Dec 2026, 17:00 UTC).
+Fonts: Newsreader (Production Type) and IBM Plex Sans and IBM Plex Mono (IBM), all SIL Open Font License 1.1 (the sites' own font files).
+Pictures and motion: drawn by the cell's own code (WebGL and HTML), production/reel/.

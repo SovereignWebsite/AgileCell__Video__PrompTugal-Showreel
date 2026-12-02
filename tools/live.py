@@ -21,6 +21,7 @@ os.makedirs(os.path.join(OUT, 'music'), exist_ok=True)
 for f in glob.glob(os.path.join(P, 'music/*.json')): shutil.copy(f, os.path.join(OUT, 'music', os.path.basename(f)))
 TL = json.load(open(os.path.join(P, 'timeline.json')))
 json.dump(TL, open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False)
+for f in glob.glob(os.path.join(P, 'data-*.json')): shutil.copy(f, OUT)  # data the scenes read (the weather snapshot): it was missing, so s05 threw in the live player
 if os.path.exists(os.path.join(P, 'timeline-vertical.json')):  # the vertical cut for Instagram: same edit, 1080x1920
     shutil.copy(os.path.join(P, 'timeline-vertical.json'), os.path.join(OUT, 'timeline-vertical.json'))
 
