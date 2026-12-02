@@ -215,11 +215,14 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
     requestAnimationFrame(tick);
   };
   const set = (on) => { PLAYING = on; btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', String(on));
-    if (on) { if (au.ended || pos >= total - 0.05) pos = 0; au.currentTime = pos; au.play(); requestAnimationFrame(tick); } else { au.pause(); for (const v of vids.values()) v.pause(); pos = au.currentTime; show(pos); } };
+    if (on) { if (au.ended || pos >= total - 0.05) pos = 0; const go = () => { au.currentTime = pos; requestAnimationFrame(tick); };
+      if (au.readyState >= 1) go(); else au.addEventListener('loadedmetadata', go, { once: true }); // iOS loads the sound only on the tap
+      au.play().catch(() => set(false)); } else { au.pause(); for (const v of vids.values()) v.pause(); pos = au.currentTime; show(pos); } };
   const seek = (t) => { t = Math.max(0, Math.min(total - 0.001, t)); pos = t; au.currentTime = t; if (!PLAYING) show(t); history.replaceState(null, '', `#t=${t.toFixed(2)}`); };
   const scene = (d) => { const i = shots.indexOf(shotAt(pos + 0.001)), j = Math.max(0, Math.min(shots.length - 1, i + d)); seek(shots[j].at + 0.001); };
   btn.addEventListener('click', () => set(!PLAYING));
-  for (const b of document.querySelectorAll('.bar button')) b.addEventListener('pointerup', () => b.blur()); // after a mouse click, Space is the film's again au.addEventListener('ended', () => set(false));
+  for (const b of document.querySelectorAll('.bar button')) b.addEventListener('pointerup', () => b.blur()); // after a mouse click, Space is the film's again
+  au.addEventListener('ended', () => set(false));
   // the mouse: click or drag along the bar to scrub; the wheel over the picture steps (one frame, or one second with Shift)
   const track = document.querySelector('[data-role=track]');
   if (track) { let drag = false; const at = (e) => { const r = track.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * total); };

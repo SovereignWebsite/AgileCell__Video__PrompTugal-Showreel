@@ -70,7 +70,8 @@ addEventListener('resize', fit); fit();
 <script type="module">
 // enable Play once the first frame is drawn and the soundtrack can play through
 const btn = document.querySelector('[data-act=play]'), au = document.querySelector('audio[data-mix]');
-const ready = () => document.querySelector('[data-reel]').dataset.ready === '1' && au.readyState >= 3;
+const t0 = Date.now(); // iOS Safari loads no sound before a tap, so after 2 s the drawn picture is enough: the tap loads the sound
+const ready = () => document.querySelector('[data-reel]').dataset.ready === '1' && (au.readyState >= 3 || Date.now() - t0 > 2000);
 const poll = setInterval(() => { if (ready()) { clearInterval(poll); btn.disabled = false; btn.textContent = 'Play'; } }, 200);
 </script>
 </body>
