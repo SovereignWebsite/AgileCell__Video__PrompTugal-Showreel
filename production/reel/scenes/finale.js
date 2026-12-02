@@ -7,23 +7,20 @@ export const meta = { id: 'finale', title: 'Finale: the line, the cuts, the wall
 export async function create({ canvas, params, shot, beats, img, W, H }) {
   await document.fonts.load('600 150px Newsreader'); await document.fonts.load('400 20px "IBM Plex Mono"');
   const cv = canvas(), g = cv.getContext('2d'), C = params.clips, fps = 24;
-  const DOWN = 76.12, bts = (beats?.beats || []).filter((b) => b >= shot.at - 0.1 && b <= shot.at + shot.dur);
-  const CUT = 32;
-  // film-time plan: [from, id, clip time at `from`, scale push]
-  const [fl0, fc0] = params.farmerLine, [hl0, hc0] = params.harvesterLine;
+  const DOWN = params.wordmarkAt || 76.12, bts = (beats?.beats || []).filter((b) => b >= shot.at - 0.1 && b <= shot.at + shot.dur);
+  const CUT = 32, [S1, S2] = params.speakers, FOUR = params.four, DOWN2 = params.wordmarkAt || DOWN;
+  const N = {}; // frame counts, found by probing the first request that fails (clips are about 95 to 217 frames)
+  const count = { [S1.clip]: 95, [S2.clip]: 95, [FOUR.farmer]: 217, [FOUR.farmwoman]: 193, [FOUR.fisherman]: 217, [FOUR.harvester]: 169 };
   const plan = [
-    { a: 0, b: 72.4, id: 'farmer', at: (f) => f - fl0 + fc0 },
-    { a: 72.4, b: 74.6, id: 'harvester', at: (f) => f - 72.6 + hc0 },
-    { a: 74.6, b: 75.04, id: 'accordion', at: (f) => f - 74.6 + 0.6 },
-    { a: 75.04, b: 75.58, id: 'dancer', at: (f) => f - 75.04 + 0.6 },
-    { a: 75.58, b: DOWN, id: 'couple', at: (f) => f - 75.58 + 0.6 },
+    { a: 0, b: 75.04, clip: S2.clip, at: (f) => (f - S2.at), pre: S1 },
+    { a: 75.04, b: 75.58, clip: FOUR.farmwoman, at: (f) => f - 75.04 + 5.0 },
+    { a: 75.58, b: DOWN2, clip: FOUR.fisherman, at: (f) => f - 75.58 + 7.0 },
   ];
-  void hl0;
-  const N = { farmer: 289, farmwoman: 313, fisherman: 313, harvester: 553, accordion: 121, dancer: 121, couple: 121 };
-  const frameOf = (id, ct) => Math.max(1, Math.min(N[id], Math.floor(ct * fps) + 1));
-  const get = (id, n) => img(`../${C[id]}/${String(n).padStart(5, '0')}.jpg`).catch(() => null);
+  void N;
+  const frameOf = (clip, ct) => Math.max(1, Math.min(count[clip], Math.floor(ct * fps) + 1));
+  const get = (clip, n) => img(`../${clip}/${String(n).padStart(5, '0')}.jpg`).catch(() => null);
   // grid: each presenter plays from a silent-looking stretch (clip time offsets chosen by eye in the stills)
-  const GRID = [['farmer', 0.3], ['farmwoman', 0.3], ['fisherman', 0.3], ['harvester', 0.3]];
+  const GRID = [[FOUR.farmer, 1.0], [FOUR.farmwoman, 5.0], [FOUR.fisherman, 6.5], [FOUR.harvester, 1.0]];
   const draw = (im, x, y, w, h, zoom = 1, ox = 0.5, oy = 0.4) => {
     if (!im) return; const sw = 1280, sh = 720 - CUT, ar = w / h; let cw = sw / zoom, ch = cw / ar; if (ch > sh / zoom) { ch = sh / zoom; cw = ch * ar; }
     const cx = clamp((sw - cw) * ox, 0, sw - cw), cy = CUT + clamp((sh - ch) * oy, 0, sh - ch);
@@ -41,13 +38,13 @@ export async function create({ canvas, params, shot, beats, img, W, H }) {
       t = clamp(t, 0, shot.dur); const f = shot.at + t;
       g.fillStyle = '#121317'; g.fillRect(0, 0, W, H);
       if (f < DOWN) {
-        const seg = plan.find((p) => f >= (p.a || shot.at) && f < p.b) || plan[plan.length - 1];
-        const segA = seg.a || shot.at, im = await get(seg.id, frameOf(seg.id, seg.at(f)));
-        const bs = since(f), local = f - segA, cutaway = N[seg.id] === 121;
+        const seg = f < S2.at ? { a: 0, b: S2.at, clip: S1.clip, at: (x) => x - S1.at } : (plan.find((p) => f >= (p.a || shot.at) && f < p.b) || plan[plan.length - 1]);
+        const segA = seg.a || shot.at, im = await get(seg.clip, frameOf(seg.clip, seg.at(f)));
+        const bs = since(f), local = f - segA, cutaway = seg.clip === FOUR.farmwoman || seg.clip === FOUR.fisherman;
         // slow push over the segment, a small punch on each beat (anticipation: none, the hit lands on the beat)
         const punch = 0.022 * Math.max(0, 1 - bs / 0.22), s = 1 + (cutaway ? 0.1 * (1 - smooth(local / 0.5)) : 0.05 * smooth((f - segA) / 3)) + punch;
-        draw(im, 0, 0, W, H, s, seg.id === 'harvester' ? 0.5 : 0.5, 0.35); grade(0, 0, W, H);
-        const fa = Math.max(0, 1 - local / 0.12) * (segA > shot.at ? 0.22 : 0) + (plan.some((p) => p.a && Math.abs(f - p.a) < 0.3) ? 0 : 0.07 * Math.max(0, 1 - bs / 0.12));
+        draw(im, 0, 0, W, H, s, 0.5, 0.35); grade(0, 0, W, H);
+        const fa = Math.max(0, 1 - local / 0.12) * (segA > shot.at && f >= 75.0 ? 0.22 : 0) + (plan.some((p) => p.a && Math.abs(f - p.a) < 0.3) ? 0 : 0.07 * Math.max(0, 1 - bs / 0.12));
         if (fa > 0) { g.fillStyle = `rgba(246,243,236,${fa.toFixed(3)})`; g.fillRect(0, 0, W, H); }
         if (f >= DOWN - 0.12) { g.fillStyle = `rgba(246,243,236,${((f - DOWN + 0.12) * 0).toFixed(2)})`; }
       } else {
