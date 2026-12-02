@@ -8,8 +8,8 @@
   },
   {
    "id": "W2",
-   "what": "Lines F and G: the site fixes",
-   "detail": "Dinis: the site is being fixed (the Ask page still talks about Web Summit; no page has the daily brief wording). The lines stay as scripted; the Ask and newsletter pages are re-captured and re-checked once the fixes are live, before release."
+   "what": "Line G: the site gains a daily brief page, or the line changes?",
+   "detail": "The Ask page fix (no Web Summit, with line F's example) is with the site's keeper, account F (via b.maestro). Line G is your choice: either promptugal.news gains a daily brief page that says 'the one story to read, the others worth a minute, and what is on next', or the line changes. Both shots are built to swap in one line of timeline.json (Ask: typed or not; the brief shot: page and caption)."
   }
  ]
 }
