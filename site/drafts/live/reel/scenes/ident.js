@@ -71,9 +71,11 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-export async function create({ canvas, root, THREE, beats, seed, shot }) {
+export async function create({ canvas, root, THREE, beats, seed, shot, portrait }) {
   const rnd = prng(seed);
-  const W = 1920, H = 1080;
+  const P = !!portrait, W = P ? 1080 : 1920, H = P ? 1920 : 1080;
+  // portrait (1080x1920): the type stacks centred in the top of the safe zone, the map fills the tall frame below it
+  const PX = (a, b) => (P ? b : a);
   root.style.background = '#08141c'; root.style.overflow = 'hidden';
   const gl = canvas(), ov = canvas(); ov.style.position = 'absolute'; ov.style.left = '0'; ov.style.top = '0';
   const g2 = ov.getContext('2d');
@@ -151,14 +153,15 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
 
   // ---- DOM: ONE wordmark that morphs from the night first screen to the dawn title, the site's line that gives way to the
   // tagline, and the language row that stays on to the end (it only gets smaller and turns from paper to ink) -----------
-  const stage = el(root, 'div', { position: 'absolute', inset: '0', transformOrigin: '150px 540px' });
-  const wm = el(stage, 'div', { position: 'absolute', left: '0', top: '0', transformOrigin: '0 0', whiteSpace: 'nowrap', font: '600 122px/1.12 var(--serif)', letterSpacing: '-0.025em', willChange: 'transform' });
+  const stage = el(root, 'div', { position: 'absolute', inset: '0', transformOrigin: PX('150px 540px', '510px 1150px') });
+  const wm = el(stage, 'div', { position: 'absolute', left: '0', top: '0', transformOrigin: PX('0 0', '50% 0'), whiteSpace: 'nowrap', font: PX('600 122px/1.12 var(--serif)', '600 104px/1.12 var(--serif)'), letterSpacing: '-0.025em', willChange: 'transform', ...(P ? { width: '1020px', textAlign: 'center' } : {}) });
   const wmA = el(wm, 'span', {}, 'PrompTugal'), wmDot = el(wm, 'span', {}, '.'), wmB = el(wm, 'span', {}, 'news');
-  const siteLine = el(stage, 'div', { position: 'absolute', left: '150px', top: '368px', width: '780px', font: '400 38px/1.3 var(--serif)', color: '#ffeccb' }, 'Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.');
-  const nightRule = el(stage, 'div', { position: 'absolute', left: '150px', top: '545px', height: '2px', width: '120px', background: 'rgba(243,182,72,.8)' });
-  const rule = el(stage, 'div', { position: 'absolute', left: '150px', top: '570px', height: '7px', width: '168px', background: 'var(--green)', transformOrigin: '0 50%', transform: 'scaleX(0)' });
-  const tag = el(stage, 'div', { position: 'absolute', left: '150px', top: '598px', font: '400 42px/1.2 var(--sans)', color: 'var(--ink)', letterSpacing: '0.005em', whiteSpace: 'nowrap', opacity: '0' }, 'Portugal \u00b7 town by town \u00b7 Independent');
-  const flagsEl = el(stage, 'div', { position: 'absolute', left: '0', top: '0', transformOrigin: '0 0' });
+  const siteLine = el(stage, 'div', P ? { position: 'absolute', left: '90px', top: '500px', width: '840px', font: '400 42px/1.3 var(--serif)', color: '#ffeccb', textAlign: 'center' } : { position: 'absolute', left: '150px', top: '368px', width: '780px', font: '400 38px/1.3 var(--serif)', color: '#ffeccb' }, 'Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.');
+  const nightRule = el(stage, 'div', { position: 'absolute', left: PX('150px', '450px'), top: PX('545px', '700px'), height: '2px', width: '120px', background: 'rgba(243,182,72,.8)' });
+  const rule = el(stage, 'div', { position: 'absolute', left: PX('150px', '426px'), top: PX('570px', '508px'), height: '7px', width: '168px', background: 'var(--green)', transformOrigin: PX('0 50%', '50% 50%'), transform: 'scaleX(0)' });
+  const tag = el(stage, 'div', { position: 'absolute', left: PX('150px', '0'), top: PX('598px', '540px'), font: PX('400 42px/1.2 var(--sans)', '400 44px/1.2 var(--sans)'), color: 'var(--ink)', letterSpacing: '0.005em', whiteSpace: 'nowrap', opacity: '0', ...(P ? { width: '1020px', textAlign: 'center' } : {}) }, 'Portugal \u00b7 town by town \u00b7 Independent');
+  const flagsEl = el(stage, 'div', { position: 'absolute', left: '0', top: '0', transformOrigin: PX('0 0', '50% 0'), ...(P ? { width: '1020px', display: 'flex', justifyContent: 'center' } : {}) });
+  const flagsIn = P ? el(flagsEl, 'div', {}) : flagsEl;
   const flagPT = (() => { const c = document.createElement('canvas'); c.width = 90; c.height = 60; const g = c.getContext('2d');
     g.fillStyle = '#006600'; g.fillRect(0, 0, 36, 60); g.fillStyle = '#c52830'; g.fillRect(36, 0, 54, 60);
     g.strokeStyle = '#f3c500'; g.lineWidth = 4.5; g.beginPath(); g.arc(36, 30, 12, 0, 7); g.stroke();
@@ -169,20 +172,20 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
     g.save(); g.beginPath(); g.rect(0, 0, 90, 60); g.clip(); diag(12, '#ffffff'); diag(5, '#c8102e'); g.restore();
     g.fillStyle = '#ffffff'; g.fillRect(0, 21, 90, 18); g.fillRect(36, 0, 18, 60); g.fillStyle = '#c8102e'; g.fillRect(0, 25, 90, 10); g.fillRect(40, 0, 10, 60); return c; })();
   const mains = [], subs = [], flagCv = [];
-  const frow = (cv, pt, en, mt) => { const row = el(flagsEl, 'div', { display: 'flex', alignItems: 'center', gap: '18px', marginTop: mt });
-    Object.assign(cv.style, { width: '66px', height: '44px', borderRadius: '4px', flex: 'none' }); row.append(cv); flagCv.push(cv);
-    const tx = el(row, 'div', { font: '500 30px/1.15 var(--sans)' }, pt); mains.push(tx); subs.push(el(tx, 'div', { font: '400 22px/1.3 var(--sans)', marginTop: '2px' }, en)); };
+  const frow = (cv, pt, en, mt) => { const row = el(flagsIn, 'div', { display: 'flex', alignItems: 'center', gap: PX('18px', '22px'), marginTop: mt });
+    Object.assign(cv.style, { width: PX('66px', '84px'), height: PX('44px', '56px'), borderRadius: '4px', flex: 'none' }); row.append(cv); flagCv.push(cv);
+    const tx = el(row, 'div', { font: PX('500 30px/1.15 var(--sans)', '500 38px/1.15 var(--sans)') }, pt); mains.push(tx); subs.push(el(tx, 'div', { font: PX('400 22px/1.3 var(--sans)', '400 30px/1.3 var(--sans)'), marginTop: '2px' }, en)); };
   frow(flagPT, 'Vozes em portugu\u00eas europeu', 'Voices in European Portuguese', '0px');
-  frow(flagUK, 'Legendas em ingl\u00eas', 'Subtitles in English', '22px');
+  frow(flagUK, 'Legendas em ingl\u00eas', 'Subtitles in English', PX('22px', '26px'));
   const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '.07', mixBlendMode: 'overlay', pointerEvents: 'none' });
-  grain.width = 480; grain.height = 270; const gg = grain.getContext('2d'), gi = gg.createImageData(480, 270);
+  grain.width = PX(480, 270); grain.height = PX(270, 480); const gg = grain.getContext('2d'), gi = gg.createImageData(grain.width, grain.height);
   const BEATS = beats?.beats || [];
 
   // ---- the frame -----------------------------------------------------------------------------------------------------
   const pulse = (t, rate = 8) => { let b = -1; for (const x of BEATS) { if (x <= t) b = x; else break; } return b < 0 ? 0 : Math.exp(-(t - b) * rate); };
   const F = [[0, 0], [0.5, 0.004], [1.6, 0.26], [2.73, 0.76], [3.8, 0.915], [4.88, 0.965], [6.0, 0.99], [7.04, 1]];
   const G = [[0, 0], [0.5, 0.01], [1.6, 0.3], [2.73, 0.84], [3.8, 0.95], [4.88, 0.985], [7.04, 1]];
-  const S0 = 18, S1 = 146, C0 = [12 * KX, 52.4], C1 = [-7.9 * KX, 39.55], A0 = [1230, 560], A1 = [1440, 548];
+  const S0 = PX(18, 28), S1 = PX(146, 134), C0 = PX([12 * KX, 52.4], [7 * KX, 50.5]), C1 = [-7.9 * KX, 39.55], A0 = PX([1230, 560], [540, 1200]), A1 = PX([1440, 548], [330, 1185]);
 
   return {
     render(t) {
@@ -214,6 +217,10 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
         const rr = (16 + 8 * pulse(t, 5)) * Math.min(1.4, 0.8 + s / 120), gr = g2.createRadialGradient(pf[0], pf[1], 0, pf[0], pf[1], rr * 3.2);
         gr.addColorStop(0, css(C.warm, 0.95 * flare)); gr.addColorStop(0.22, css(C.sun, 0.55 * flare)); gr.addColorStop(1, css(C.sun, 0)); g2.fillStyle = gr; g2.beginPath(); g2.arc(pf[0], pf[1], rr * 3.2, 0, 7); g2.fill();
       }
+      if (P && paper < 1) { // portrait: the night sky darkens softly under the type so the northern dots never cross it
+        const sk = (y, a) => css(mixc(top, bot, smooth(y / H)), a * (1 - paper)), sg = g2.createLinearGradient(0, 560, 0, 980);
+        sg.addColorStop(0, sk(560, 0)); sg.addColorStop(0.4, sk(728, 0.88)); sg.addColorStop(0.62, sk(820, 0.7)); sg.addColorStop(1, sk(980, 0));
+        g2.fillStyle = sg; g2.fillRect(0, 560, W, 420); }
       const u = penU(t), headLen = u * closeLen;
       const pathPx = (i) => px(pathPts[i][0], pathPts[i][1]);
       let last = 0; while (last + 1 < cum.length - 1 && cum[last + 1] <= headLen) last++;
@@ -244,29 +251,34 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
         g2.fillStyle = css(C.ink, 0.88); g2.beginPath(); g2.arc(q[0], q[1], 3.6 * (1 + 0.2 * Math.exp(-k * 8)), 0, 7); g2.fill(); g2.strokeStyle = css(C.paper, 0.9); g2.lineWidth = 1.2; g2.stroke(); }
       // Great Britain and Ireland, top right, on the paper in the same style as Portugal; London has a clear green dot
       { const ia = smooth((t - 4.0) / 0.7); if (ia > 0) { g2.save(); g2.globalAlpha = ia;
-          const sy = 23, sx = sy * 0.6, ox = 1660, oy = 62, P = (lon, lat) => [ox + (lon + 10.5) * sx, oy + (60.9 - lat) * sy];
+          const sy = PX(23, 34), sx = sy * 0.6, ox = PX(1660, 636), oy = PX(62, 830), Pj = (lon, lat) => [ox + (lon + 10.5) * sx, oy + (60.9 - lat) * sy];
           g2.fillStyle = css(mixc(C.sun, C.ochre, 0.3), 0.24); g2.strokeStyle = css(C.ink, 0.85); g2.lineWidth = 2.4; g2.lineJoin = 'round';
-          for (const r of ukRings) { g2.beginPath(); r.forEach((p, i) => { const q = P(p[0] / KO, p[1]); i ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); }); g2.closePath(); g2.fill(); g2.stroke(); }
-          g2.fillStyle = css(mixc(C.ochre, C.ink, 0.35), 0.5); for (const d of ukDots) { const q = P(d[0], d[1]); g2.beginPath(); g2.arc(q[0], q[1], 1.7, 0, 7); g2.fill(); }
-          const lq = P(-0.1276, 51.5072), la = smooth((t - 4.88) / 0.6), rr = ((t - 4.88) % 2.4) / 2.4;
+          for (const r of ukRings) { g2.beginPath(); r.forEach((p, i) => { const q = Pj(p[0] / KO, p[1]); i ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); }); g2.closePath(); g2.fill(); g2.stroke(); }
+          g2.fillStyle = css(mixc(C.ochre, C.ink, 0.35), 0.5); for (const d of ukDots) { const q = Pj(d[0], d[1]); g2.beginPath(); g2.arc(q[0], q[1], PX(1.7, 2.3), 0, 7); g2.fill(); }
+          const lq = Pj(-0.1276, 51.5072), la = smooth((t - 4.88) / 0.6), rr = ((t - 4.88) % 2.4) / 2.4;
           if (t > 4.88) { g2.strokeStyle = css(C.green, 0.45 * (1 - rr)); g2.lineWidth = 2; g2.beginPath(); g2.arc(lq[0], lq[1], 9 + 20 * rr, 0, 7); g2.stroke(); }
           g2.fillStyle = css(C.green, la); g2.beginPath(); g2.arc(lq[0], lq[1], 8.5, 0, 7); g2.fill(); g2.strokeStyle = css(C.paper, la); g2.lineWidth = 2; g2.stroke();
           g2.strokeStyle = css(C.green, la); g2.lineWidth = 2; g2.beginPath(); g2.moveTo(lq[0], lq[1] + 12); g2.lineTo(lq[0], lq[1] + 40); g2.stroke();
-          g2.font = '500 28px "IBM Plex Sans"'; g2.textAlign = 'right'; g2.fillStyle = css(C.ink, la); g2.fillText('London', 1822, lq[1] + 70);
+          g2.font = PX('500 28px "IBM Plex Sans"', '500 36px "IBM Plex Sans"'); g2.textAlign = 'right'; g2.fillStyle = css(C.ink, la); g2.fillText('London', PX(1822, lq[0] + 44), lq[1] + PX(70, 80));
           g2.restore(); } }
       // a short note beside the Algarve: the next shot is its weather map
       { const na = smooth((t - 5.42) / 0.5); if (na > 0) { const al = px(-8.2 * KX, 37.1); g2.save(); g2.globalAlpha = na; g2.textAlign = 'right'; g2.font = '400 30px "IBM Plex Sans"'; g2.fillStyle = css(C.ink, 0.9);
-          g2.fillText('Next: a closer look at the Algarve', al[0] - 120 - (1 - na) * 14, al[1] - 8);
-          g2.strokeStyle = css(C.green, 0.9); g2.lineWidth = 3; g2.beginPath(); g2.moveTo(al[0] - 106, al[1] - 18); g2.lineTo(al[0] - 62, al[1] - 18); g2.stroke(); g2.beginPath(); g2.moveTo(al[0] - 72, al[1] - 27); g2.lineTo(al[0] - 62, al[1] - 18); g2.lineTo(al[0] - 72, al[1] - 9); g2.stroke(); g2.restore(); } }
+          if (!P) { g2.fillText('Next: a closer look at the Algarve', al[0] - 120 - (1 - na) * 14, al[1] - 8);
+          g2.strokeStyle = css(C.green, 0.9); g2.lineWidth = 3; g2.beginPath(); g2.moveTo(al[0] - 106, al[1] - 18); g2.lineTo(al[0] - 62, al[1] - 18); g2.stroke(); g2.beginPath(); g2.moveTo(al[0] - 72, al[1] - 27); g2.lineTo(al[0] - 62, al[1] - 18); g2.lineTo(al[0] - 72, al[1] - 9); g2.stroke(); }
+          else { // portrait: the note sits east of the Algarve (in Spain's faded dots), the arrow points west to it
+            const nx = al[0] + 262 + (1 - na) * 14, ny = al[1] - 10; g2.textAlign = 'left'; g2.font = '400 36px "IBM Plex Sans"';
+            g2.fillText('Next: a closer look', nx, ny - 22); g2.fillText('at the Algarve', nx, ny + 24);
+            g2.strokeStyle = css(C.green, 0.9); g2.lineWidth = 3.5; g2.beginPath(); g2.moveTo(nx - 22, ny - 18); g2.lineTo(nx - 82, ny - 18); g2.stroke(); g2.beginPath(); g2.moveTo(nx - 70, ny - 29); g2.lineTo(nx - 82, ny - 18); g2.lineTo(nx - 70, ny - 7); g2.stroke(); }
+          g2.restore(); } }
       // after the landing the places breathe on the beats
       if (t > 4.88) for (const b of BEATS) { const k = (t - b) / 0.9; if (k < 0 || k > 1 || b < 4.8) continue; for (const p of places) { const q = px(p.X, p.Y); g2.strokeStyle = css(C.green, 0.28 * (1 - k)); g2.lineWidth = 1.6; g2.beginPath(); g2.arc(q[0], q[1], 6 + 14 * outCubic(k), 0, 7); g2.stroke(); } }
 
       // one wordmark, one continuous move: night first screen (top left, smaller) to the dawn title; paper to ink with the sky
       { const mm = smooth((t - 1.75) / 0.98), cc = smooth((t - 2.05) / 0.25), push = smooth((t - 2.73) / 4.31);
         const ink = css(mixc(C.paper, C.ink, cc)), sub = css(mixc(hex('#d9d4c6'), hex('#666860'), cc));
-        wm.style.transform = `translate(150px, ${lerp(236, 410, mm).toFixed(2)}px) scale(${lerp(0.803, 1, mm).toFixed(4)})`;
+        wm.style.transform = P ? `translate(0px, ${lerp(350, 362, mm).toFixed(2)}px) scale(${lerp(0.86, 1, mm).toFixed(4)})` : `translate(150px, ${lerp(236, 410, mm).toFixed(2)}px) scale(${lerp(0.803, 1, mm).toFixed(4)})`;
         wmA.style.color = wmB.style.color = ink; wmDot.style.color = css(mixc(hex('#4fbf4f'), C.green, cc));
-        flagsEl.style.transform = `translate(150px, ${lerp(565, 722, mm).toFixed(2)}px) scale(${lerp(1, 0.82, mm).toFixed(4)})`;
+        flagsEl.style.transform = P ? `translate(0px, ${lerp(732, 634, mm).toFixed(2)}px) scale(${lerp(1, 0.9, mm).toFixed(4)})` : `translate(150px, ${lerp(565, 722, mm).toFixed(2)}px) scale(${lerp(1, 0.82, mm).toFixed(4)})`;
         mains.forEach((m) => { m.style.color = ink; }); subs.forEach((m) => { m.style.color = sub; }); flagCv.forEach((c) => { c.style.boxShadow = `0 0 0 1.5px ${css(mixc(C.paper, C.ink, cc), 0.45)}`; });
         const lo = 1 - smooth((t - 1.75) / 0.4); siteLine.style.opacity = String(lo); nightRule.style.opacity = String(lo);
         rule.style.transform = `scaleX(${smooth((t - 2.5) / 0.9)})`;

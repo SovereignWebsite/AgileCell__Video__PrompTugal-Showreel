@@ -10,13 +10,18 @@
 // render may return a promise (for an image it has to load first); the frame waits for it.
 import * as THREE from './vendor/three-0.187.0/three.module.min.js';
 const q = new URLSearchParams(location.search), $ = (s) => document.querySelector(s);
-const TL = await (await fetch(new URL('../timeline.json', import.meta.url))).json();
+// ?tl=<file> picks another timeline in production/ (timeline-vertical.json: the same edit at 1080x1920)
+const TLF = /^[a-z0-9-]+\.json$/.test(q.get('tl') || '') ? q.get('tl') : (window.REEL_TIMELINE || 'timeline.json');
+const TL = await (await fetch(new URL('../' + TLF, import.meta.url))).json();
+const [W, H] = TL.size || [1920, 1080], PORTRAIT = H > W;
+document.documentElement.dataset.format = PORTRAIT ? 'portrait' : 'landscape';
+$('#stage').style.width = W + 'px'; $('#stage').style.height = H + 'px';
 const shots = TL.shots; let acc = 0; for (const s of shots) { if (s.at == null) s.at = acc; acc = s.at + s.dur; }
 const total = TL.duration || acc;
 const BEATS = TL.music_beats ? await (await fetch(new URL('../' + TL.music_beats, import.meta.url))).json() : null;
 const host = $('#shots'), live = new Map(), imgs = new Map(), mods = new Map();
 import { backdrop } from './lib/backdrop.js';
-const bdCanvas = document.createElement('canvas'); bdCanvas.width = 1920; bdCanvas.height = 1080; bdCanvas.className = 'backdrop'; $('#stage').prepend(bdCanvas);
+const bdCanvas = document.createElement('canvas'); bdCanvas.width = W; bdCanvas.height = H; bdCanvas.className = 'backdrop'; $('#stage').prepend(bdCanvas);
 const drawBackdrop = backdrop(bdCanvas), BD_OFF = new Set(TL.backdrop?.off || []);
 const rawImg = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { const i = new Image(); i.decoding = 'sync'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error('image ' + p)); i.src = new URL(p, location.href).href; })); return imgs.get(p); };
 // Live mode (the page published on the site, data-live="1"): the scenes are the same, but their media come from web
@@ -71,9 +76,9 @@ function wake(s, z) {
 }
 async function build(s, z) {
   const root = document.createElement('div'); root.className = 'shot'; root.dataset.shot = s.id; root.style.zIndex = z; host.append(root);
-  const canvas = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; root.append(c); return c; };
+  const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; root.append(c); return c; };
   const mod = await scene(s.scene);
-  const inst = await mod.create({ root, canvas, THREE, params: s.params || {}, shot: s, img, json, beats: BEATS, film: TL, W: 1920, H: 1080, seed: hash(s.id) });
+  const inst = await mod.create({ root, canvas, THREE, params: s.params || {}, shot: s, img, json, beats: BEATS, film: TL, W, H, portrait: PORTRAIT, seed: hash(s.id) });
   if (s.stamp === true && s.params?.record) { // the capture stamp from the capture's own record: host, path and UTC time
     try { const r = await json('../' + s.params.record), u = new URL(r.final_url || r.url), d = new Date(r.captured_at);
       s.stamp = { url: (u.host + u.pathname).replace(/\/index\.html$|\/$/, ''), when: `${d.getUTCDate()} ${d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC` };
@@ -184,7 +189,7 @@ window.render = async (t) => {
   await document.fonts.ready;
   return true;
 };
-window.__reel = { total, shots, fps: TL.fps || 30 };
+window.__reel = { total, shots, fps: TL.fps || 30, W, H };
 if (LIVE) { const J = JSON.stringify(TL);
   for (const u of new Set(J.match(/media\/clips\/[a-z0-9-]+/g) || [])) video('../' + u + '.mp4');
   for (const u of new Set(J.match(/media\/capture\/[A-Za-z0-9._-]+\.png/g) || [])) img('../' + u).catch(() => {}); }
@@ -240,11 +245,14 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
     else return;
     e.preventDefault();
   });
-  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('t')) seek(parseFloat(h.get('t')) || 0); else ui(0);
+  // a #t= link: the page's first frame (drawn below) is that time; only the clock and the bar move here, so two first
+  // frames are never drawn at once (the opening's shot could outlive the race and stay under the linked scene)
+  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('t')) { pos = Math.max(0, Math.min(total - 0.001, parseFloat(h.get('t')) || 0)); au.currentTime = pos; ui(pos); } else ui(0);
   window.__live = { set, seek };
 }
 
-const start = parseFloat(q.get('t') || '0') || (q.get('shot') ? shots.find((s) => s.id === q.get('shot'))?.at || 0 : 0);
+const hashT = LIVE ? parseFloat(new URLSearchParams(location.hash.slice(1)).get('t') || '') : NaN;
+const start = Number.isFinite(hashT) ? Math.max(0, Math.min(total - 0.001, hashT)) : parseFloat(q.get('t') || '0') || (q.get('shot') ? shots.find((s) => s.id === q.get('shot'))?.at || 0 : 0);
 await window.render(start);
 document.querySelector('[data-reel]').dataset.ready = '1';
 if (q.get('play') === '1') { const t0 = performance.now() - start * 1000; let busy = false; const tick = async () => { if (!busy) { busy = true; await window.render((performance.now() - t0) / 1000); busy = false; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }

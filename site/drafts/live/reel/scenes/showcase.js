@@ -3,9 +3,10 @@
 // left of the presenter window, then full-size on every beat, then a wall that assembles column by column while the camera pulls
 // back, and the tagline on the downbeat at 8.644 s local (22.16 film). Flashes: soft, downbeats only. Deterministic in t.
 import { clamp, smooth, outCubic, inOutCubic, lerp } from '../lib/kit.js';
+import { portraitLayout } from '../lib/showcase-portrait.js';
 export const meta = { id: 'showcase', title: 'Showcase: the data visualisations, then the wall' };
 const CAP = '../media/capture/';
-export async function create({ canvas, params, shot, beats, img, json, W, H }) {
+export async function create({ canvas, params, shot, beats, img, json, W, H, portrait, film }) {
   await document.fonts.load('500 84px Newsreader'); await document.fonts.load('400 22px "IBM Plex Mono"');
   const cv = canvas(), g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
   const quay = params.mode === 'quay', ids = params.viz || ['viz-live-london', 'viz-data-viz-d', 'viz-algarve-map', 'viz-data-viz-a', 'viz-weather-map', 'viz-cyber-day'], V = {};
@@ -49,6 +50,7 @@ export async function create({ canvas, params, shot, beats, img, json, W, H }) {
     const dx = (1 - outCubic((t - c.a) / 0.7)) * 150 * dir - smooth((t - (c.b - FADE)) / FADE) * 60 * dir;
     card(c.id, c.x + dx, c.y, c.w, c.h, k, dir, al, 1);
   };
+  if (portrait) return portraitLayout({ g, W, H, shot, params, ids, V, quay, TAG, tagline, shadow, chip, life, FADE, film });
   if (quay) { // s19: calm visuals at the side while the four walk on the quay in the presenter window; dim as the window grows
     const grow = params.window?.grow || [72.75, 73.45], g0 = grow[0] - shot.at, g1 = grow[1] - shot.at;
     const main = [[ids[0], -0.6, 2.3], [ids[1], 1.8, 3.8], [ids[2], 3.3, 5.2]].map(([id, a, b]) => ({ id, a, b, x: 96, y: 150, w: 1120, h: 630 }));

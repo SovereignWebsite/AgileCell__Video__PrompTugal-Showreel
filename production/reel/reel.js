@@ -245,11 +245,14 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
     else return;
     e.preventDefault();
   });
-  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('t')) seek(parseFloat(h.get('t')) || 0); else ui(0);
+  // a #t= link: the page's first frame (drawn below) is that time; only the clock and the bar move here, so two first
+  // frames are never drawn at once (the opening's shot could outlive the race and stay under the linked scene)
+  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('t')) { pos = Math.max(0, Math.min(total - 0.001, parseFloat(h.get('t')) || 0)); au.currentTime = pos; ui(pos); } else ui(0);
   window.__live = { set, seek };
 }
 
-const start = parseFloat(q.get('t') || '0') || (q.get('shot') ? shots.find((s) => s.id === q.get('shot'))?.at || 0 : 0);
+const hashT = LIVE ? parseFloat(new URLSearchParams(location.hash.slice(1)).get('t') || '') : NaN;
+const start = Number.isFinite(hashT) ? Math.max(0, Math.min(total - 0.001, hashT)) : parseFloat(q.get('t') || '0') || (q.get('shot') ? shots.find((s) => s.id === q.get('shot'))?.at || 0 : 0);
 await window.render(start);
 document.querySelector('[data-reel]').dataset.ready = '1';
 if (q.get('play') === '1') { const t0 = performance.now() - start * 1000; let busy = false; const tick = async () => { if (!busy) { busy = true; await window.render((performance.now() - t0) / 1000); busy = false; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }

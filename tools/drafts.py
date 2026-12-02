@@ -55,6 +55,11 @@ if video:
     out += ['<h2>The draft cut</h2>',
             f'<video controls preload="metadata" poster="{VER}/poster.jpg" src="{VER}/draft.mp4"><track kind="captions" srclang="en" label="English" src="{VER}/captions.en.vtt" default></video>',
             '<p>A web preview, compressed to stay under 2 MB; the full-quality render goes out as a GitHub Release once Dinis says yes.</p>']
+if os.path.exists(os.path.join(ROOT, 'site/drafts/vertical/draft.mp4')):
+    out += ['<h2>The vertical cut, for Instagram</h2>',
+            '<p>Dinis chose a true vertical recut (2 Dec): the same edit, voices, music and subtitles as the approved film, every scene laid out again for a 1080x1920 phone screen, with the label, stamp and subtitles clear of Instagram\'s own buttons and caption.</p>',
+            '<video controls preload="metadata" poster="vertical/poster.jpg" src="vertical/draft.mp4" style="max-width:24rem;display:block"><track kind="captions" srclang="en" label="English" src="vertical/captions.en.vtt"></video>',
+            '<p>A web preview, compressed to stay under 2 MB. <a href="live/reel/vertical.html">Play it live and step through it scene by scene</a>.</p>']
 if frames:
     out.append('<h2>Style frames, straight from the code</h2><div class="board">')
     for f in frames:

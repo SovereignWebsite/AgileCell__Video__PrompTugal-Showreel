@@ -9,7 +9,7 @@
 import { clamp, lerp, smooth, outCubic, outExpo, prng, el } from '../lib/kit.js';
 export const meta = { id: 'endcard', title: 'End card: azulejo wave to PrompTugal.news' };
 
-const S = 216, COLS = 9, ROWS = 5, OX = -12;   // 9 large tiles across (the outer two are cropped by 12 px each side)
+const S = 216;   // landscape: 9 large tiles across (the outer two cropped by 12 px each side) and 5 down; portrait: 5 across, 9 down
 const GREEN = '#006600', PAPER = '#f6f3ec', INK = '#121317', SUN = '#f3b648', RED = '#c52830';
 
 // a classic four-fold tile: quarter circles at the corners that join across the joints into full circles, a quatrefoil
@@ -40,8 +40,12 @@ function face(bg, fg, accent, plain) {
   return c;
 }
 
-export async function create({ root, canvas, beats, shot, seed }) {
-  const rnd = prng(seed), W = 1920, H = 1080;
+export async function create({ root, canvas, beats, shot, seed, portrait }) {
+  const P = !!portrait, rnd = prng(seed), W = P ? 1080 : 1920, H = P ? 1920 : 1080;
+  // portrait (1080x1920): the same wall turned upright, 5 tiles across and 9 down (the top and bottom rows cropped by 12 px).
+  // The tiles keep the top band (Instagram's bar) and the bottom band (its caption) and a thin edge each side; the paper
+  // card fills the tall safe zone between them, with the type stacked in its middle.
+  const COLS = P ? 5 : 9, ROWS = P ? 9 : 5, OX = P ? 0 : -12, OY = P ? -12 : 0, MC = (COLS - 1) / 2, MR = (ROWS - 1) / 2;
   root.style.background = PAPER; root.style.overflow = 'hidden';
   const wrap = el(root, 'div', { position: 'absolute', inset: '0', transformOrigin: '50% 50%' });
   const cv = canvas(); wrap.append(cv); const g = cv.getContext('2d');
@@ -56,22 +60,23 @@ export async function create({ root, canvas, beats, shot, seed }) {
   const tiles = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
     const d = c + r, band = Math.min(2, Math.floor(d / 4.4)), f1 = BS[band] + ((d % 4.4) / 4.4) * 0.15 + rnd() * 0.04;
-    const ring = Math.max(Math.abs(c - 4), Math.abs(r - 2) * 1.6);
+    const ring = P ? Math.max(Math.abs(c - MC) * 1.6, Math.abs(r - MR)) : Math.max(Math.abs(c - 4), Math.abs(r - 2) * 1.6);
     const f2 = Math.max(1.1 + ring * 0.09, f1 + 0.44);
     const pick = rnd(), bi = pick < 0.14 ? 2 : pick < 0.45 ? 1 : 0;
     tiles.push({ c, r, f1, f2, a: A[rnd() < 0.5 ? 0 : 1], b: B[bi] });
   }
-  const DUR = 0.42, INSET = [120, 120, 1680, 840];
+  const DUR = 0.42, INSET = P ? [96, 330, 888, 1240] : [120, 120, 1680, 840];
   // text
-  const card = el(wrap, 'div', { position: 'absolute', left: '0', top: '0', width: '1920px', height: '1080px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)', paddingBottom: '6px' });
-  const wm = el(card, 'div', { position: 'relative', overflow: 'hidden', padding: '0 14px 34px', margin: '0 0 -30px', whiteSpace: 'nowrap', font: '600 164px/1.12 var(--serif)', letterSpacing: '-0.025em' });
+  const card = el(wrap, 'div', P ? { position: 'absolute', left: '60px', top: '330px', width: '900px', height: '1240px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)', paddingBottom: '40px' }
+    : { position: 'absolute', left: '0', top: '0', width: '1920px', height: '1080px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)', paddingBottom: '6px' });
+  const wm = el(card, 'div', { position: 'relative', overflow: 'hidden', padding: '0 14px 34px', margin: '0 0 -30px', whiteSpace: 'nowrap', font: P ? '600 100px/1.12 var(--serif)' : '600 164px/1.12 var(--serif)', letterSpacing: '-0.025em' });
   const WM = 'PrompTugal.news', ls = [...WM].map((ch, i) => el(wm, 'span', { display: 'inline-block', color: i === 10 ? 'var(--green)' : 'var(--ink)' }, ch));
-  const tag = el(card, 'div', { font: '400 46px/1.25 var(--sans)', color: 'var(--ink)', marginTop: '26px', opacity: '0', whiteSpace: 'nowrap' }, 'Portugal · town by town · Independent');
-  const addr = el(card, 'div', { position: 'relative', marginTop: '58px', font: '400 54px/1.2 var(--mono)', color: 'var(--ink)', letterSpacing: '0.01em', whiteSpace: 'nowrap', minHeight: '66px' });
+  const tag = el(card, 'div', { font: P ? '400 44px/1.25 var(--sans)' : '400 46px/1.25 var(--sans)', color: 'var(--ink)', marginTop: P ? '44px' : '26px', opacity: '0', whiteSpace: 'nowrap' }, 'Portugal · town by town · Independent');
+  const addr = el(card, 'div', { position: 'relative', marginTop: P ? '96px' : '58px', font: P ? '400 70px/1.2 var(--mono)' : '400 54px/1.2 var(--mono)', color: 'var(--ink)', letterSpacing: '0.01em', whiteSpace: 'nowrap', minHeight: '66px' });
   const AD = 'promptugal.news', adL = [...AD].map((ch) => el(addr, 'span', { opacity: '0' }, ch));
   const rule = el(addr, 'div', { position: 'absolute', left: '0', right: '0', bottom: '-8px', height: '6px', background: 'var(--green)', transformOrigin: '0 50%', transform: 'scaleX(0)' });
   const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '.06', mixBlendMode: 'multiply', pointerEvents: 'none' });
-  grain.width = 480; grain.height = 270; const gg = grain.getContext('2d'), gi = gg.createImageData(480, 270);
+  grain.width = P ? 270 : 480; grain.height = P ? 480 : 270; const gg = grain.getContext('2d'), gi = gg.createImageData(grain.width, grain.height);
 
   // a card turning: the old face squeezes about its middle, darkening as it goes, and the new face is revealed under it
   const turn = (x, y, from, to, k) => {
@@ -85,7 +90,7 @@ export async function create({ root, canvas, beats, shot, seed }) {
       t = clamp(t, 0, 5.2529);
       g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
       for (const T of tiles) {
-        const p1 = clamp((t - T.f1) / DUR), p2 = clamp((t - T.f2) / DUR), x = OX + T.c * S + S / 2, y = T.r * S + S / 2;
+        const p1 = clamp((t - T.f1) / DUR), p2 = clamp((t - T.f2) / DUR), x = OX + T.c * S + S / 2, y = OY + T.r * S + S / 2;
         if (p1 < 1) { if (p1 <= 0) g.drawImage(T.a, x - S / 2, y - S / 2); else turn(x, y, T.a, T.b, p1); continue; }
         g.drawImage(T.b, x - S / 2, y - S / 2);   // the patterned tile stays in the border
         if (p2 > 0) { g.save(); g.beginPath(); g.rect(...INSET); g.clip(); if (p2 < 1) turn(x, y, T.b, PLAIN, p2); else g.drawImage(PLAIN, x - S / 2, y - S / 2); g.restore(); }

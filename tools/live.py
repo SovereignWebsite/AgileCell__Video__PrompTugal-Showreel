@@ -21,6 +21,8 @@ os.makedirs(os.path.join(OUT, 'music'), exist_ok=True)
 for f in glob.glob(os.path.join(P, 'music/*.json')): shutil.copy(f, os.path.join(OUT, 'music', os.path.basename(f)))
 TL = json.load(open(os.path.join(P, 'timeline.json')))
 json.dump(TL, open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False)
+if os.path.exists(os.path.join(P, 'timeline-vertical.json')):  # the vertical cut for Instagram: same edit, 1080x1920
+    shutil.copy(os.path.join(P, 'timeline-vertical.json'), os.path.join(OUT, 'timeline-vertical.json'))
 
 # clips: every clip the timeline names, as the frames the render uses (cropped 32 px, 1280x720), silent, small
 clips = set()
@@ -116,6 +118,13 @@ const poll = setInterval(() => { if (ready()) { clearInterval(poll); btn.disable
 </html>
 '''
 open(os.path.join(OUT, 'reel/index.html'), 'w', encoding='utf-8').write(page)
+# the vertical cut: the same player, the tall timeline (reel.js reads window.REEL_TIMELINE), a 9:16 picture
+vpage = page.replace('<script type="module" src="reel.js"></script>', '<script>window.REEL_TIMELINE = "timeline-vertical.json";</script>\n<script type="module" src="reel.js"></script>')
+vpage = vpage.replace('.wrap{position:relative;contain:strict;isolation:isolate;transform:translateZ(0);width:min(100vw,177.78vh - 120px);aspect-ratio:16/9;', '.wrap{position:relative;contain:strict;isolation:isolate;transform:translateZ(0);width:min(100vw,(100vh - 140px) * 0.5625);aspect-ratio:9/16;')
+vpage = vpage.replace("style.transform = `scale(${w / 1920})`", "style.transform = `scale(${w / 1080})`")
+vpage = vpage.replace(html.escape(title), html.escape('Live draft, vertical cut: PrompTugal showreel')).replace('/drafts/live/reel/"', '/drafts/live/reel/vertical.html"')
+assert 'REEL_TIMELINE' in vpage and 'w / 1080' in vpage and 'aspect-ratio:9/16' in vpage
+open(os.path.join(OUT, 'reel/vertical.html'), 'w', encoding='utf-8').write(vpage)
 for f in glob.glob(os.path.join(OUT, 'reel/fonts/README.md')): pass
 big = [f for f in glob.glob(OUT + '/**/*', recursive=True) if os.path.isfile(f) and os.path.getsize(f) >= 2_000_000]
 total = sum(os.path.getsize(f) for f in glob.glob(OUT + '/**/*', recursive=True) if os.path.isfile(f))
