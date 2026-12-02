@@ -70,7 +70,7 @@ export async function create({ root, canvas, THREE, json, W, H }) {
 
   scene.add(keep(new THREE.HemisphereLight('#fffaf0', '#e6eef2', 2.9)));
   const sun = new THREE.DirectionalLight('#f8d08a', 1.15); sun.position.set(-5, 4.4, -5); sun.target.position.set(0, 0, 0);
-  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const sc = sun.shadow.camera; sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -7; sc.near = 0.5; sc.far = 30; sun.shadow.radius = 9; sun.shadow.blurSamples = 20; sun.shadow.bias = -0.0008;
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -7; sc.near = 0.5; sc.far = 30; sun.shadow.radius = 9; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0008;
   scene.add(sun, sun.target);
 
   // pins
