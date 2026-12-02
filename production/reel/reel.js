@@ -124,12 +124,12 @@ window.render = async (t) => {
   if (warm && !live.has(warm)) wake(nxt, shots.indexOf(nxt) + 1).then((o) => { if (!keep.has(nxt.id)) o.root.style.visibility = 'hidden'; });
   const draw = [];
   for (const id of keep) {
-    const s = shots.find((x) => x.id === id), o = await wake(s, shots.indexOf(s) + 1);
+    const s = shots.find((x) => x.id === id); let o; try { o = await wake(s, shots.indexOf(s) + 1); } catch (e) { console.warn('scene', s.id, e); continue; }
     o.root.style.visibility = ''; enter(s, o.root, t);
-    draw.push(o.inst.render(t - s.at, s.dur)); // negative or past d for the outgoing shot of a transition: scenes clamp
+    draw.push(Promise.resolve().then(() => o.inst.render(t - s.at, s.dur)).catch((e) => console.warn('scene', s.id, e))); // scenes clamp t
   }
   await Promise.all(draw);
-  overlays(t, cur[cur.length - 1]); await presenter(t, cur[cur.length - 1]);
+  overlays(t, cur[cur.length - 1]); await presenter(t, cur[cur.length - 1]).catch((e) => console.warn('presenter', e));
   await document.fonts.ready;
   return true;
 };
@@ -139,7 +139,7 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
   const clock = document.querySelector('[data-role=clock]'), list = document.querySelector('[data-role=shots]'), loopBtn = document.querySelector('[data-act=loop]');
   let busy = false, loop = false, want = null, pos = 0;
   const shotAt = (t) => shots.find((s) => t >= s.at && t < s.at + s.dur) || shots[shots.length - 1];
-  const show = async (t) => { if (busy) { want = t; return; } busy = true; await window.render(t); busy = false; ui(t); if (want != null) { const w = want; want = null; show(w); } };
+  const show = async (t) => { if (busy) { want = t; return; } busy = true; try { await window.render(t); } finally { busy = false; } ui(t); if (want != null) { const w = want; want = null; show(w); } };
   const ui = (t) => {
     const s = shotAt(t), i = shots.indexOf(s);
     if (bar) bar.style.width = `${(t / total) * 100}%`;
@@ -150,7 +150,7 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
     if (!PLAYING) return;
     const s = shotAt(au.currentTime);
     if (loop && au.currentTime >= s.at + s.dur - 0.04) au.currentTime = s.at + 0.001;
-    pos = au.currentTime; if (!busy) { busy = true; await window.render(pos); busy = false; ui(pos); }
+    pos = au.currentTime; if (!busy) { busy = true; try { await window.render(pos); } finally { busy = false; } ui(pos); }
     for (const v of vids.values()) if (!v.paused && performance.now() - v.lastUsed > 400) v.pause();
     requestAnimationFrame(tick);
   };

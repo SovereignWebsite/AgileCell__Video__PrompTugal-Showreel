@@ -6,10 +6,10 @@ html,body{margin:0;background:#000;overflow:hidden}
 #shots>.shot>canvas{position:absolute;inset:0;width:100%;height:100%}
 #overlay{position:absolute;inset:0;pointer-events:none;z-index:100}
 /* The AI label: top left, inside the 5% title-safe margin, on every frame (rule from the brief). */
-.ai-label{position:absolute;left:96px;top:54px;display:flex;flex-direction:column;gap:2px;padding:12px 20px 13px 16px;
-  border-left:6px solid var(--red);background:#121317;color:#fff;font:500 34px/1.2 var(--sans);letter-spacing:.005em;
+.ai-label{position:absolute;right:96px;bottom:24px;display:flex;flex-direction:column;gap:2px;padding:12px 20px 13px 16px;
+  border-left:6px solid var(--red);background:#121317;color:#fff;font:500 30px/1.2 var(--sans);letter-spacing:.005em;
   border-radius:0 8px 8px 0}
-.ai-label span+span{font-weight:400;font-size:28px;color:#ecebe6}
+.ai-label span+span{font-weight:400;font-size:25px;color:#ecebe6}
 .ai-label.light{background:rgba(255,253,248,.86);color:var(--ink)}
 .ai-label.light span+span{color:var(--muted)}
 /* Capture stamp: a live page is shown as itself, with where and when it was captured. */
@@ -17,13 +17,12 @@ html,body{margin:0;background:#000;overflow:hidden}
   padding:8px 14px;border-radius:6px;border:1px solid var(--rule)}
 .stamp b{font-weight:400;color:var(--green)}
 /* English subtitles, burned in: inside the action-safe area, two lines at most. */
-.subs{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);max-width:1440px;text-align:center}
+.subs{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);max-width:1440px;text-align:center}
 .subs span{display:inline;padding:6px 18px;line-height:1.55;font:500 40px/1.5 var(--sans);color:#fff;background:rgba(18,19,23,.78);
   box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:6px}
 /* The presenter window: the speaker stays on screen over the website shots. Right, above the subtitles. */
-.pip{position:absolute;right:102px;bottom:224px;width:500px;height:281px;border-radius:10px;overflow:hidden;background:#121317;
-  box-shadow:0 0 0 6px #fffdf8,0 24px 60px -18px rgba(18,19,23,.55);transform-origin:100% 100%}
-.pip.left{right:auto;left:102px;transform-origin:0 100%}
-.pip img{width:100%;height:100%;object-fit:cover;transform:scale(1.35);transform-origin:50% 30%}
-.pip-tag{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;padding:8px 14px 9px;background:#fffdf8;border-top-right-radius:8px;border-left:5px solid var(--green)}
-.pip-tag b{font:600 28px/1.1 var(--serif);color:var(--ink)}.pip-tag span{font:400 19px/1.3 var(--mono);color:#3d3e39}
+.pip{position:absolute;left:0;top:0;border-radius:12px;overflow:hidden;background:#121317;
+  box-shadow:0 0 0 6px #fffdf8,0 30px 80px -24px rgba(18,19,23,.6)}
+.pip img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pip-tag{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;background:#fffdf8;border-top-right-radius:8px;border-left:6px solid var(--green)}
+.pip-tag b{font-family:var(--serif);font-weight:600;line-height:1.1;color:var(--ink)}.pip-tag span{font-family:var(--mono);line-height:1.3;color:#3d3e39}

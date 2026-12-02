@@ -9,7 +9,7 @@ export async function create(ctx) {
   const first = await img(fr(1));
   root.style.background = '#f6f3ec';
   backdrop(root, seed, 300, 120);
-  const typed = p.typed !== false, CW = 1500, CH = 660, CX = 210, CY = 170;
+  const typed = p.typed !== false, CW = 1180, CH = 660, CX = 96, CY = 130;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url, pageSrc: first.src, pageW: 1920, pageH: 1080 });
   const pageImg = C.layer.querySelector('img');
   const chipEl = el(C.stage, 'div', { position: 'absolute', left: '0', top: '0', padding: '14px 26px', borderRadius: '999px', background: '#fffdf8', border: '2px solid #006600', boxShadow: '0 14px 30px -10px rgba(0,60,0,.35), 0 3px 8px rgba(18,19,23,.12)', font: '500 36px/1 var(--serif)', color: '#121317', whiteSpace: 'nowrap', opacity: '0' }, 'Ask the newsroom');
@@ -28,7 +28,7 @@ export async function create(ctx) {
       C.cam(960 + (ex[0] - 960) * k, 540 + (ex[1] - 540) * k, sc);
       const s = smooth(t / 1.6); C.tilt(-7 + 4.6 * s, 3 - 1.8 * s, 0, 92);
       const a = outBack((t - 0.2) / 0.5, 1.4);
-      chipEl.style.opacity = clamp((t - 0.2) / 0.1); chipEl.style.left = (CX + CW - 360) + 'px'; chipEl.style.top = (CY - 28 + (1 - a) * 18) + 'px';
+      chipEl.style.opacity = clamp((t - 0.2) / 0.1); chipEl.style.left = (CX + CW - 440) + 'px'; chipEl.style.top = (CY - 28 + (1 - a) * 18) + 'px';
       chipEl.style.transform = `translateZ(50px) scale(${(0.7 + 0.3 * a).toFixed(3)}) rotate(1.2deg)`;
     },
     dispose() {},

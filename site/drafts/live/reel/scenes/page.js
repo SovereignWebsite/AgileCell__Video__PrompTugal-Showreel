@@ -25,7 +25,7 @@ export async function create(ctx) {
   const pageH = im.naturalHeight, box = hl.box;
   root.style.background = '#f6f3ec';
   backdrop(root, seed, 1560, 140);
-  const CW = 1180, CH = 660, CY = 164, CX = p.caption ? 96 : Math.round((1920 - CW) / 2);
+  const CW = p.highlight === 'no-warning' ? 1190 : 1180, CH = 660, CY = 120, CX = 96;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url || hl.url, pageSrc: im.src, pageH });
   // marker, inside the page layer so it moves with the page
   const pad = box.h < 30 ? 6 : 12, mx = box.x - pad, my = box.y - pad, mw = box.w + 2 * pad, mh = box.h + 2 * pad;
@@ -41,7 +41,7 @@ export async function create(ctx) {
   const colX = CX + CW + 56, colW = 1920 - 96 - colX;
   let cap = null;
   if (p.caption) {
-    cap = el(C.stage, 'div', { position: 'absolute', left: colX + 'px', top: '300px', width: colW + 'px', opacity: '0', transformStyle: 'preserve-3d' });
+    cap = el(C.stage, 'div', { position: 'absolute', left: colX + 'px', top: '150px', width: colW + 'px', opacity: '0', transformStyle: 'preserve-3d' });
     el(cap, 'div', { width: '64px', height: '6px', background: '#006600', borderRadius: '3px', marginBottom: '22px' });
     el(cap, 'div', { font: '500 46px/1.14 var(--serif)', color: '#121317', letterSpacing: '-.01em' }, p.caption.replace(/ · /g, '\u00a0·\u00a0'));
   }
@@ -51,8 +51,8 @@ export async function create(ctx) {
   const mStart = d0 < 3 ? 0.7 : nextBeat(bs, Math.min(0.5 * d0, 1.6) - 0.05), chipAt = nextBeat(bs, mStart + 0.3), capAt = nextBeat(bs, 0.2);
   // camera ends: base fit, then the highlight
   const sc0 = CW / 1920;
-  const fit = Math.min((CW * 0.9) / box.w, (CH * 0.8) / box.h);
-  const sc1 = clamp(fit, sc0, { mark: 1.8, 'no-warning': 1.8 }[p.highlight] || 1.25);
+  const fit = Math.min((CW * (p.highlight === 'no-warning' ? 0.94 : 0.9)) / box.w, (CH * 0.8) / box.h);
+  const sc1 = clamp(fit, sc0, { mark: 1.8, 'no-warning': 1.85 }[p.highlight] || 1.25);
   const c0 = { cx: 960, cy: CH / 2 / sc0 }, c1 = { cx: box.x + box.w / 2, cy: box.y + box.h / 2 - 0.08 * CH / sc1 };
   const tScroll = mStart + 0.05;
   return {
@@ -63,7 +63,7 @@ export async function create(ctx) {
       const cx = c0.cx + (c1.cx - c0.cx) * k, cy = c0.cy + (c1.cy - c0.cy) * k;
       C.cam(cx, cy, sc);
       const s = smooth(t / 1.4), e = outExpo(t / 0.5);
-      C.tilt(9 - 6.2 * s, 4 - 2.7 * s, 0, p.caption ? 8 : 50);
+      C.tilt(9 - 6.2 * s, 4 - 2.7 * s, 0, 8);
       C.card.style.opacity = clamp(t / 0.12 + 0.3);
       // marker draws on
       const m = smooth((t - mStart) / 0.55);
@@ -72,7 +72,7 @@ export async function create(ctx) {
       // chip pops with a little overshoot
       const cp = outBack((t - chipAt) / 0.4, 1.7), cy0 = CY + 46 + CH - 120;
       ch.style.opacity = clamp((t - chipAt) / 0.08);
-      ch.style.left = (1824 - ch.offsetWidth) + 'px'; ch.style.top = '690px';
+      ch.style.left = (1824 - ch.offsetWidth) + 'px'; ch.style.top = '400px';
       ch.style.transform = `translateZ(40px) scale(${(0.6 + 0.4 * cp).toFixed(3)}) translateY(${((1 - cp) * 24).toFixed(1)}px) rotate(-1.5deg)`;
       if (cap) { const a = outExpo((t - capAt) / 0.7); cap.style.opacity = clamp(a * 1.5); cap.style.transform = `translateZ(20px) translateX(${((1 - a) * 50).toFixed(1)}px)`; }
       void e; void cy0;
