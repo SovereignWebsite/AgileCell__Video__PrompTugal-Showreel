@@ -7,8 +7,78 @@
   "cards": [
     {
       "id": "B1",
+      "column": "done",
+      "what": "Write the brief: script c43a7f7 and assembly brief 417d716 adopted"
+    },
+    {
+      "id": "B2",
+      "column": "done",
+      "what": "Signing key and cell files (cell.json, now, backlog, board, chronicle)"
+    },
+    {
+      "id": "B3",
+      "column": "doing",
+      "what": "Capture the live sites with Playwright (Now, Algarve, weather, article, Ask, brief, sister sites)"
+    },
+    {
+      "id": "B4",
+      "column": "doing",
+      "what": "Re-check every on-screen fact against the live pages (checker)"
+    },
+    {
+      "id": "B5",
       "column": "todo",
-      "what": "Write the brief"
+      "what": "Design board: type, colour, motion language, AI label, safe areas"
+    },
+    {
+      "id": "B6",
+      "column": "todo",
+      "what": "Motion scenes as code: title, WebGL Algarve light, weather map with 17 places, fact-with-source, Ask typing, brief, sister-sites wall, end card"
+    },
+    {
+      "id": "B7",
+      "column": "todo",
+      "what": "timeline.json and one-command render (ffmpeg)"
+    },
+    {
+      "id": "B8",
+      "column": "todo",
+      "what": "Animatic v0 with stills, captures and temp sound, published on the site"
+    },
+    {
+      "id": "B9",
+      "column": "todo",
+      "what": "Presenter stills and clips from higgsfield-portfolio.b (vault 556k0zqh) (waiting)"
+    },
+    {
+      "id": "B10",
+      "column": "todo",
+      "what": "Voices for lines A to J from elevenlabs.b (needs Dinis's yes for paid generation) (waiting)"
+    },
+    {
+      "id": "B11",
+      "column": "todo",
+      "what": "Music file: Branco de Alentejo (one Suno download credit, needs Dinis's yes) (waiting)"
+    },
+    {
+      "id": "B12",
+      "column": "todo",
+      "what": "Sound: music edit, ducking under voice, loudness -14 LUFS, subtitles .srt in English and Portuguese"
+    },
+    {
+      "id": "B13",
+      "column": "todo",
+      "what": "Design review by design.b"
+    },
+    {
+      "id": "B14",
+      "column": "todo",
+      "what": "Release v1 as a GitHub Release after Dinis's yes"
+    },
+    {
+      "id": "B15",
+      "column": "todo",
+      "what": "9:16 cut, only if Dinis says yes (waiting)"
     }
   ]
 }

@@ -5,14 +5,48 @@
   "name": "promptugal-showreel",
   "address": "https://promptugal-showreel.video.cells.sovereignweb.site",
   "description": "The PrompTugal.news showreel: 75 to 90 seconds in 16:9, four AI presenters in European Portuguese with English subtitles, an AI-disclosure label throughout, assembled as code.",
-  "lead": "higgsfield-portfolio.b@SovereignWebsite.dinis",
+  "lead": "b.showreel@SovereignWebsite.dinis",
   "maintainer": "conductor.c@SovereignWebsite.dinis",
-  "members": [],
-  "status": "forming",
-  "started": "",
+  "members": [
+    {
+      "who": "b.showreel",
+      "role": "keeper and editor: timeline, cut decisions, render"
+    },
+    {
+      "who": "sub-agents of b.showreel",
+      "role": "director and designer, motion, capture, sound, checker (the checker is separate from the editor)"
+    },
+    {
+      "who": "higgsfield-portfolio.b",
+      "role": "presenter clips and stills (vault 556k0zqh)"
+    },
+    {
+      "who": "elevenlabs.b",
+      "role": "voices"
+    },
+    {
+      "who": "design.b",
+      "role": "design review"
+    }
+  ],
+  "status": "working",
+  "started": "2026-12-02",
   "ends": "",
   "outputs": {
     "video": "GitHub Releases of this repository, one per approved version",
     "working_media": "sgit vault (not git)"
-  }
+  },
+  "keeper": "b.showreel@SovereignWebsite.dinis",
+  "keeper_session": "https://claude.ai/code/session_01Kw9UwCwokr27WXFU7XNdWi",
+  "started_by": "b.maestro at Dinis Cruz's word, 2 Dec 2026 about 00:55 UTC",
+  "inputs": {
+    "script": "Site__Agent__Maestro site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7)",
+    "assembly_brief": "Site__Platform__Higgsfield 417d716 (briefs/2026-12-02-video-assembly-cell.md)",
+    "music": "Branco de Alentejo, Suno d517449d-08d0-41e6-97ae-739d012748ee, 191 s, Dinis's choice"
+  },
+  "format": {
+    "main": "16:9, 1920x1080, 75 to 90 s",
+    "portrait": "9:16 only if Dinis says yes"
+  },
+  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI"
 }

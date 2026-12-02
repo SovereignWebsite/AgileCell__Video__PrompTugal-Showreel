@@ -1,0 +1,136 @@
+{
+  "checked_at": "2026-12-02T00:52:16Z",
+  "checker": "checker sub-agent of b.showreel",
+  "items": [
+    {
+      "id": "name-tagline",
+      "claim": "Name PrompTugal.news and tagline 'Portugal · town by town · Independent' (middle dots)",
+      "where_in_film": "Line A; shots 1, 4, 14",
+      "verdict": "pass",
+      "live_url": "https://promptugal.news/",
+      "live_wording": "Portugal · town by town · Independent",
+      "note": "Exact characters with U+00B7 middle dots, in the site header; same on the article page. Page title: 'PrompTugal.news, Portugal town by town'."
+    },
+    {
+      "id": "reporting-together",
+      "claim": "People and AI agents, reporting together",
+      "where_in_film": "Line D",
+      "verdict": "pass",
+      "live_url": "https://promptugal.news/",
+      "live_wording": "People and AI agents, reporting together.",
+      "note": "Also on the article page and in the footer ('...Every fact sourced and dated')."
+    },
+    {
+      "id": "every-fact-sourced",
+      "claim": "Every fact sourced; each fact links to a public page with the date read",
+      "where_in_film": "Line D; shot 8 on-screen text",
+      "verdict": "pass",
+      "live_url": "https://promptugal.news/",
+      "live_wording": "Every fact sourced / Each one links to a public page, with the date we read it.",
+      "note": "Article shows dates, e.g. 'published 20 November 2026, read 23 November 2026, re-checked 26 November 2026' (https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html)."
+    },
+    {
+      "id": "agent-written-signed-mark",
+      "claim": "Articles carry the mark 'agent-written · signed'",
+      "where_in_film": "Line E; shot 8",
+      "verdict": "amend",
+      "live_url": "https://promptugal.news/",
+      "live_wording": "✦ agent-written · signed",
+      "note": "Exact wording is on the story cards on the front page and section lists, NOT on the article page itself (0 matches there; the article says 'Signed: the text of this story is signed by reviewer@PrompTugal.vicky' under 'How this story was made'). Fix: film the mark on the front-page card, or say 'Stories carry the mark' and show the card; do not show the article page as the place of the mark."
+    },
+    {
+      "id": "weather-coverage",
+      "claim": "Weather site gives IPMA warnings, fire risk, sea and UV",
+      "where_in_film": "Line B; shot 6",
+      "verdict": "pass",
+      "live_url": "https://weather.promptugal.news/",
+      "live_wording": "IPMA's warnings, forecasts, fire risk, sea and UV for the Algarve's 17 places, and for the capitals of mainland Portugal's 18 districts, each value with its source and the time it was read.",
+      "note": "UV and sea are named in this description; the place table shows Fire risk and Waves columns."
+    },
+    {
+      "id": "17-places",
+      "claim": "Exactly 17 Algarve places",
+      "where_in_film": "Line B; shot 6 on-screen text; dezassete",
+      "verdict": "pass",
+      "live_url": "https://weather.promptugal.news/",
+      "live_wording": "The 17 places (table) / 'the Algarve's 17 places first' (/places/)",
+      "note": "Counted on both / and /places/: Albufeira, Alcoutim, Aljezur, Castro Marim, Faro, Lagoa, Lagos, Loulé, Monchique, Olhão, Portimão, Quarteira, São Brás de Alportel, Silves, Tavira, Vila do Bispo, Vila Real de Santo António = 17, matching the brief's list. Promptugal.news also says '17 places'."
+    },
+    {
+      "id": "value-source-time",
+      "claim": "Each value with its source and time",
+      "where_in_film": "Line C; shot 6 on-screen text",
+      "verdict": "pass",
+      "live_url": "https://weather.promptugal.news/",
+      "live_wording": "each value with its source and the time it was read",
+      "note": "Page also shows 'Read 1 Dec 2026, 18:12 UTC.' and 'Source: IPMA warnings'. Note: the page was last built 1 Dec 18:12 UTC, so on screen it will read 'Read 1 Dec' unless refreshed."
+    },
+    {
+      "id": "no-warning-no-risk",
+      "claim": "'No warning is not the same as no risk'",
+      "where_in_film": "Line C",
+      "verdict": "pass",
+      "live_url": "https://weather.promptugal.news/",
+      "live_wording": "No warning is not the same as no risk.",
+      "note": "Exact wording on the weather front page only (the 'The Algarve now' panel). Not on /places/, /how/ or /about/. Shot 6 should record the front page."
+    },
+    {
+      "id": "ask-example",
+      "claim": "Ask with the example 'Portuguese startups raising money'",
+      "where_in_film": "Line F; shot 10",
+      "verdict": "fail",
+      "live_url": "https://promptugal.news/ask/",
+      "live_wording": "Ask the newsroom: A chat that answers questions about Web Summit Lisbon 2026 from this site's own data, with your own OpenRouter key",
+      "note": "not found on live page. The phrase 'raising money' is not in the Ask page HTML, the chat scripts (boot.js, chat-core.js, chat.js), the front page, llms.txt or any sister-site front page. Also the Ask page describes itself as about Web Summit Lisbon 2026 and needs the reader's own OpenRouter key, so 'Pergunte-nos' and a typed example may mislead. Fix: ask the owner for the page that carries the example, or drop the example claim and shot 10's typed question."
+    },
+    {
+      "id": "daily-brief-wording",
+      "claim": "Daily brief: 'the one story to read, the others worth a minute, and what is on next'",
+      "where_in_film": "Line G; shot 11",
+      "verdict": "fail",
+      "live_url": "https://promptugal.news/newsletter/",
+      "live_wording": "Morning edition: What is on today at Web Summit Lisbon... / Evening edition: What happened today, the latest from PrompTugal.news, and what is next.",
+      "note": "not found on live page. The phrase 'worth a minute' / 'the one story to read' appears on no page checked (front page, /newsletter/, /articles/daily-newsletter.html, /brief/, /ask/, sister-site front pages). /brief/ is 'The brief: how this newsroom is meant to work', a build brief, not a daily brief. The newsletter lists morning and evening editions (last 12 Nov). Fix: use the newsletter wording above, or cut line G and shot 11."
+    },
+    {
+      "id": "town-by-town",
+      "claim": "'Portugal, town by town' (line H)",
+      "where_in_film": "Line H; shot 14",
+      "verdict": "pass",
+      "live_url": "https://promptugal.news/",
+      "live_wording": "Portugal, town by town",
+      "note": "Front page heading. The weather site uses 'Portugal, town by town. Independent: not an official or government site.'"
+    },
+    {
+      "id": "sections-now-algarve",
+      "claim": "Sections Now then The Algarve exist",
+      "where_in_film": "Shot 4",
+      "verdict": "pass",
+      "live_url": "https://promptugal.news/",
+      "live_wording": "Now / The Algarve / News / Newsroom / Companies / People / Portugal / The graph / About",
+      "note": "Top navigation order."
+    },
+    {
+      "id": "pt-dezassete",
+      "claim": "Portuguese 'dezassete locais do Algarve' consistent with 17 places",
+      "where_in_film": "Line B",
+      "verdict": "pass",
+      "live_url": "https://weather.promptugal.news/",
+      "live_wording": "the Algarve's 17 places",
+      "note": "Consistent. 'locais' is acceptable; the site says 'places'/'towns'."
+    }
+  ],
+  "language_notes": [
+    "Lines A and H, 'PrompTugal ponto news': 'ponto' for the dot is normal in EP web addresses; flag only because the mixed English 'news' needs a native check and a TTS test on 'PrompTugal'.",
+    "'vila a vila' for 'town by town': literal and slightly odd, 'vila' is a town smaller than a city; 'terra a terra' and 'de vila em vila' are alternatives. Flag only; the brief already asks for a native read.",
+    "Line F, 'Pergunte-nos': formal imperative, correct in EP (informal would be 'Pergunta-nos'). Flag only.",
+    "Line F, 'angariar investimento': correct EP verb for raising funds; not Brazilian. Flag only for register.",
+    "Line F, 'estão a angariar': correct EP progressive ('estar a' + infinitive), not the Brazilian gerund.",
+    "Line B, 'No nosso site do tempo': fine. 'risco de incêndio', 'avisos do IPMA' fine.",
+    "Line C, 'E sem aviso não quer dizer sem risco': natural, though 'não quer dizer' is correct; 'sem aviso não significa sem risco' also fine.",
+    "Line D, 'a data em que a lemos': correct EP (clitic 'a' placement acceptable).",
+    "Line E, 'escrito por agente · assinado': the live English mark is 'agent-written · signed'; the Portuguese rendering is a translation not found on the site (the live site is English). Fine as a subtitle-style gloss.",
+    "Line G, 'o resumo do dia' and 'o que vem aí': natural EP.",
+    "Line J, 'Venha ver a sua terra': fine, EP. No Brazilian forms (você, gerunds, 'tela') found in lines A to J."
+  ]
+}

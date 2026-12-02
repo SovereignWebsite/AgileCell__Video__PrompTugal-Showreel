@@ -1,0 +1,538 @@
+{
+ "id": "promptugal-showreel",
+ "version": "v0.1",
+ "title": "PrompTugal.news showreel",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "duration": 90.0,
+ "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
+ "script": "Site__Agent__Maestro site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7)",
+ "cut_rule": "Every cut on a downbeat of Branco de Alentejo (music/branco-beats.json). The presenters' own clips carry the voices; they play as voice-over across the screen montages.",
+ "music_beats": "music/branco-beats.json",
+ "audio": {
+  "music": {
+   "file": "media/music/branco.mp3",
+   "offset": 0,
+   "level": [
+    [
+     0,
+     0
+    ],
+    [
+     6.9,
+     0
+    ],
+    [
+     7.3,
+     -15
+    ],
+    [
+     16.9,
+     -15
+    ],
+    [
+     17.8,
+     -2
+    ],
+    [
+     24.2,
+     -2
+    ],
+    [
+     24.45,
+     -15
+    ],
+    [
+     37.3,
+     -15
+    ],
+    [
+     37.5,
+     -3
+    ],
+    [
+     39.4,
+     -3
+    ],
+    [
+     39.55,
+     -15
+    ],
+    [
+     52.6,
+     -15
+    ],
+    [
+     52.8,
+     -3
+    ],
+    [
+     54.5,
+     -3
+    ],
+    [
+     54.65,
+     -15
+    ],
+    [
+     70.0,
+     -15
+    ],
+    [
+     70.3,
+     -11
+    ],
+    [
+     74.6,
+     -11
+    ],
+    [
+     74.8,
+     0
+    ],
+    [
+     78.2,
+     0
+    ],
+    [
+     78.4,
+     -15
+    ],
+    [
+     84.2,
+     -15
+    ],
+    [
+     84.6,
+     0
+    ],
+    [
+     90,
+     0
+    ]
+   ],
+   "fade_out": 2.5,
+   "note": "WAITING ON DINIS: one Suno download credit for the file. The level is in dB; the duck is -15 dB under speech."
+  },
+  "voices": [
+   {
+    "file": "media/clips/reel-farmer.wav",
+    "at": 7.2,
+    "clip": [
+     0,
+     9.82
+    ]
+   },
+   {
+    "file": "media/clips/reel-farmwoman.wav",
+    "at": 24.5,
+    "clip": [
+     0,
+     12.96
+    ]
+   },
+   {
+    "file": "media/clips/reel-fisherman.wav",
+    "at": 39.6,
+    "clip": [
+     0,
+     12.96
+    ]
+   },
+   {
+    "file": "media/clips/reel-harvester.wav",
+    "at": 54.7,
+    "clip": [
+     0,
+     15.3
+    ]
+   },
+   {
+    "file": "media/clips/reel-farmer.wav",
+    "at": 70.4,
+    "clip": [
+     9.82,
+     11.82
+    ]
+   },
+   {
+    "file": "media/clips/reel-harvester.wav",
+    "at": 72.6,
+    "clip": [
+     15.3,
+     17.3
+    ]
+   },
+   {
+    "file": "media/clips/reel-harvester.wav",
+    "at": 78.45,
+    "clip": [
+     17.3,
+     23.0
+    ]
+   }
+  ]
+ },
+ "subtitles": [
+  {
+   "t0": 7.2,
+   "t1": 12.4,
+   "en": "Good morning. This is PrompTugal.news: Portugal, town by town."
+  },
+  {
+   "t0": 12.4,
+   "t1": 17.0,
+   "en": "News from our land, with the sources in plain sight."
+  },
+  {
+   "t0": 24.5,
+   "t1": 27.14,
+   "en": "The weather? On our weather site:"
+  },
+  {
+   "t0": 27.14,
+   "t1": 32.9,
+   "en": "IPMA warnings, fire risk, sea and UV, for seventeen places in the Algarve."
+  },
+  {
+   "t0": 32.9,
+   "t1": 35.22,
+   "en": "Every value comes with its source and the time."
+  },
+  {
+   "t0": 35.22,
+   "t1": 37.3,
+   "en": "And no warning does not mean no risk."
+  },
+  {
+   "t0": 39.6,
+   "t1": 43.6,
+   "en": "Here, people and AI agents work together."
+  },
+  {
+   "t0": 43.6,
+   "t1": 48.6,
+   "en": "Every fact has its source: a public page and the date we read it."
+  },
+  {
+   "t0": 48.6,
+   "t1": 52.56,
+   "en": "Articles carry the mark ‘agent-written · signed’."
+  },
+  {
+   "t0": 54.7,
+   "t1": 57.4,
+   "en": "Want to know more? Ask us."
+  },
+  {
+   "t0": 57.4,
+   "t1": 62.0,
+   "en": "For example: Portuguese startups raising money."
+  },
+  {
+   "t0": 62.0,
+   "t1": 65.2,
+   "en": "And every day, the daily brief:"
+  },
+  {
+   "t0": 65.2,
+   "t1": 70.0,
+   "en": "the one story to read, the others worth a minute, and what is on next."
+  },
+  {
+   "t0": 70.4,
+   "t1": 72.4,
+   "en": "Portugal, town by town."
+  },
+  {
+   "t0": 72.6,
+   "t1": 74.6,
+   "en": "PrompTugal.news."
+  },
+  {
+   "t0": 78.45,
+   "t1": 82.15,
+   "en": "The presenters and their voices were made by AI."
+  },
+  {
+   "t0": 82.45,
+   "t1": 84.2,
+   "en": "Come and see your own place."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01-ident",
+   "at": 0,
+   "dur": 7.041,
+   "scene": "ident",
+   "params": {},
+   "notes": "Cold open, newsreel ident: night Europe of dots, the camera falls to Portugal, a pen of light draws it, dawn over the Algarve, wordmark on the downbeat at 4.88 s. From the Studio's dc1-europe-2 and newsreel-ident-a, re-skinned."
+  },
+  {
+   "id": "s02-farmer",
+   "at": 7.041,
+   "dur": 6.475,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/reel-farmer",
+    "fps": 24,
+    "clipAt": 7.2,
+    "who": "O agricultor",
+    "role": "the farmer",
+    "place": "Barrocal",
+    "push": 0.04
+   }
+  },
+  {
+   "id": "s03-sources",
+   "at": 13.516,
+   "dur": 4.324,
+   "scene": "sources",
+   "params": {
+    "page": "media/capture/now.full.png",
+    "record": "media/capture/now.json"
+   },
+   "notes": "VO farmer: com as fontes à vista. The front page; source chips pop on the beat.",
+   "in": {
+    "kind": "wipe",
+    "d": 0.3
+   }
+  },
+  {
+   "id": "s04-montage",
+   "at": 17.84,
+   "dur": 6.483,
+   "scene": "montage",
+   "params": {
+    "tagline": "Portugal · town by town · Independent"
+   },
+   "notes": "Swell. Now, The Algarve, then the wall of sister sites, cut on beats."
+  },
+  {
+   "id": "s05-farmwoman",
+   "at": 24.323,
+   "dur": 4.316,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/reel-farmwoman",
+    "fps": 24,
+    "clipAt": 24.5,
+    "who": "A lavradora",
+    "role": "the farm woman",
+    "place": "Barrocal farmhouse",
+    "push": 0.04
+   }
+  },
+  {
+   "id": "s06-weather-map",
+   "at": 28.639,
+   "dur": 4.319,
+   "scene": "weather-map",
+   "params": {
+    "text": "17 places"
+   },
+   "notes": "VO: IPMA warnings, fire risk, sea and UV, seventeen places. The 17 Algarve places light up on the beat. No values: nothing reads as today's forecast."
+  },
+  {
+   "id": "s07-weather-place",
+   "at": 32.958,
+   "dur": 2.163,
+   "scene": "page",
+   "params": {
+    "shot": "media/capture/weather-place.full.png",
+    "record": "media/capture/weather-place.json",
+    "highlight": "source-time",
+    "caption": "Every value with its source and time"
+   },
+   "stamp": true
+  },
+  {
+   "id": "s08-farmwoman",
+   "at": 35.121,
+   "dur": 2.162,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/reel-farmwoman",
+    "fps": 24,
+    "clipAt": 24.5,
+    "push": 0.03
+   }
+  },
+  {
+   "id": "s09-no-warning",
+   "at": 37.283,
+   "dur": 2.158,
+   "scene": "page",
+   "params": {
+    "shot": "media/capture/weather-map.full.png",
+    "record": "media/capture/weather-map.json",
+    "highlight": "no-warning"
+   },
+   "stamp": true,
+   "notes": "Music up. The live line: No warning is not the same as no risk."
+  },
+  {
+   "id": "s10-fisherman",
+   "at": 39.441,
+   "dur": 4.311,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/reel-fisherman",
+    "fps": 24,
+    "clipAt": 39.6,
+    "who": "O pescador",
+    "role": "the fisherman",
+    "place": "Harbour quay",
+    "push": 0.04
+   }
+  },
+  {
+   "id": "s11-fact-chain",
+   "at": 43.752,
+   "dur": 4.32,
+   "scene": "fact-chain",
+   "params": {
+    "record": "media/capture/article.json"
+   },
+   "notes": "VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain."
+  },
+  {
+   "id": "s12-mark",
+   "at": 48.072,
+   "dur": 4.317,
+   "scene": "page",
+   "params": {
+    "shot": "media/capture/now.full.png",
+    "record": "media/capture/now.json",
+    "highlight": "mark",
+    "caption": "agent-written · signed"
+   },
+   "stamp": true,
+   "notes": "Checker: the mark is on the front page story cards, not the article page."
+  },
+  {
+   "id": "s13-article",
+   "at": 52.389,
+   "dur": 2.157,
+   "scene": "page",
+   "params": {
+    "shot": "media/capture/article.full.png",
+    "record": "media/capture/article.json",
+    "highlight": "sources",
+    "caption": "Every fact sourced"
+   },
+   "stamp": true
+  },
+  {
+   "id": "s14-harvester",
+   "at": 54.546,
+   "dur": 2.156,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/reel-harvester",
+    "fps": 24,
+    "clipAt": 54.7,
+    "who": "A mariscadora",
+    "role": "the shellfish harvester",
+    "place": "Ria Formosa",
+    "push": 0.04
+   }
+  },
+  {
+   "id": "s15-ask",
+   "at": 56.702,
+   "dur": 4.314,
+   "scene": "ask",
+   "params": {
+    "frames": "media/capture/ask/frames/",
+    "record": "media/capture/ask.json"
+   },
+   "stamp": true,
+   "notes": "WAITING ON DINIS: the example question is not on the live site (checker F)."
+  },
+  {
+   "id": "s16-harvester",
+   "at": 61.016,
+   "dur": 2.157,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/reel-harvester",
+    "fps": 24,
+    "clipAt": 54.7,
+    "push": 0.03
+   }
+  },
+  {
+   "id": "s17-brief",
+   "at": 63.173,
+   "dur": 6.473,
+   "scene": "page",
+   "params": {
+    "shot": "media/capture/newsletter.full.png",
+    "record": "media/capture/newsletter.json",
+    "highlight": "heading",
+    "caption": "Today's brief"
+   },
+   "stamp": true,
+   "notes": "WAITING ON DINIS: the daily brief wording (checker G)."
+  },
+  {
+   "id": "s18-finale",
+   "at": 69.646,
+   "dur": 8.627,
+   "scene": "finale",
+   "params": {
+    "clips": {
+     "farmer": "media/clips/reel-farmer",
+     "farmwoman": "media/clips/reel-farmwoman",
+     "fisherman": "media/clips/reel-fisherman",
+     "harvester": "media/clips/reel-harvester",
+     "accordion": "media/clips/reel-accordion",
+     "dancer": "media/clips/reel-dancer",
+     "couple": "media/clips/reel-couple"
+    },
+    "farmerLine": [
+     70.4,
+     9.82
+    ],
+    "harvesterLine": [
+     72.6,
+     15.3
+    ]
+   },
+   "notes": "Biggest swell. Farmer: Portugal, vila a vila. Harvester: PrompTugal ponto news. Then the four, the accordion and the dancers, a cut on every beat."
+  },
+  {
+   "id": "s19-harvester-close",
+   "at": 78.273,
+   "dur": 6.474,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/reel-harvester",
+    "fps": 24,
+    "clipAt": 61.15,
+    "push": 0.06,
+    "disclosure": [
+     78.45,
+     82.15
+    ]
+   }
+  },
+  {
+   "id": "s20-endcard",
+   "at": 84.747,
+   "dur": 5.253,
+   "scene": "endcard",
+   "params": {
+    "url": "PrompTugal.news",
+    "tagline": "Portugal · town by town · Independent"
+   },
+   "labelLight": true,
+   "notes": "B section at 86.88 s lands the address."
+  }
+ ]
+}

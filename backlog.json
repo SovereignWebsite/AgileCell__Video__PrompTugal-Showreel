@@ -2,8 +2,78 @@
   "backlog": [
     {
       "id": "B1",
-      "what": "Write the brief: what the video says, for whom, and how long",
+      "what": "Write the brief: script c43a7f7 and assembly brief 417d716 adopted",
+      "status": "done"
+    },
+    {
+      "id": "B2",
+      "what": "Signing key and cell files (cell.json, now, backlog, board, chronicle)",
+      "status": "done"
+    },
+    {
+      "id": "B3",
+      "what": "Capture the live sites with Playwright (Now, Algarve, weather, article, Ask, brief, sister sites)",
+      "status": "doing"
+    },
+    {
+      "id": "B4",
+      "what": "Re-check every on-screen fact against the live pages (checker)",
+      "status": "doing"
+    },
+    {
+      "id": "B5",
+      "what": "Design board: type, colour, motion language, AI label, safe areas",
       "status": "todo"
+    },
+    {
+      "id": "B6",
+      "what": "Motion scenes as code: title, WebGL Algarve light, weather map with 17 places, fact-with-source, Ask typing, brief, sister-sites wall, end card",
+      "status": "todo"
+    },
+    {
+      "id": "B7",
+      "what": "timeline.json and one-command render (ffmpeg)",
+      "status": "todo"
+    },
+    {
+      "id": "B8",
+      "what": "Animatic v0 with stills, captures and temp sound, published on the site",
+      "status": "todo"
+    },
+    {
+      "id": "B9",
+      "what": "Presenter stills and clips from higgsfield-portfolio.b (vault 556k0zqh)",
+      "status": "waiting"
+    },
+    {
+      "id": "B10",
+      "what": "Voices for lines A to J from elevenlabs.b (needs Dinis's yes for paid generation)",
+      "status": "waiting"
+    },
+    {
+      "id": "B11",
+      "what": "Music file: Branco de Alentejo (one Suno download credit, needs Dinis's yes)",
+      "status": "waiting"
+    },
+    {
+      "id": "B12",
+      "what": "Sound: music edit, ducking under voice, loudness -14 LUFS, subtitles .srt in English and Portuguese",
+      "status": "todo"
+    },
+    {
+      "id": "B13",
+      "what": "Design review by design.b",
+      "status": "todo"
+    },
+    {
+      "id": "B14",
+      "what": "Release v1 as a GitHub Release after Dinis's yes",
+      "status": "todo"
+    },
+    {
+      "id": "B15",
+      "what": "9:16 cut, only if Dinis says yes",
+      "status": "waiting"
     }
   ]
 }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>PrompTugal.news showreel: the reel</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<!-- The reel: every shot of timeline.json drawn at 1920x1080, frame by frame. window.render(t) draws the frame at t
+     seconds and resolves when it is ready; render.mjs steps it and pipes the frames to ffmpeg.
+     ?t=<s> freezes a frame, ?play=1 plays it in real time (no sound), ?shot=<id> starts at a shot. -->
+<div id="stage" data-reel>
+  <div id="shots"></div>
+  <div id="overlay">
+    <div class="ai-label" data-role="label"><span lang="pt-PT">Apresentadores e vozes feitos por IA</span><span>Presenters and voices made by AI</span></div>
+    <div class="stamp" data-role="stamp" hidden></div>
+    <div class="subs" data-role="subs" hidden><span data-role="sub-en"></span></div>
+  </div>
+</div>
+<script type="module" src="reel.js"></script>
+</body>
+</html>
