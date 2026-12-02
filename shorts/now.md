@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 04:35: All five Portuguese Shorts made (Dinis: "use the Portuguese ones"). Olhão and the ATM carry the approved ElevenLabs recordings (read from their flows, no credits), placed on the lips as the vault copies were; the ATM says 13.6%, as the story does. Checker passed both stories. End gags: asked higgsfield-portfolio.b for their files.
+
 - 2026-12-02 04:25: Dinis: make the fisherman AWS Short (done, 17 s); Portuguese and UK flags on every Short (done: "Em português · English subtitles"); drop the payment desk story (dropped). Alcoutim and Monchique rebuilt with the flags.
 - 2026-12-02 04:16: higgsfield-portfolio.b: end gags (4 s, silent, labelled) for Alcoutim (v2), Monchique, Olhão, ATM and AWS are in the vault; and Dinis is not using the payment desk story. The payment desk Short is taken off /shorts/ until Dinis says otherwise. The gags wait for vault access.
 

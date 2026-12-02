@@ -63,11 +63,27 @@
    "title": "In Olhão, the AI path runs through the fish farm",
    "who": "A mariscadora · the shellfish harvester",
    "kind": "Field report",
-   "clip": "vault",
+   "clip": "raw:b0a8ded8-88b7-408a-a969-82257d5229f8 + ElevenLabs 0NL648iLCh6N7ZbfbovA/486voulezIUTzWQ2D87M placed phrase by phrase at 0, 2.35, 7.38 s",
    "vault": "2026/12/02/news-pt-field-harvester-olhao",
-   "needs_vault": true,
+   "needs_vault": false,
    "article": "olhao-the-ai-path-runs-through-the-fish-farm.html",
-   "subs": [],
+   "subs": [
+    [
+     0.0,
+     1.2,
+     "Here on the Ria Formosa."
+    ],
+    [
+     1.4,
+     6.4,
+     "In Olhão, SPAROS wants to use AI to make fish feed."
+    ],
+    [
+     7.46,
+     10.2,
+     "The fish, for now, have declined to comment."
+    ]
+   ],
    "end_gag": "2026/12/02/gag-harvester-olhao"
   },
   {
@@ -75,11 +91,27 @@
    "title": "A Portuguese ATM offered a 13.6% mark-up, twice, with a flag",
    "who": "A lavradora · the farm woman",
    "kind": "Field report",
-   "clip": "vault",
+   "clip": "raw:c495ad69-7682-46c7-a3cb-dd8cb8fe40f5 + ElevenLabs h8jEZsvNCblg7kBaK7vv/i33JdZgjfWyvjEFhBLuq shifted 0.47 s (says 13.6%, as the story does)",
    "vault": "2026/12/02/news-pt-field-farmwoman-atm",
-   "needs_vault": true,
+   "needs_vault": false,
    "article": "atm-currency-conversion-portugal-mark-up.html",
-   "subs": [],
+   "subs": [
+    [
+     0.5,
+     1.2,
+     "Attention!"
+    ],
+    [
+     1.34,
+     6.78,
+     "At a cash machine in Portugal, the machine wanted to convert to pounds at 13.6% more."
+    ],
+    [
+     7.0,
+     10.2,
+     "Grandma's advice: always choose the local currency!"
+    ]
+   ],
    "end_gag": "2026/12/02/gag-farmwoman-atm"
   },
   {
