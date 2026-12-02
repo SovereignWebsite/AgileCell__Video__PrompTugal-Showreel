@@ -2,30 +2,31 @@
 // country down to the Algarve and the 17 places light up on the beat as green pins with their names, then "17 places".
 // No values of any kind: only places and names (nothing reads as today's forecast).
 // From: Site__Agent__Studio site/productions/lab/newsreel-weather-pt/scene.js (Apache-2.0): the extruded Portugal slab
-// and the projected pins, re-lit as a daylight scene in the PrompTugal.news brand. Coast of the Algarve and the west
-// coast is hand-simplified here (the 110 m outline puts Vila do Bispo and Aljezur in the sea). Deterministic in t.
+// and the projected pins, re-lit as a daylight scene in the PrompTugal.news brand. Portugal's outline is the 1:50m
+// ring in lib/weather-map-pt50.json (Natural Earth, public domain, via world-atlas, ISC; copied from newsreel-weather-pt/data.js);
+// Spain is the simpler 110m outline, hazed. Deterministic in t.
 import { clamp, smooth, outExpo, outCubic, outBack, keys, el } from '../lib/kit.js';
 export const meta = { id: 'weather-map', title: 'Weather map: 17 places in the Algarve' };
 
-const COAST = [[-7.454, 37.098], [-7.65, 37.06], [-7.9, 36.96], [-8.1, 37.0], [-8.25, 37.06], [-8.45, 37.1], [-8.67, 37.06], [-8.8, 37.02], [-8.94, 36.99],
-  [-8.997, 37.023], [-8.97, 37.12], [-8.9, 37.2], [-8.87, 37.3], [-8.8, 37.44], [-8.78, 37.55], [-8.746, 37.652]];
 const LON0 = -8.15, LAT0 = 37.15, CS = Math.cos(37.2 * Math.PI / 180);
 const mx = (lon) => (lon - LON0) * CS, mz = (lat) => -(lat - LAT0);
-const SLAB = 0.06;
+const SLAB = 0.15;
 
 export async function create({ root, canvas, THREE, json, W, H }) {
   const geo = await json('lib/geo.json');
   const places = [...geo.algarve].sort((a, b) => a.at[0] - b.at[0]);
-  let pt = geo.outline.pt[0][0].slice(0, -1);
-  const i0 = pt.findIndex((p) => p[0] === -7.454), i1 = pt.findIndex((p) => p[0] === -8.746);
-  pt = [...pt.slice(0, i0), ...COAST, ...pt.slice(i1 + 1)];
-  const es = geo.outline.es[0][0].slice(0, -1);
+  const fine = await json('lib/weather-map-pt50.json');
+  let pt = fine.ring.slice(); if (pt[0][0] === pt[pt.length - 1][0] && pt[0][1] === pt[pt.length - 1][1]) pt.pop();
+  const coarse = new Set(geo.outline.pt[0][0].map((q) => q.join()));
+  const es0 = geo.outline.es[0][0].slice(0, -1);
+  // Spain tucks 0.3 degrees under Portugal along the shared border, so no sliver of sea shows between the two outlines
+  const es = es0.map((q, i) => (coarse.has(q.join()) && i > 0 && i < 18 && q[1] > 37.2 && q[1] < 41.8 ? [q[0] - 0.3, q[1]] : q));
 
   const cv = canvas();
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(W, H, false);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#e6eef2');
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#e6eef2'); scene.fog = new THREE.Fog('#e6eef2', 12, 24);
   const own = []; const keep = (x) => { own.push(x); return x; };
 
   // sea: pale near the coast, deeper to the Atlantic, from a blurred land mask
@@ -36,9 +37,9 @@ export async function create({ root, canvas, THREE, json, W, H }) {
   const maskTex = keep(new THREE.CanvasTexture(mc)); maskTex.colorSpace = THREE.NoColorSpace;
   const sx0 = mx(L0), sx1 = mx(L1), sz0 = mz(B1), sz1 = mz(B0);
   const sea = new THREE.Mesh(keep(new THREE.PlaneGeometry(sx1 - sx0, sz1 - sz0)), keep(new THREE.ShaderMaterial({
-    uniforms: { uM: { value: maskTex }, uC: { value: new THREE.Vector2(mx(-9.2), mz(38.5)) } },
+    uniforms: { uM: { value: maskTex }, uC: { value: new THREE.Vector2(mx(-9.2), mz(38.5)) }, uS: { value: new THREE.Vector2(mx(-11), mz(34.5)) } },
     vertexShader: 'varying vec2 vU; varying vec3 vW; void main(){ vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform sampler2D uM; uniform vec2 uC; varying vec2 vU; varying vec3 vW;
+    fragmentShader: `uniform sampler2D uM; uniform vec2 uC, uS; varying vec2 vU; varying vec3 vW;
       void main(){
         float m = texture2D(uM, vU).r;
         vec3 sea = vec3(0.902, 0.933, 0.949), shallow = vec3(0.80, 0.88, 0.89), deep = vec3(0.059, 0.231, 0.298);
@@ -46,29 +47,30 @@ export async function create({ root, canvas, THREE, json, W, H }) {
         vec3 c = mix(sea, deep, far * 0.42);
         c = mix(c, shallow, smoothstep(0.0, 0.5, m) * 0.9 * (1.0 - far));
         float rip = 0.5 + 0.5 * sin(m * 38.0); c += (rip - 0.5) * 0.018 * smoothstep(0.02, 0.2, m) * (1.0 - smoothstep(0.4, 0.8, m));
+        float sg = length(vW.xz - uS); c += vec3(1.0, 0.74, 0.32) * 0.05 * exp(-sg * sg / 10.0) + vec3(1.0, 0.8, 0.5) * 0.035 * exp(-sg * sg / 70.0);
         gl_FragColor = vec4(c, 1.0);
       }` })));
   sea.rotation.x = -Math.PI / 2; sea.position.set((sx0 + sx1) / 2, -0.001, (sz0 + sz1) / 2); sea.rotation.z = 0;
   // PlaneGeometry after -90deg x rotation: v up is -z (north), as the mask is drawn north at the top
   scene.add(sea);
-  const shadowPlane = new THREE.Mesh(keep(new THREE.PlaneGeometry(40, 40)), keep(new THREE.ShadowMaterial({ color: '#0f3b4c', opacity: 0.45 })));
+  const shadowPlane = new THREE.Mesh(keep(new THREE.PlaneGeometry(40, 40)), keep(new THREE.ShadowMaterial({ color: '#0f3b4c', opacity: 0.34 })));
   shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.set(0, 0.0005, -2); shadowPlane.receiveShadow = true; scene.add(shadowPlane);
 
   // land
-  const slabOf = (ring, depth, color, y) => {
+  const slabOf = (ring, depth, color, y, edge = '#121317', edgeA = 1) => {
     const shape = new THREE.Shape(ring.map(([lo, la]) => new THREE.Vector2(mx(lo), -mz(la))));
     const geom = keep(new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 1 }));
     const m = new THREE.Mesh(geom, keep(new THREE.MeshLambertMaterial({ color })));
     m.rotation.x = -Math.PI / 2; m.position.y = y; m.castShadow = true; m.receiveShadow = true; scene.add(m);
-    const ln = new THREE.LineSegments(keep(new THREE.EdgesGeometry(geom, 20)), keep(new THREE.LineBasicMaterial({ color: '#121317' })));
+    const ln = new THREE.LineSegments(keep(new THREE.EdgesGeometry(geom, 20)), keep(new THREE.LineBasicMaterial({ color: edge, transparent: edgeA < 1, opacity: edgeA })));
     ln.rotation.x = -Math.PI / 2; ln.position.y = y; scene.add(ln); return m;
   };
-  slabOf(es, SLAB * 0.7, '#e4dfd2', 0);
+  slabOf(es, SLAB * 0.55, '#e9e5db', 0, '#7c8a90', 0.3);
   slabOf(pt, SLAB, '#ece7da', 0.0);
 
   scene.add(keep(new THREE.HemisphereLight('#fffaf0', '#e6eef2', 2.9)));
-  const sun = new THREE.DirectionalLight('#f8d08a', 1.15); sun.position.set(-9, 3.4, 4); sun.target.position.set(0, 0, -1.5);
-  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const sc = sun.shadow.camera; sc.left = -9; sc.right = 9; sc.top = 9; sc.bottom = -9; sc.near = 0.5; sc.far = 30; sun.shadow.radius = 6; sun.shadow.bias = -0.0005;
+  const sun = new THREE.DirectionalLight('#f8d08a', 1.15); sun.position.set(-5, 4.4, -5); sun.target.position.set(0, 0, 0);
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const sc = sun.shadow.camera; sc.left = -7; sc.right = 7; sc.top = 7; sc.bottom = -7; sc.near = 0.5; sc.far = 30; sun.shadow.radius = 9; sun.shadow.blurSamples = 20; sun.shadow.bias = -0.0008;
   scene.add(sun, sun.target);
 
   // pins
@@ -76,13 +78,17 @@ export async function create({ root, canvas, THREE, json, W, H }) {
   const pinGeo = keep(new THREE.SphereGeometry(0.0145, 20, 14)), stemGeo = keep(new THREE.CylinderGeometry(0.0028, 0.0028, 1, 8)), ringGeo = keep(new THREE.RingGeometry(0.9, 1, 40));
   const gm = keep(new THREE.MeshBasicMaterial({ color: '#006600' }));
   const pins = places.map((p, i) => {
-    const grp = new THREE.Group(); grp.position.set(mx(p.at[0]), SLAB, mz(p.at[1])); scene.add(grp);
+    const grp = new THREE.Group(); grp.position.set(mx(Math.min(p.at[0], -7.49)), SLAB, mz(p.at[1])); scene.add(grp);
     const head = new THREE.Mesh(pinGeo, gm); const stem = new THREE.Mesh(stemGeo, gm);
     const rm = keep(new THREE.MeshBasicMaterial({ color: '#006600', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
     const ring = new THREE.Mesh(ringGeo, rm); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.004;
     const dot = new THREE.Mesh(keep(new THREE.CircleGeometry(0.009, 16)), keep(new THREE.MeshBasicMaterial({ color: '#121317' }))); dot.rotation.x = -Math.PI / 2; dot.position.y = 0.003;
+    const pm = keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uA: { value: 0 } }, vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform float uA; varying vec2 vU; void main(){ float d = length(vU - 0.5) * 2.0; float a = pow(max(0.0, 1.0 - d), 1.6); gl_FragColor = vec4(mix(vec3(0.0, 0.4, 0.0), vec3(0.95, 0.72, 0.28), 0.35), a * uA); }' }));
+    const pool = new THREE.Mesh(keep(new THREE.CircleGeometry(0.1, 32)), pm); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.002;
+    grp.add(pool);
     head.castShadow = true; stem.castShadow = true; grp.add(head, stem, ring, dot);
-    return { p, grp, head, stem, ring, rm, dot, t: T0 + i * STEP };
+    return { p, grp, head, stem, ring, rm, dot, pm, t: T0 + i * STEP };
   });
   const HEAD_H = 0.06;
 
@@ -107,7 +113,7 @@ export async function create({ root, canvas, THREE, json, W, H }) {
   // tag placement: chosen once at the final camera, from a fixed list of slots, so no two tags or pins collide
   const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 80);
   const SHIFT = 400, SHY = -60;
-  const FIN = { tgt: [mx(-8.17), 0, mz(37.14)], d: 2.7, el: 47, az: 0 };
+  const FIN = { tgt: [mx(-8.17), 0, mz(37.14)], d: 2.7, el: 40, az: 4 };
   const setCam = (tgt, d, elv, az, shift, shy = SHY) => {
     const e = elv * Math.PI / 180, a = az * Math.PI / 180;
     camera.position.set(tgt[0] + d * Math.cos(e) * Math.sin(a), tgt[1] + d * Math.sin(e), tgt[2] + d * Math.cos(e) * Math.cos(a));
@@ -138,7 +144,7 @@ export async function create({ root, canvas, THREE, json, W, H }) {
       const cx = px + dx, cy = py + dy, r = [cx - tags[i].w / 2, cy - tags[i].h / 2, cx + tags[i].w / 2, cy + tags[i].h / 2];
       if (r[0] < 96 || r[2] > 1830 || r[1] < 150 || r[3] > 860) continue;
       if (placed.some((q) => hit(r, q))) continue;
-      if (fin.some((f, j) => j !== i && f[0] > r[0] - 8 && f[0] < r[2] + 8 && f[1] > r[1] - 14 && f[1] < r[3] + 8)) continue;
+      if (fin.some((f, j) => j !== i && f[0] > r[0] - 16 && f[0] < r[2] + 16 && f[1] > r[1] - 26 && f[1] < r[3] + 16)) continue;
       const e = edgePt(px, r, cy > py), seg = [[px, py], e];
       let sc = Math.hypot(e[0] - px, e[1] - py) + Math.abs(dx) * 0.3;
       for (const [a, b] of segs) if (cross(seg[0], seg[1], a, b)) sc += 500;
@@ -154,10 +160,10 @@ export async function create({ root, canvas, THREE, json, W, H }) {
   const glide = (x) => 0.4 * smooth(x) + 0.6 * outCubic(x);
   const lookAt = (t) => {
     const k = clamp(t / 2.6), e = outCubic(k), slow = clamp((t - 2.6) / 1.9);
-    const logd = keys(t, [[0, Math.log(19)], [2.1, Math.log(FIN.d * 1.04)], [4.4, Math.log(FIN.d)]], glide);
+    const logd = keys(t, [[0, Math.log(15)], [2.1, Math.log(FIN.d * 1.04)], [4.4, Math.log(FIN.d)]], glide);
     const tgt = [0, 1, 2].map((j) => keys(t, [[0, [mx(-8.1), 0, mz(39.6)][j]], [2.1, FIN.tgt[j]], [4.4, FIN.tgt[j]]], glide));
     void e; void slow;
-    return { tgt, d: Math.exp(logd), el: keys(t, [[0, 70], [2.1, FIN.el + 1], [4.4, FIN.el]], glide), az: keys(t, [[0, -4], [2.1, 0], [4.4, 0]], glide), shift: SHIFT * glide(t / 2.1) };
+    return { tgt, d: Math.exp(logd), el: keys(t, [[0, 44], [2.1, FIN.el + 1], [4.4, FIN.el]], glide), az: keys(t, [[0, -26], [2.1, 4], [4.4, 4]], glide), shift: SHIFT * glide(t / 2.1) };
   };
 
   const v = new THREE.Vector3();
@@ -174,6 +180,7 @@ export async function create({ root, canvas, THREE, json, W, H }) {
         pn.head.position.y = HEAD_H + drop; pn.stem.scale.y = HEAD_H; pn.stem.position.y = HEAD_H / 2 + drop * 0.5;
         pn.head.scale.setScalar(Math.max(0.01, k)); pn.stem.scale.x = pn.stem.scale.z = Math.max(0.01, k);
         const rk = clamp((t - pn.t - 0.05) / 0.6); pn.ring.scale.setScalar(0.02 + 0.07 * outExpo(rk)); pn.rm.opacity = on ? 0.55 * (1 - rk) : 0;
+        { const pk = clamp((t - pn.t) / 0.5); pn.pm.uniforms.uA.value = on ? 0.55 * (0.7 + 0.3 * (1 - pk)) * outExpo(pk * 2) : 0; }
         const tg = tags[i], zk = smooth((FIN.d * 1.0 / c.d - 0.55) / 0.25), ta = clamp((t - pn.t - 0.12) / 0.3) * zk, e = outExpo(ta);
         v.set(pn.grp.position.x, SLAB + HEAD_H + 0.02, pn.grp.position.z); const [px, py] = toPx(v);
         const [dx, dy] = off[i], ox = px + dx * e, oy = py + dy * e;

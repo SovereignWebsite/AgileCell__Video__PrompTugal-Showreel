@@ -143,7 +143,7 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   const group = el(root, 'div', { position: 'absolute', left: '150px', top: '410px', transformOrigin: '0% 50%', color: 'var(--ink)' });
   const line = el(group, 'div', { position: 'relative', overflow: 'hidden', padding: '0 12px 30px 0', margin: '0 0 -26px', whiteSpace: 'nowrap', font: '600 122px/1.12 var(--serif)', letterSpacing: '-0.025em' });
   const WM = 'PrompTugal.news', letters = [...WM].map((ch) => el(line, 'span', { display: 'inline-block', willChange: 'transform' }, ch));
-  const dotIdx = WM.indexOf('.'); letters[dotIdx].style.color = 'var(--green)';
+  const dotIdx = WM.indexOf('.'); letters[dotIdx].style.color = 'var(--green)'; letters[dotIdx].style.transformOrigin = '50% 72%';
   const ring = el(group, 'div', { position: 'absolute', width: '30px', height: '30px', borderRadius: '50%', border: '3px solid #006600', opacity: '0', left: '0', top: '0' });
   const rule = el(group, 'div', { height: '7px', width: '168px', background: 'var(--green)', marginTop: '20px', transformOrigin: '0 50%', transform: 'scaleX(0)' });
   const tagWrap = el(group, 'div', { overflow: 'hidden', padding: '8px 0 14px', margin: '12px 0 0' });
@@ -225,7 +225,7 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
       letters.forEach((l, i) => { const arrive = 4.88 - 0.17 * (1 - i / (n - 1)) * 1.0 - (i === dotIdx ? 0 : 0.0), k = outCubic((t - (arrive - 0.34)) / 0.34); l.style.transform = `translateY(${(1 - k) * 118}%)`; l.style.opacity = k > 0 ? '1' : '0'; });
       { const dk = t - 4.88, pop = dk > 0 ? Math.exp(-dk * 7) * Math.sin(Math.min(1, dk * 7) * 1.4) : 0; letters[dotIdx].style.transform = `translateY(${Math.max(0, 1 - outCubic((t - (4.88 - 0.34)) / 0.34)) * 118}%) scale(${1 + 0.4 * Math.exp(-Math.max(0, dk) * 9) * (dk >= 0 ? 1 : 0)})`; void pop;
         const rk = clamp(dk / 0.6), dr = letters[dotIdx].getBoundingClientRect(), gr = group.getBoundingClientRect(); const sc = gr.width / (group.offsetWidth || 1) || 1;
-        ring.style.left = `${(dr.left + dr.width / 2 - gr.left) / sc - 15}px`; ring.style.top = `${(dr.top + dr.height * 0.78 - gr.top) / sc - 15}px`;
+        ring.style.left = `${(dr.left + dr.width / 2 - gr.left) / sc - 15}px`; ring.style.top = `${(dr.top + dr.height * 0.66 - gr.top) / sc - 15}px`;
         ring.style.opacity = dk >= 0 && rk < 1 ? String(0.8 * (1 - rk)) : '0'; ring.style.transform = `scale(${1 + 3.2 * outExpo(rk)})`; }
       { const a = smooth((t - 0.55) / 0.6) * (1 - smooth((t - 3.0) / 0.45)); lock.style.opacity = String(a); lock.style.transform = `translateY(${(1 - a) * 14}px)`; }
       const rk = outExpo((t - 4.95) / 0.5); rule.style.transform = `scaleX(${rk})`;

@@ -26,6 +26,10 @@ async function wake(s, z) {
   const canvas = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; root.append(c); return c; };
   const mod = await scene(s.scene);
   const inst = await mod.create({ root, canvas, THREE, params: s.params || {}, shot: s, img, json, beats: BEATS, film: TL, W: 1920, H: 1080, seed: hash(s.id) });
+  if (s.stamp === true && s.params?.record) { // the capture stamp from the capture's own record: host, path and UTC time
+    try { const r = await json('../' + s.params.record), u = new URL(r.final_url || r.url), d = new Date(r.captured_at);
+      s.stamp = { url: (u.host + u.pathname).replace(/\/index\.html$|\/$/, ''), when: `${d.getUTCDate()} ${d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC` };
+    } catch { s.stamp = null; } }
   const o = { root, inst }; live.set(s.id, o); return o;
 }
 function sleep(id) { const o = live.get(id); if (!o) return; try { o.inst.dispose?.(); } catch { /* gone */ } o.root.remove(); live.delete(id); }

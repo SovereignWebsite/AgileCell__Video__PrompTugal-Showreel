@@ -376,8 +376,8 @@
    "dur": 2.158,
    "scene": "page",
    "params": {
-    "shot": "media/capture/weather-map.full.png",
-    "record": "media/capture/weather-map.json",
+    "shot": "media/capture/weather-home.full.png",
+    "record": "media/capture/weather-home.json",
     "highlight": "no-warning"
    },
    "stamp": true,
@@ -483,10 +483,10 @@
     "shot": "media/capture/newsletter.full.png",
     "record": "media/capture/newsletter.json",
     "highlight": "heading",
-    "caption": "Today's brief"
+    "caption": "The daily newsletter"
    },
    "stamp": true,
-   "notes": "WAITING ON DINIS: the daily brief wording (checker G)."
+   "notes": "WAITING ON DINIS: line G's wording is not on the live site (checker G). The caption is the page's real heading, 'The daily newsletter'."
   },
   {
    "id": "s18-finale",
