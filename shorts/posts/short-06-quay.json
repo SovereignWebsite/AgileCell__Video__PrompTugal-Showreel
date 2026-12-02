@@ -1,5 +1,5 @@
 {
- "status": "v2 sealed to b.social 2026-12-02 13:00 UTC; publish needs Dinis's yes to the exact post in b.social's session",
+ "status": "v3 sealed to b.social 2026-12-02 15:40 UTC; reissue on Dinis's word in b.social's session",
  "short": "short-06-quay",
  "platform": "instagram (Reels)",
  "video": "short-06-quay.mp4, 1080x1920, 21.1 s (the final file: GitHub Release of this repository on Dinis's yes)",
@@ -12,10 +12,10 @@
  "checker": "Every claim in the caption is a line the fisherman says in the Short, and each matches the story: Amazon says user error, not AI; others reported an AI tool was involved; Amazon denies it. The grill line is the Short's joke. No other claim.",
  "kind": "reel",
  "film": "PrompTugal.news Shorts: live from the quay (AWS)",
- "version": "v2",
+ "version": "v3",
  "cut": "vertical",
- "duration_s": 21.1,
- "thumbnail_offset_ms": 4000,
+ "duration_s": 21.7,
+ "thumbnail_offset_ms": 300,
  "presenter": true,
  "channels": [
   "instagram",
@@ -40,9 +40,9 @@
  "draft": true,
  "channels_note": "Dinis named \"instagram and YouTube\"; b.social confirms which YouTube channel(s) with him on the exact post",
  "media": {
-  "sha256": "1ddd0c9083ba38d9e25ed2ec030f57b437e554b86c0fc320cde525f20a3d69d9",
-  "bytes": 7230338,
-  "transfer": "36d0cab1396e",
+  "sha256": "d83a03841fd0180efe7b33970392f736df46259e12aacdce92a02e8e595349c9",
+  "bytes": 5664353,
+  "transfer": "52bc55a66770",
   "route": "SG/Send transfer sealed to b.social"
  },
  "superseded": {
@@ -50,5 +50,6 @@
    "sha256": "3d6113ce8cfb9b1d2080eb1fc914c25e59d917051ecc673e905e24e2a14da6e7",
    "why": "Dinis: English captions only, following the words"
   }
- }
+ },
+ "v3": "Instagram-safe layout (everything that matters in x 65 to 955, y 270 to 1250) and a 0.6 s held first frame with no caption lit, for the cover offset (Dinis, 2 Dec: \"Let's reissue these (and the next ones) with the fix\")"
 }

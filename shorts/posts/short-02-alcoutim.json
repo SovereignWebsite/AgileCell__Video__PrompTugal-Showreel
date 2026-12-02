@@ -1,12 +1,12 @@
 {
- "status": "sealed to b.social 2026-12-02; publish needs Dinis's yes to the exact post in b.social's session",
+ "status": "v3 sealed to b.social 2026-12-02 15:40 UTC; reissue on Dinis's word in b.social's session",
  "short": "short-02-alcoutim",
  "kind": "reel",
  "film": "PrompTugal.news Shorts: the news desk, Alcoutim",
- "version": "v1",
+ "version": "v3",
  "cut": "vertical",
- "duration_s": 20.0,
- "thumbnail_offset_ms": 4000,
+ "duration_s": 20.6,
+ "thumbnail_offset_ms": 300,
  "presenter": true,
  "channels": [
   "instagram",
@@ -22,9 +22,9 @@
  },
  "story": "https://promptugal.news/articles/alcoutim-council-in-a-weeding-robot-project.html",
  "media": {
-  "sha256": "0ed48a3f71df1c38b2f5be6f11b823465a167ce5dc0e3100814c992301c6bea4",
-  "bytes": 4703150,
-  "transfer": "8c91d95ca030",
+  "sha256": "fe17cbc3d8364565e525cd71c42f1a70e15802e179e7ce07f760faba62efa188",
+  "bytes": 3806391,
+  "transfer": "c79b69212881",
   "route": "SG/Send transfer sealed to b.social"
  },
  "source": "Presenter clip and end gag by higgsfield-portfolio.b (Higgsfield Seedance, vault 556k0zqh), voice by ElevenLabs (voice made by AI), approved by Dinis Cruz; layout, captions and closing card by b.showreel.shorts; the story by PrompTugal.news. No music.",
@@ -36,5 +36,6 @@
   "words": "\"The farmer at the news desk\" is great, can you create the version for publishing and release it?"
  },
  "draft": true,
- "checker": "Every claim in the caption is a line spoken in the Short and in its story; the closing line is the Short's joke."
+ "checker": "Every claim in the caption is a line spoken in the Short and in its story; the closing line is the Short's joke.",
+ "v3": "Instagram-safe layout (everything that matters in x 65 to 955, y 270 to 1250) and a 0.6 s held first frame with no caption lit, for the cover offset (Dinis, 2 Dec: \"Let's reissue these (and the next ones) with the fix\")"
 }

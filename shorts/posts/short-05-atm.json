@@ -1,12 +1,12 @@
 {
- "status": "sealed to b.social 2026-12-02; publish needs Dinis's yes to the exact post in b.social's session",
+ "status": "v3 sealed to b.social 2026-12-02 15:40 UTC; reissue on Dinis's word in b.social's session",
  "short": "short-05-atm",
  "kind": "reel",
  "film": "PrompTugal.news Shorts: the cash machine",
- "version": "v1",
+ "version": "v3",
  "cut": "vertical",
- "duration_s": 17.1,
- "thumbnail_offset_ms": 4000,
+ "duration_s": 17.7,
+ "thumbnail_offset_ms": 300,
  "presenter": true,
  "channels": [
   "instagram",
@@ -22,9 +22,9 @@
  },
  "story": "https://promptugal.news/articles/atm-currency-conversion-portugal-mark-up.html",
  "media": {
-  "sha256": "397aac783241813279f43205ff5b48afb3c675f12510df8fd2655340d44e10ea",
-  "bytes": 4303554,
-  "transfer": "02f73c30372d",
+  "sha256": "5cbae863408981e80dfcbc803339eefbbc91d063bd929dc39485f377ffc706b9",
+  "bytes": 3373942,
+  "transfer": "c3e2ec9a1d59",
   "route": "SG/Send transfer sealed to b.social"
  },
  "source": "Presenter clip and end gag by higgsfield-portfolio.b (Higgsfield Seedance, vault 556k0zqh), voice by ElevenLabs (voice made by AI), approved by Dinis Cruz; layout, captions and closing card by b.showreel.shorts; the story by PrompTugal.news. No music.",
@@ -36,5 +36,6 @@
   "words": "ok other two are now perfect, can you also send them for publication?"
  },
  "draft": true,
- "checker": "Every claim in the caption is a line spoken in the Short and in its story; the closing line is the Short's joke."
+ "checker": "Every claim in the caption is a line spoken in the Short and in its story; the closing line is the Short's joke.",
+ "v3": "Instagram-safe layout (everything that matters in x 65 to 955, y 270 to 1250) and a 0.6 s held first frame with no caption lit, for the cover offset (Dinis, 2 Dec: \"Let's reissue these (and the next ones) with the fix\")"
 }
