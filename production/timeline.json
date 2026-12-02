@@ -133,7 +133,8 @@
      "O agricultor",
      "the farmer"
     ],
-    "frames": "media/clips/line-a1-farmer"
+    "frames": "media/clips/line-a1-farmer",
+    "nframes": 217
    },
    {
     "file": "media/clips/line-b-farmwoman.wav",
@@ -148,7 +149,8 @@
      "A lavradora",
      "the farm woman"
     ],
-    "frames": "media/clips/line-b-farmwoman"
+    "frames": "media/clips/line-b-farmwoman",
+    "nframes": 176
    },
    {
     "file": "media/clips/line-c-farmwoman.wav",
@@ -163,7 +165,8 @@
      "A lavradora",
      "the farm woman"
     ],
-    "frames": "media/clips/line-c-farmwoman"
+    "frames": "media/clips/line-c-farmwoman",
+    "nframes": 121
    },
    {
     "file": "media/clips/line-d-fisherman.wav",
@@ -178,7 +181,8 @@
      "O pescador",
      "the fisherman"
     ],
-    "frames": "media/clips/line-d-fisherman"
+    "frames": "media/clips/line-d-fisherman",
+    "nframes": 217
    },
    {
     "file": "media/clips/line-e-fisherman.wav",
@@ -193,7 +197,8 @@
      "O pescador",
      "the fisherman"
     ],
-    "frames": "media/clips/line-e-fisherman"
+    "frames": "media/clips/line-e-fisherman",
+    "nframes": 121
    },
    {
     "file": "media/clips/line-f-harvester.wav",
@@ -208,7 +213,8 @@
      "A mariscadora",
      "the shellfish harvester"
     ],
-    "frames": "media/clips/line-f-harvester"
+    "frames": "media/clips/line-f-harvester",
+    "nframes": 169
    },
    {
     "file": "media/clips/line-h1-farmer.wav",
@@ -223,7 +229,8 @@
      "O agricultor",
      "the farmer"
     ],
-    "frames": "media/clips/line-h1-farmer"
+    "frames": "media/clips/line-h1-farmer",
+    "nframes": 121
    },
    {
     "file": "media/clips/line-j-harvester.wav",

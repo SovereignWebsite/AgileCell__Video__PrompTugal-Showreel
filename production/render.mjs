@@ -79,14 +79,14 @@ const clock = Date.now();
 if (stillsArg) { // review stills: node production/render.mjs <dir> --stills 1,7.5,30  (PNG per time, no film)
   const dir = resolve(args[0] || '/home/user/media/stills'); mkdirSync(dir, { recursive: true }); ff.kill();
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--force-color-profile=srgb'] });
-  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => { if (r.status() >= 400) errs.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}`); });
   await p.goto(`http://127.0.0.1:${port}/reel/index.html?t=${stillsArg[0]}`); await p.waitForSelector('[data-reel][data-ready]', { timeout: 180000 });
   for (const t of stillsArg) { await p.evaluate((x) => window.render(x), t); await p.screenshot({ path: join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`), clip: { x: 0, y: 0, width: 1920, height: 1080 } }); }
   await b.close(); server.close(); console.log(`stills in ${dir}; page errors: ${JSON.stringify(errs.slice(0, 5))}`); process.exit(errs.length ? 1 : 0);
 }
 const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--force-color-profile=srgb', '--font-render-hinting=none'] });
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }); const errs = [];
-p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => { if (r.status() >= 400) errs.push(`${r.status()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}`); });
 await p.goto(`http://127.0.0.1:${port}/reel/index.html?t=${t0}`); await p.waitForSelector('[data-reel][data-ready]', { timeout: 180000 });
 try {
   for (let n = n0; n < n1; n++) {

@@ -92,7 +92,7 @@ async function presenter(t, top) {
   pip.hidden = false; pip.style.opacity = e; pip.style.transform = `translateY(${(1 - e) * 24}px) scale(${0.96 + 0.04 * e})`;
   pip.classList.toggle('left', (top.pipSide || TL.pip?.side) === 'left');
   pipWho.textContent = v.who[0]; pipRole.textContent = v.who[1];
-  const n = Math.max(1, Math.floor((t - v.at) * 24) + 1), key = v.frames + n;
+  const n = Math.max(1, Math.min(v.nframes || 1e9, Math.floor((t - v.at) * 24) + 1)), key = v.frames + n;
   if (key !== pipN) { const im = await img(`../${v.frames}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) pipImg.src = im.src; pipN = key; }
 }
 
