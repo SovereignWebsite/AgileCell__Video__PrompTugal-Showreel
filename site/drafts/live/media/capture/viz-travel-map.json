@@ -1,0 +1,24 @@
+{
+ "id": "viz-travel-map",
+ "url": "https://travel.promptugal.news/",
+ "final_url": "https://travel.promptugal.news/",
+ "captured_at": "2026-12-02T02:22:09.554Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 400,
+  "y": 248,
+  "w": 1120,
+  "h": 584
+ },
+ "focus": {
+  "x": 795,
+  "y": 336,
+  "w": 330,
+  "h": 479
+ },
+ "what": "the travel map"
+}

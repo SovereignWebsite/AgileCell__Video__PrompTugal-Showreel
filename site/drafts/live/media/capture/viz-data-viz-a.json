@@ -1,0 +1,24 @@
+{
+ "id": "viz-data-viz-a",
+ "url": "https://data.promptugal.news/",
+ "final_url": "https://data.promptugal.news/",
+ "captured_at": "2026-12-02T02:21:41.375Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 336,
+  "y": 91,
+  "w": 612,
+  "h": 897
+ },
+ "focus": {
+  "x": 362,
+  "y": 91,
+  "w": 560,
+  "h": 535
+ },
+ "what": "a chart on the data site"
+}

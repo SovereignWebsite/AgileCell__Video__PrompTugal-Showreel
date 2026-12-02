@@ -1,0 +1,24 @@
+{
+ "id": "viz-data-map",
+ "url": "https://data.promptugal.news/",
+ "final_url": "https://data.promptugal.news/",
+ "captured_at": "2026-12-02T02:21:39.633Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 376,
+  "y": 135,
+  "w": 1168,
+  "h": 809
+ },
+ "focus": {
+  "x": 376,
+  "y": 135,
+  "w": 520,
+  "h": 754
+ },
+ "what": "the data site map of Portugal"
+}

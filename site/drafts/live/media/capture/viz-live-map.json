@@ -1,0 +1,24 @@
+{
+ "id": "viz-live-map",
+ "url": "https://live.promptugal.news/",
+ "final_url": "https://live.promptugal.news/",
+ "captured_at": "2026-12-02T02:21:55.388Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 464,
+  "y": 125,
+  "w": 992,
+  "h": 831
+ },
+ "focus": {
+  "x": 464,
+  "y": 157,
+  "w": 520,
+  "h": 753
+ },
+ "what": "the live map of Portugal"
+}

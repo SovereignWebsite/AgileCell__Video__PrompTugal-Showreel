@@ -1,0 +1,24 @@
+{
+ "id": "viz-graph",
+ "url": "https://promptugal.news/graph/",
+ "final_url": "https://promptugal.news/graph/",
+ "captured_at": "2026-12-02T02:21:35.607Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 24,
+  "y": 115,
+  "w": 1512,
+  "h": 850
+ },
+ "focus": {
+  "x": 24,
+  "y": 115,
+  "w": 1512,
+  "h": 850
+ },
+ "what": "the knowledge graph of PrompTugal.news"
+}

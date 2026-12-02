@@ -1,0 +1,24 @@
+{
+ "id": "viz-live-london",
+ "url": "https://live.promptugal.news/",
+ "final_url": "https://live.promptugal.news/",
+ "captured_at": "2026-12-02T02:21:57.033Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 464,
+  "y": 168,
+  "w": 992,
+  "h": 745
+ },
+ "focus": {
+  "x": 464,
+  "y": 200,
+  "w": 992,
+  "h": 618
+ },
+ "what": "the live map of London"
+}

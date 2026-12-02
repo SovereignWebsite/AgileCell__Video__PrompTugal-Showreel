@@ -1,0 +1,24 @@
+{
+ "id": "viz-weather-timeline",
+ "url": "https://weather.promptugal.news/map/",
+ "final_url": "https://weather.promptugal.news/map/",
+ "captured_at": "2026-12-02T02:22:01.613Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 400,
+  "y": 144,
+  "w": 1120,
+  "h": 791
+ },
+ "focus": {
+  "x": 402,
+  "y": 144,
+  "w": 1118,
+  "h": 771
+ },
+ "what": "the weather timeline chart"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "viz-cyber-kev",
+ "url": "https://cyber.promptugal.news/",
+ "final_url": "https://cyber.promptugal.news/",
+ "captured_at": "2026-12-02T02:21:49.948Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 464,
+  "y": 351,
+  "w": 992,
+  "h": 377
+ },
+ "focus": {
+  "x": 464,
+  "y": 351,
+  "w": 992,
+  "h": 303
+ },
+ "what": "a bar chart on the cyber site"
+}

@@ -27,9 +27,9 @@ clips = set()
 def walk(o):
     if isinstance(o, dict): [walk(v) for v in o.values()]
     elif isinstance(o, list): [walk(v) for v in o]
-    elif isinstance(o, str) and o.startswith('media/clips/'): clips.add(o.split('/')[2])
-walk(TL['shots'])
-cdir = os.path.join(OUT, 'media/clips'); os.makedirs(cdir, exist_ok=True)
+    elif isinstance(o, str) and o.startswith('media/clips/'): clips.add(o.split('/')[2].split('.')[0])
+walk(TL)  # shots and voices: a line heard only over a website shot still needs its clip for the presenter window
+cdir = os.path.join(OUT, 'media/clips'); shutil.rmtree(cdir, ignore_errors=True); os.makedirs(cdir, exist_ok=True)
 for c in sorted(clips):
     out = os.path.join(cdir, c + '.mp4')
     for crf in (27, 30, 33, 36):  # the clip as sharp as fits under the limit

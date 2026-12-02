@@ -21,16 +21,28 @@ const rawImg = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { 
 // The clock is the soundtrack (the render's own mix), so picture and sound stay together on the viewer's machine.
 const LIVE = document.documentElement.dataset.live === '1', vids = new Map(), grab = document.createElement('canvas');
 let PLAYING = false;
-async function vframe(url, t) {
+// every wait has a time limit: a video that does not answer never stops the film (the last good frame stays)
+const within = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
+const shelf = document.createElement('div'); shelf.setAttribute('aria-hidden', 'true');
+Object.assign(shelf.style, { position: 'fixed', left: '0', top: '0', width: '2px', height: '2px', overflow: 'hidden', opacity: '0', pointerEvents: 'none' });
+document.body.append(shelf);
+function video(url) {
   let v = vids.get(url);
-  if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = new URL(url, location.href).href; vids.set(url, v);
-    await new Promise((r) => (v.readyState >= 2 ? r() : v.addEventListener('loadeddata', r, { once: true }))); }
+  if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+    v.src = new URL(url, location.href).href; v.width = 2; v.height = 2; shelf.append(v); vids.set(url, v); v.load(); }
+  return v;
+}
+const last = new Map();
+async function vframe(url, t) {
+  const v = video(url);
+  if (v.readyState < 2) await within(new Promise((r) => v.addEventListener('loadeddata', r, { once: true })), 1500);
   v.lastUsed = performance.now(); t = Math.min(Math.max(0, t), (v.duration || 1e9) - 0.05);
   const off = Math.abs(v.currentTime - t);
-  if (off > (PLAYING && !v.paused ? 0.25 : 0.04)) { v.currentTime = t; await new Promise((r) => v.addEventListener('seeked', r, { once: true })); }
+  if (off > (PLAYING && !v.paused ? 0.25 : 0.04)) { v.currentTime = t; await within(new Promise((r) => v.addEventListener('seeked', r, { once: true })), 400); }
   if (PLAYING && v.paused) v.play().catch(() => {}); if (!PLAYING && !v.paused) v.pause();
+  if (v.readyState < 2 || !v.videoWidth) return last.get(url) || new Image();
   grab.width = v.videoWidth; grab.height = v.videoHeight; grab.getContext('2d').drawImage(v, 0, 0);
-  const i = new Image(); i.src = grab.toDataURL('image/jpeg', 0.88); await i.decode().catch(() => {}); return i;
+  const i = new Image(); i.src = grab.toDataURL('image/jpeg', 0.88); await within(i.decode().catch(() => {}), 300); last.set(url, i); return i;
 }
 const img = (p) => {
   if (!LIVE) return rawImg(p);
@@ -71,6 +83,7 @@ function enter(s, root, t) {
 const label = $('[data-role=label]'), stamp = $('[data-role=stamp]'), subs = $('[data-role=subs]'), subEn = $('[data-role=sub-en]');
 function overlays(t, top) {
   label.classList.toggle('light', !!top?.labelLight);
+  const full = (TL.label_full || []).some(([a, b]) => t >= a && t < b); label.classList.toggle('compact', !full);
   const st = top?.stamp; stamp.hidden = !st; if (st) stamp.innerHTML = '';
   if (st) { const b = document.createElement('b'); b.textContent = st.url.length > 40 ? st.url.slice(0, 38) + '…' : st.url; stamp.append(b, ` · captured ${st.when}`); }
   const line = (TL.subtitles || []).find((x) => t >= x.t0 && t < x.t1); subs.hidden = !line; if (line) subEn.textContent = line.en;
@@ -83,7 +96,7 @@ const pip = document.createElement('div'); pip.className = 'pip'; pip.hidden = t
 const pipImg = document.createElement('img'); pipImg.alt = ''; const pipTag = document.createElement('div'); pipTag.className = 'pip-tag';
 const pipWho = document.createElement('b'), pipRole = document.createElement('span'); pipTag.append(pipWho, pipRole);
 pip.append(pipImg, pipTag); $('#overlay').prepend(pip);
-let pipN = '';
+let pipN = ''; const pipVids = new Map();
 const PIP = TL.pip || {}, BIG = PIP.big || [256, 88, 1408, 792], SMALL = PIP.small || [1318, 549, 500, 281], MOVE = PIP.move || 0.6;
 const NAMES = Object.fromEntries(VOICES.map((v) => [v.frames.split('/').pop().replace(/^line-[a-z0-9]+-/, ''), v.who]));
 // what the window shows during a shot: a presenter's own (framed) shot is big; a website shot shows the speaking voice small
@@ -91,6 +104,8 @@ function source(s, t) {
   if (!s) return null;
   if (s.scene === 'clip' && s.params?.framed) { const k = s.params.clip.split('/').pop().replace(/^line-[a-z0-9]+-/, ''), n = Math.round(((s.params.nframes) || 1e9));
     return { big: 1, frames: s.params.clip, at: s.params.clipAt, who: s.params.who ? [s.params.who, `${s.params.role} · ${s.params.place}`] : NAMES[k], nf: n }; }
+  if (s.params?.window) { const w = s.params.window, g = Math.min(1, Math.max(0, (t - w.grow[0]) / (w.grow[1] - w.grow[0])));
+    return { big: g * g * (3 - 2 * g), frames: w.clip, at: w.clipAt, who: w.who || null, nf: w.nframes, own: true }; }
   if (s.scene === 'clip' || s.scene === 'finale' || s.pip === false) return null;
   const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.speech[1] + 0.4);
   return v ? { big: 0, frames: v.frames, at: v.at, who: v.who, nf: v.nframes } : null;
@@ -101,13 +116,23 @@ async function presenter(t, top) {
   // size: big (1) on a presenter shot, small (0) over a website shot; it moves over MOVE seconds after a cut
   const i = shots.indexOf(top), prev = i > 0 ? source(shots[i - 1], top.at - 0.001) : null, x = Math.min(1, Math.max(0, (t - top.at) / MOVE)), e = x * x * (3 - 2 * x);
   let k = src.big, op = 1;
-  if (prev && prev.big !== src.big) k = prev.big + (src.big - prev.big) * e;
+  if (prev && prev.big !== src.big && !src.own) k = prev.big + (src.big - prev.big) * e;
   if (!prev && i > 0) op = e; // appears: fade in
   if (!src.big) { const v = VOICES.find((y) => y.frames === src.frames && t >= y.speech[0] - 0.3); if (v) { const f = Math.min((t - (v.speech[0] - 0.3)) / 0.3, ((v.speech[1] + 0.4) - t) / 0.3, 1); if (prev?.frames !== src.frames) op = Math.min(op, f * f * (3 - 2 * f)); else op = Math.min(op, Math.min(1, ((v.speech[1] + 0.4) - t) / 0.3)); } }
   const r = SMALL.map((a, j) => a + (BIG[j] - a) * k);
   pip.hidden = false; pip.style.opacity = op; pip.style.transform = `translate(${r[0]}px, ${r[1]}px)`; pip.style.width = `${r[2]}px`; pip.style.height = `${r[3]}px`;
   const fs = 28 + 20 * k; pipWho.style.fontSize = `${fs}px`; pipRole.style.fontSize = `${19 + 9 * k}px`; pipTag.style.padding = `${8 + 8 * k}px ${14 + 14 * k}px ${9 + 9 * k}px`;
-  pipWho.textContent = src.who?.[0] || ''; pipRole.textContent = src.who?.[1] || '';
+  pipWho.textContent = src.who?.[0] || ''; pipRole.textContent = src.who?.[1] || ''; pipTag.hidden = !src.who;
+  if (LIVE) { // live: the window plays the clip's own video, kept in step with the soundtrack (no frame grabs, no waiting)
+    const url = '../' + src.frames + '.mp4'; let v = pipVids.get(url);
+    if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url; v.className = 'pip-video'; pip.insertBefore(v, pipTag); pipVids.set(url, v); v.load(); }
+    for (const [u, o] of pipVids) if (o !== v) { o.hidden = true; if (!o.paused) o.pause(); }
+    v.hidden = false; pipImg.hidden = true;
+    const want = Math.min(Math.max(0, t - src.at), (v.duration || 1e9) - 0.04);
+    if (v.readyState >= 1 && Math.abs(v.currentTime - want) > (PLAYING ? 0.2 : 0.03)) v.currentTime = want;
+    if (PLAYING && v.paused && t - src.at < (v.duration || 1e9)) v.play().catch(() => {}); if (!PLAYING && !v.paused) v.pause();
+    return;
+  }
   const n = Math.max(1, Math.min(src.nf || 1e9, Math.floor((t - src.at) * 24) + 1)), key = src.frames + n;
   if (key !== pipN) { const im = await img(`../${src.frames}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) pipImg.src = im.src; pipN = key; }
 }
@@ -134,6 +159,9 @@ window.render = async (t) => {
   return true;
 };
 window.__reel = { total, shots, fps: TL.fps || 30 };
+if (LIVE) { const J = JSON.stringify(TL);
+  for (const u of new Set(J.match(/media\/clips\/[a-z0-9-]+/g) || [])) video('../' + u + '.mp4');
+  for (const u of new Set(J.match(/media\/capture\/[A-Za-z0-9._-]+\.png/g) || [])) img('../' + u).catch(() => {}); }
 if (LIVE) { // the review player: plays against the soundtrack's clock, and steps scene by scene from the keyboard
   const au = document.querySelector('audio[data-mix]'), btn = document.querySelector('[data-act=play]'), bar = document.querySelector('[data-role=progress]');
   const clock = document.querySelector('[data-role=clock]'), list = document.querySelector('[data-role=shots]'), loopBtn = document.querySelector('[data-act=loop]');
@@ -158,7 +186,8 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
     if (on) { if (au.ended || pos >= total - 0.05) pos = 0; au.currentTime = pos; au.play(); requestAnimationFrame(tick); } else { au.pause(); for (const v of vids.values()) v.pause(); pos = au.currentTime; show(pos); } };
   const seek = (t) => { t = Math.max(0, Math.min(total - 0.001, t)); pos = t; au.currentTime = t; if (!PLAYING) show(t); history.replaceState(null, '', `#t=${t.toFixed(2)}`); };
   const scene = (d) => { const i = shots.indexOf(shotAt(pos + 0.001)), j = Math.max(0, Math.min(shots.length - 1, i + d)); seek(shots[j].at + 0.001); };
-  btn.addEventListener('click', () => set(!PLAYING)); au.addEventListener('ended', () => set(false));
+  btn.addEventListener('click', () => set(!PLAYING));
+  for (const b of document.querySelectorAll('.bar button')) b.addEventListener('pointerup', () => b.blur()); // after a mouse click, Space is the film's again au.addEventListener('ended', () => set(false));
   // the mouse: click or drag along the bar to scrub; the wheel over the picture steps (one frame, or one second with Shift)
   const track = document.querySelector('[data-role=track]');
   if (track) { let drag = false; const at = (e) => { const r = track.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * total); };
@@ -170,6 +199,7 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
   if (list) for (const [i, s] of shots.entries()) { const b = document.createElement('button'); b.type = 'button'; b.dataset.shot = s.id; b.textContent = `${i + 1}. ${s.id.replace(/^s\d+[ab]?-/, '')} · ${s.at.toFixed(1)} s`; b.addEventListener('click', () => seek(s.at + 0.001)); list.append(b); }
   addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea')) return;
+    if (e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return; // the focused button handles its own press (no double toggle)
     const f = 1 / (TL.fps || 30), k = e.key;
     if (k === ' ' || k === 'k') set(!PLAYING);
     else if (k === 'ArrowRight') seek(pos + (e.shiftKey ? f : 1));

@@ -343,34 +343,32 @@
    }
   },
   {
-   "id": "s03-sources",
+   "id": "s03-showcase",
    "at": 13.516,
-   "dur": 4.324,
-   "scene": "sources",
-   "params": {
-    "page": "media/capture/now.full.png",
-    "record": "media/capture/now.json"
-   },
-   "notes": "VO farmer: com as fontes à vista. The front page; source chips pop on the beat.",
-   "in": {
-    "kind": "wipe",
-    "d": 0.3
-   },
-   "stamp": true
-  },
-  {
-   "id": "s04-montage",
-   "at": 17.84,
-   "dur": 6.483,
-   "scene": "montage",
-   "params": {
-    "tagline": "Portugal · town by town · Independent"
-   },
-   "notes": "Swell. Now, The Algarve, then the wall of sister sites, cut on beats.",
+   "dur": 10.806,
+   "scene": "showcase",
    "stamp": {
-    "url": "promptugal.news and 11 sister sites",
-    "when": "2 Dec 2026, 00:54 to 01:03 UTC"
-   }
+    "url": "promptugal.news and its sister sites",
+    "when": "2 Dec 2026"
+   },
+   "params": {
+    "tagline": "Portugal · town by town · Independent",
+    "viz": [
+     "viz-graph",
+     "viz-cyber-kev",
+     "viz-weather-timeline",
+     "viz-data-wind",
+     "viz-weather-map",
+     "viz-data-viz-c",
+     "viz-live-london",
+     "viz-algarve-map",
+     "viz-data-viz-d",
+     "viz-cyber-day",
+     "viz-data-viz-a",
+     "viz-data-map"
+    ]
+   },
+   "notes": "Replaces s03-sources and s04-montage (Dinis): the best data visualisations of the site and its sisters on the beat, a wall, the tagline on the downbeat at 22.16."
   },
   {
    "id": "s05-farmwoman",
@@ -552,17 +550,20 @@
    "id": "s19-quay",
    "at": 69.645,
    "dur": 4.317,
-   "scene": "clip",
+   "scene": "showcase",
    "params": {
-    "clip": "media/clips/close-four-quay",
-    "fps": 24,
-    "clipAt": 67.945,
-    "push": 0.05,
-    "origin": "50% 45%",
-    "framed": false
+    "mode": "quay",
+    "window": {
+     "clip": "media/clips/close-four-quay",
+     "clipAt": 67.945,
+     "grow": [
+      72.75,
+      73.45
+     ],
+     "nframes": 145
+    }
    },
-   "notes": "The four on the harbour quay, walking, then waving to camera (higgsfield-portfolio.b, Dinis's pick). The harvester's line J over it: Venha ver a sua terra.",
-   "pip": false
+   "notes": "Dinis: the four are not the focus at first: they walk on the quay in the presenter window at the side while the site's visuals play; the attention moves to them when they wave (the window grows at 72.75 s). Line J over it."
   },
   {
    "id": "s20-endcard",
@@ -592,5 +593,16 @@
    281
   ],
   "move": 0.6
- }
+ },
+ "label_full": [
+  [
+   0,
+   7.04
+  ],
+  [
+   73.962,
+   80.22
+  ]
+ ],
+ "label_note": "Dinis: the AI label in full on the first screen and the end card; a small tag bottom right in between (the brief asks for it throughout)."
 }

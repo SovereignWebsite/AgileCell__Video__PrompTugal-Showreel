@@ -29,7 +29,7 @@ export async function create({ root, params, shot, img, seed }) {
   const last = { n: -1 };
   return {
     async render(t, d) {
-      const ft = shot.at + t - p.clipAt, n = Math.max(1, Math.min(p.frames || 1e9, Math.floor(ft * fps) + 1));
+      const ft = shot.at + t - p.clipAt, n0 = Math.max(1, Math.min(p.nframes || p.frames || 1e9, Math.floor(ft * fps) + 1)), n = p.framed && document.documentElement.dataset.live === '1' ? Math.max(1, n0 - ((n0 - 1) % 12)) : n0;
       if (n !== last.n) { const im = await img(`../${p.clip}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) frame.src = im.src; last.n = n; }
       const k = clamp(t / d), s = (p.framed ? 1.12 : 1) + (p.push ?? 0.04) * smooth(k);
       frame.style.transform = `scale(${s.toFixed(4)})`;

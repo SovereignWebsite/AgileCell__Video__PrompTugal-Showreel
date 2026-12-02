@@ -1,0 +1,24 @@
+{
+ "id": "viz-data-wind",
+ "url": "https://data.promptugal.news/",
+ "final_url": "https://data.promptugal.news/",
+ "captured_at": "2026-12-02T02:21:47.079Z",
+ "viewport": {
+  "width": 1920,
+  "height": 1080,
+  "deviceScaleFactor": 2
+ },
+ "bbox": {
+  "x": 336,
+  "y": 50,
+  "w": 1248,
+  "h": 1080
+ },
+ "focus": {
+  "x": 337,
+  "y": 103,
+  "w": 1248,
+  "h": 936
+ },
+ "what": "the wind map on the data site"
+}
