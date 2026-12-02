@@ -62,3 +62,6 @@ Dinis: "make the subtitles more visible, a bit bigger and easy to spot". Portrai
 
 ## 2 Dec: vertical cut, label up and the end card in the site's colours
 Dinis: the portrait video is "now great". The AI label and the capture stamp move up to y 120, clear of the presenter window (Dinis: there is space at the top). The portrait end card shows the wordmark in the site's own colours, as on the Shorts (Promp in ink, T in red, ugal in green, .news in italic), at 92 px, with more air: 64 px to the tagline and 130 px to the address. Landscape unchanged.
+
+## 2 Dec, about 12:45 UTC: Shorts round done
+b.showreel.shorts: the five Shorts rebuilt to Dinis's notes (showreel captions, Portuguese words lit as spoken, spaced closing card, lit studio monitor); the AWS Short's final file uploaded for b.social (SG/Send transfer 76cb2527ce89, 7,292,899 bytes, sha256 3d6113ce...a6e7), waiting for Dinis's yes to the exact post.
