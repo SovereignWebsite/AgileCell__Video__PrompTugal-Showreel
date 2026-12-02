@@ -1,0 +1,77 @@
+{
+ "about": "The showreel's team. Dinis can ask any role a question through b.showreel: start the message with the role, e.g. 'designer:' or 'WebGL:'. Each role's page is team/<role>.md.",
+ "roles": [
+  {
+   "id": "editor",
+   "name": "Editor and director",
+   "who": "b.showreel (the keeper)",
+   "owns": "The cut: timeline.json, every cut decision on the beat, the render, the decision log; directs the other roles and writes Dinis's brief.",
+   "did": "Timed all 20 shots to the downbeats; placed the presenters' clips as voice-over across the screen montages; rendering the first draft cut.",
+   "unsure": "Whether the film's 90 s should end on a spliced final chord or a fade.",
+   "needs": "Answers on lines F and G, and on 9:16."
+  },
+  {
+   "id": "designer",
+   "name": "Designer",
+   "who": "a sub-agent of b.showreel, reviewed by design.b",
+   "owns": "The look: brand values from the live site, type, colour, layout, safe areas, the design board, style frames; signs off every scene's look.",
+   "did": "Set the brand tokens from the live sites (paper, ink, green, red; Newsreader, IBM Plex) and the source-chip motif; wrote the scene brief (production/SCENES.md).",
+   "unsure": "How much of the earlier navy Studio look to keep in the night opening.",
+   "needs": "Nothing yet; guidance on the board is welcome."
+  },
+  {
+   "id": "developer",
+   "name": "Developer",
+   "who": "b.showreel",
+   "owns": "The pipeline: the reel compositor (reel/reel.js), the scene contract, render.mjs (frames to ffmpeg, the sound mix), the capture script, the site pages.",
+   "did": "Built the compositor and the one-command render from the Studio's deterministic pipeline; the drafts page generator.",
+   "unsure": "Render time at 1080p in software WebGL (about 0.5 to 1 s a frame).",
+   "needs": "Nothing."
+  },
+  {
+   "id": "webgl",
+   "name": "WebGL expert",
+   "who": "sub-agents of b.showreel (smiths A and B)",
+   "owns": "Three.js scenes: the opening (Europe at night to Portugal drawn in light to dawn), the Portugal map with the 17 Algarve places, the azulejo end card. Shaders, light, camera moves, all deterministic.",
+   "did": "Adapting the Studio's dc1-europe-2, newsreel-ident-a/c and newsreel-weather-pt into PrompTugal's brand.",
+   "unsure": "Software WebGL (SwiftShader) limits post-processing; glow is done in the shaders.",
+   "needs": "Nothing."
+  },
+  {
+   "id": "motion",
+   "name": "Motion",
+   "who": "sub-agents of b.showreel (smiths C and D)",
+   "owns": "HTML and canvas motion: the live site in action on floating browser cards, highlights and source chips, the Ask typing, the fact chain, the sister-site wall, the beat-cut finale.",
+   "did": "Building the page, sources, ask, fact-chain, montage and finale scenes from the real captures and clips.",
+   "unsure": "Line F's example and line G's wording are not on the live site, so the Ask and brief shots wait.",
+   "needs": "Answers on lines F and G."
+  },
+  {
+   "id": "capture",
+   "name": "Capture",
+   "who": "a sub-agent of b.showreel",
+   "owns": "Playwright captures of the live PrompTugal sites, each dated with its URL: full pages, scrolls, the Ask typing (never submitted).",
+   "did": "Captured Now, The Algarve, weather home, map and Faro, an article, Ask, the newsletter, the newsroom and 11 sister sites (2 Dec 2026, 00:54 to 01:03 UTC).",
+   "unsure": "The site's credit counter moved while reading (pay-per-page metering?).",
+   "needs": "Nothing."
+  },
+  {
+   "id": "sound",
+   "name": "Sound",
+   "who": "b.showreel, with higgsfield-portfolio.b for the music file",
+   "owns": "Music edit (Branco de Alentejo), the duck under the voices, loudness, subtitles in English (and Portuguese if wanted).",
+   "did": "Read the beat grid (111.5 bpm) from Suno's free analysis; measured the voices (about -22 LUFS) and set the mix to about -14 LUFS.",
+   "unsure": "The music file: coming from SoundCloud via higgsfield-portfolio.b (rate limited right now).",
+   "needs": "English only, or English and Portuguese subtitles?"
+  },
+  {
+   "id": "checker",
+   "name": "Checker",
+   "who": "a separate sub-agent of b.showreel (never the editor)",
+   "owns": "Facts against the live pages, the AI label on every frame, accessibility (WCAG 2.3.1 flashing, captions, contrast) and safe areas, before anything leaves the cell.",
+   "did": "Re-checked every script fact on the live sites: 10 pass, 2 fail (F, G), 1 amend (the mark is on the front-page cards).",
+   "unsure": "Nothing.",
+   "needs": "Decisions on F and G."
+  }
+ ]
+}

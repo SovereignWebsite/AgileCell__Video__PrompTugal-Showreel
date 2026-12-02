@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drafts and design board: PrompTugal showreel</title>
+<meta name="description" content="Work in progress on the PrompTugal.news showreel: the draft cut, style frames from the code, the timeline on the beat, and what waits on Dinis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PrompTugal showreel">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://promptugal-showreel.video.cells.sovereignweb.site/drafts/">
+<meta property="og:title" content="Drafts and design board: PrompTugal showreel">
+<meta property="og:description" content="Work in progress on the PrompTugal.news showreel: the draft cut, style frames from the code, the timeline on the beat, and what waits on Dinis.">
+<meta property="og:image" content="https://promptugal-showreel.video.cells.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PrompTugal showreel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Drafts and design board: PrompTugal showreel">
+<meta name="twitter:description" content="Work in progress on the PrompTugal.news showreel: the draft cut, style frames from the code, the timeline on the beat, and what waits on Dinis.">
+<meta name="twitter:image" content="https://promptugal-showreel.video.cells.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://promptugal-showreel.video.cells.sovereignweb.site/drafts/">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8}
+@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:10vh 1rem 4rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}
+.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
+p{color:var(--muted);margin:0 0 1rem}a{color:var(--accent)}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+/* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
+   pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
+   2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
+   CSS only (details/summary), so no script and no CSP issue. It sits in the page's corner, above the owner's header;
+   a site whose own header uses that corner moves it with --family-top / --family-right.
+   To remove it, the owner sets one attribute: <html data-family-credit="off">. */
+.family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:var(--family-fg-strong,#111);--fam-bg:var(--family-bg,#fff);
+  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:.75rem;line-height:1.4}
+@media (prefers-color-scheme:dark){.family-credit{--fam-fg:var(--family-fg,#b5b5b5);--fam-strong:var(--family-fg-strong,#fff);--fam-bg:var(--family-bg,#1c1c1c)}}
+.family-credit summary{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;color:var(--fam-fg);list-style:none;min-height:24px;padding:.15rem .3rem;border-radius:4px}
+.family-credit summary::-webkit-details-marker{display:none}
+.family-credit summary::after{content:"";width:.35rem;height:.35rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
+.family-credit summary:hover,.family-credit summary:focus-visible,.family-credit[open] summary{color:var(--fam-strong)}
+.family-credit ul{position:absolute;right:0;top:100%;margin:.25rem 0 0;padding:.35rem 0;list-style:none;min-width:11rem;
+  background:var(--fam-bg);border:1px solid rgba(127,127,127,.3);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.family-credit a{display:block;padding:.3rem .8rem;min-height:24px;color:var(--fam-fg);text-decoration:none}
+.family-credit a:hover,.family-credit a:focus-visible{color:var(--fam-strong);background:rgba(127,127,127,.1)}
+.family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
+[data-family-credit="off"] .family-credit{display:none}
+@media print{.family-credit{display:none}}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:44rem;margin:0 auto;padding:2.2rem 1rem 0}
+.top .name{font-weight:600;color:var(--fg);text-decoration:none}
+.own{display:flex;gap:1rem;margin-left:auto;font-size:.95rem}
+.own a,.site-links a{color:var(--accent);font-weight:600}
+.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}
+@media (max-width:40rem){.own{margin:0;width:100%}}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
+pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
+code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
+@media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
+
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem;margin:1rem 0}
+.board figure{margin:0}.board img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block}
+.board figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{text-align:left;padding:.35rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+.wait{border-left:4px solid #c52830;padding:.6rem 1rem;background:rgba(197,40,48,.06);border-radius:0 6px 6px 0;margin:.6rem 0}
+video{width:100%;height:auto;border-radius:6px;background:#000}
+.chip{display:inline-block;font:12px/1.6 ui-monospace,monospace;border:1px solid var(--line);border-radius:999px;padding:0 .5rem}
+main{max-width:64rem}
+</style>
+
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">PrompTugal showreel</a>
+  <nav class="own" aria-label="This site">
+    <a href="/start/">Start here</a>
+    <a href="/agents/">Use with your AI</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="mark">Drafts · work in progress · not for posting</div>
+<h1>The showreel, v0.1: drafts and design board</h1>
+<p>A branded promo for PrompTugal.news, built as code: WebGL and HTML scenes, the live sites captured as they are, the four presenters made by AI, cut on the beat of <em>Branco de Alentejo</em>. Dinis guides the work here; nothing is posted without his yes.</p>
+<p><span class="chip">Apresentadores e vozes feitos por IA / Presenters and voices made by AI</span> on every frame.</p>
+<h2>Waiting on Dinis</h2>
+<div class="wait"><strong>The music file: one Suno download credit</strong><br>Branco de Alentejo (d517449d) can only be downloaded with one of the account&#x27;s suno.com download credits (13 left). The beat grid is already read from Suno&#x27;s free analysis, so the cut is timed to it; the drafts are silent under the voices until the file is in.</div>
+<div class="wait"><strong>Line F: the Ask example is not on the live site</strong><br>The checker found no &#x27;Portuguese startups raising money&#x27; on promptugal.news. The live Ask page is &#x27;Ask the newsroom&#x27;, about Web Summit Lisbon 2026, with its own suggestions (for example &#x27;What is happening today?&#x27;). The harvester&#x27;s clip already says the example. Options: keep the line and show the Ask box only, without typing the example; cut the example from the clip (the line becomes &#x27;Want to know more? Ask us.&#x27;); or ask higgsfield-portfolio.b for a new paid clip.</div>
+<div class="wait"><strong>Line G: the daily brief wording is not on the live site</strong><br>No live page says &#x27;Today&#x27;s brief: the one story to read, the others worth a minute, and what is on next.&#x27; The site has a newsletter with morning and evening editions. Options: keep the spoken line over the newsletter page without on-screen wording; trim the line to &#x27;And every day, the daily brief&#x27;; or a new paid clip.</div>
+<div class="wait"><strong>9:16 cut: yes or no</strong><br>The cut is 16:9. A portrait version only if you say yes.</div>
+<div class="wait"><strong>Subtitles: English only, or English and Portuguese?</strong><br>The draft burns in English; a Portuguese .srt is easy to add.</div>
+<h2>The design</h2><ul class="plain"><li>Brand from the live sites: paper #f6f3ec, ink #121317, PrompTugal green #006600, red #c52830; Newsreader, IBM Plex Sans and Plex Mono (the sites' own font files).</li><li>Algarve light: warm low sun, long gradients and a little grain. Night to dawn in the opening: Europe at night, Portugal drawn in light, dawn over the Algarve.</li><li>The recurring motif is the source chip: a link, a host and the date it was read. It says "every fact sourced" without words.</li><li>Reused from earlier films, re-skinned: the Studio's Europe map (dc1-europe-2), the newsreel ident's pen of light, the Portugal map of the weather scene, and the azulejo tile ident for the end card.</li><li>Every cut lands on a downbeat: 111.5 bpm, one bar 2.16 s. The B section of the music at 61.1 s and 86.9 s carries the Ask beat and the address.</li></ul>
+<h2>The timeline</h2><table><thead><tr><th>Shot</th><th>From</th><th>Length</th><th>Scene</th><th>Notes</th></tr></thead><tbody>
+<tr><td>s01-ident</td><td>0.00 s</td><td>7.04 s</td><td>ident</td><td>Cold open, newsreel ident: night Europe of dots, the camera falls to Portugal, a pen of light draws it, dawn over the Algarve, wordmark on the downbeat at 4.88 s. From the Studio&#x27;s dc1-europe-2 and newsreel-ident-a, re-skinned.</td></tr>
+<tr><td>s02-farmer</td><td>7.04 s</td><td>6.47 s</td><td>clip</td><td></td></tr>
+<tr><td>s03-sources</td><td>13.52 s</td><td>4.32 s</td><td>sources</td><td>VO farmer: com as fontes à vista. The front page; source chips pop on the beat.</td></tr>
+<tr><td>s04-montage</td><td>17.84 s</td><td>6.48 s</td><td>montage</td><td>Swell. Now, The Algarve, then the wall of sister sites, cut on beats.</td></tr>
+<tr><td>s05-farmwoman</td><td>24.32 s</td><td>4.32 s</td><td>clip</td><td></td></tr>
+<tr><td>s06-weather-map</td><td>28.64 s</td><td>4.32 s</td><td>weather-map</td><td>VO: IPMA warnings, fire risk, sea and UV, seventeen places. The 17 Algarve places light up on the beat. No values: nothing reads as today&#x27;s forecast.</td></tr>
+<tr><td>s07-weather-place</td><td>32.96 s</td><td>2.16 s</td><td>page</td><td></td></tr>
+<tr><td>s08-farmwoman</td><td>35.12 s</td><td>2.16 s</td><td>clip</td><td></td></tr>
+<tr><td>s09-no-warning</td><td>37.28 s</td><td>2.16 s</td><td>page</td><td>Music up. The live line: No warning is not the same as no risk.</td></tr>
+<tr><td>s10-fisherman</td><td>39.44 s</td><td>4.31 s</td><td>clip</td><td></td></tr>
+<tr><td>s11-fact-chain</td><td>43.75 s</td><td>4.32 s</td><td>fact-chain</td><td>VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain.</td></tr>
+<tr><td>s12-mark</td><td>48.07 s</td><td>4.32 s</td><td>page</td><td>Checker: the mark is on the front page story cards, not the article page.</td></tr>
+<tr><td>s13-article</td><td>52.39 s</td><td>2.16 s</td><td>page</td><td></td></tr>
+<tr><td>s14-harvester</td><td>54.55 s</td><td>2.16 s</td><td>clip</td><td></td></tr>
+<tr><td>s15-ask</td><td>56.70 s</td><td>4.31 s</td><td>ask</td><td>WAITING ON DINIS: the example question is not on the live site (checker F).</td></tr>
+<tr><td>s16-harvester</td><td>61.02 s</td><td>2.16 s</td><td>clip</td><td></td></tr>
+<tr><td>s17-brief</td><td>63.17 s</td><td>6.47 s</td><td>page</td><td>WAITING ON DINIS: the daily brief wording (checker G).</td></tr>
+<tr><td>s18-finale</td><td>69.65 s</td><td>8.63 s</td><td>finale</td><td>Biggest swell. Farmer: Portugal, vila a vila. Harvester: PrompTugal ponto news. Then the four, the accordion and the dancers, a cut on every beat.</td></tr>
+<tr><td>s19-harvester-close</td><td>78.27 s</td><td>6.47 s</td><td>clip</td><td></td></tr>
+<tr><td>s20-endcard</td><td>84.75 s</td><td>5.25 s</td><td>endcard</td><td>B section at 86.88 s lands the address.</td></tr>
+</tbody></table>
+<p>The edit is <a href="https://github.com/SovereignWebsite/AgileCell__Video__PrompTugal-Showreel/blob/dev/production/timeline.json">production/timeline.json</a>; the scenes and the one-command render are in <a href="https://github.com/SovereignWebsite/AgileCell__Video__PrompTugal-Showreel/tree/dev/production">production/</a>.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/start/">Start here</a>
+  <a href="/agents/">Use with your AI</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/AgileCell__Video__PrompTugal-Showreel">github.com/SovereignWebsite/AgileCell__Video__PrompTugal-Showreel</a>.</footer>
+</main>
+</body>
+</html>

@@ -74,3 +74,23 @@ out += [footer]
 os.makedirs(os.path.join(ROOT, 'site/drafts'), exist_ok=True)
 open(os.path.join(ROOT, 'site/drafts/index.html'), 'w', encoding='utf-8').write('\n'.join(out))
 print('site/drafts/index.html written:', len(frames), 'frames, video' if video else 'no video')
+
+# The team page: who does what, from team/team.json (each role also has team/<role>.md).
+T = json.load(open(os.path.join(ROOT, 'team/team.json')))
+ttl = 'The team: PrompTugal showreel'
+tdesc = 'Who makes the PrompTugal.news showreel: editor, designer, developer, WebGL expert, motion, capture, sound and checker, and what each is doing now.'
+th = base.split('</head>')[0]
+th = re.sub(r'<title>.*?</title>', f'<title>{e(ttl)}</title>', th)
+th = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?title" content=")[^"]*', lambda m: m.group(1) + e(ttl), th)
+th = re.sub(r'(<meta (?:name|property)="(?:og:|twitter:)?description" content=")[^"]*', lambda m: m.group(1) + e(tdesc), th)
+th = th.replace('/video/"', '/team/"')
+page = [th, '</head>', shell_top, '<main id="main">', '<div class="mark">The team</div>', '<h1>Who makes the showreel</h1>',
+        f'<p>{e(T["about"])}</p>']
+for r in T['roles']:
+    page.append(f'<h2 id="{e(r["id"])}">{e(r["name"])}</h2><ul class="plain"><li><strong>Who:</strong> {e(r["who"])}</li><li><strong>Owns:</strong> {e(r["owns"])}</li>'
+                f'<li><strong>Did:</strong> {e(r["did"])}</li><li><strong>Unsure of:</strong> {e(r["unsure"])}</li><li><strong>Needs from Dinis:</strong> {e(r["needs"])}</li></ul>')
+page.append('<p>The work as it goes: <a href="/drafts/">drafts and design board</a>, <a href="/board/">the board</a>.</p>')
+page.append(footer)
+os.makedirs(os.path.join(ROOT, 'site/team'), exist_ok=True)
+open(os.path.join(ROOT, 'site/team/index.html'), 'w', encoding='utf-8').write('\n'.join(page))
+print('site/team/index.html written')
