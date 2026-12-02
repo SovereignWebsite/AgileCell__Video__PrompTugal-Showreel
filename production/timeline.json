@@ -126,7 +126,7 @@
     "gain": 6,
     "line": "A",
     "speech": [
-     7.7,
+     7.5,
      16.16
     ],
     "who": [
@@ -141,8 +141,8 @@
     "gain": 6,
     "line": "B",
     "speech": [
-     24.4,
-     32.38
+     24.66,
+     31.67
     ],
     "who": [
      "A lavradora",
@@ -260,23 +260,23 @@
  },
  "subtitles": [
   {
-   "t0": 7.7,
-   "t1": 12.58,
+   "t0": 7.5,
+   "t1": 12.43,
    "en": "Good morning. This is PrompTugal.news: Portugal, town by town."
   },
   {
-   "t0": 12.8,
+   "t0": 13.04,
    "t1": 16.16,
    "en": "News from our land, with the sources in plain sight."
   },
   {
-   "t0": 24.4,
-   "t1": 26.6,
-   "en": "The weather? On our weather site:"
+   "t0": 24.66,
+   "t1": 25.9,
+   "en": "On our weather site:"
   },
   {
-   "t0": 26.9,
-   "t1": 32.38,
+   "t0": 26.18,
+   "t1": 31.67,
    "en": "IPMA warnings, fire risk, sea and UV, for seventeen places in the Algarve."
   },
   {

@@ -32,8 +32,10 @@ walk(TL['shots'])
 cdir = os.path.join(OUT, 'media/clips'); os.makedirs(cdir, exist_ok=True)
 for c in sorted(clips):
     out = os.path.join(cdir, c + '.mp4')
-    run('ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', f'{MEDIA}/clips/{c}/%05d.jpg', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow',
-        '-g', '12', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', out)
+    for crf in (27, 30, 33, 36):  # the clip as sharp as fits under the limit
+        run('ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', f'{MEDIA}/clips/{c}/%05d.jpg', '-c:v', 'libx264', '-crf', str(crf), '-preset', 'slow',
+            '-g', '12', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', out)
+        if os.path.getsize(out) < LIMIT: break
     assert os.path.getsize(out) < LIMIT, out
 
 # captures: the JSON records, and a JPEG for every PNG a scene may read
