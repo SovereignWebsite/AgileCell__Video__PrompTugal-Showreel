@@ -35,21 +35,26 @@ function video(url) {
     v.src = new URL(url, location.href).href; v.width = 2; v.height = 2; shelf.append(v); vids.set(url, v); v.load(); }
   return v;
 }
-const last = new Map();
-async function vframe(url, t) {
+const last = new Map(), snaps = new Map();
+async function vframe(url, t, raw) {
   const v = video(url);
   if (v.readyState < 2) await within(new Promise((r) => v.addEventListener('loadeddata', r, { once: true })), 1500);
   v.lastUsed = performance.now(); t = Math.min(Math.max(0, t), (v.duration || 1e9) - 0.05);
   const off = Math.abs(v.currentTime - t);
   if (off > (PLAYING && !v.paused ? 0.25 : 0.04)) { v.currentTime = t; await within(new Promise((r) => v.addEventListener('seeked', r, { once: true })), 400); }
   if (PLAYING && v.paused) v.play().catch(() => {}); if (!PLAYING && !v.paused) v.pause();
+  if (raw) { // a canvas draws the video itself; while it seeks (no frame to give) it draws the last good frame instead
+    let c = snaps.get(url); if (!c) { c = document.createElement('canvas'); c.width = 1280; c.height = 720; c.ok = false; snaps.set(url, c); }
+    if (v.readyState >= 2 && v.videoWidth && !v.seeking) { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.ok = true; return c; }
+    return c.ok ? c : null;
+  }
   if (v.readyState < 2 || !v.videoWidth) return last.get(url) || new Image();
   grab.width = v.videoWidth; grab.height = v.videoHeight; grab.getContext('2d').drawImage(v, 0, 0);
   const i = new Image(); i.src = grab.toDataURL('image/jpeg', 0.88); await within(i.decode().catch(() => {}), 300); last.set(url, i); return i;
 }
 const img = (p) => {
   if (!LIVE) return rawImg(p);
-  let m = p.match(/^(.*media\/clips\/[^/]+)\/(\d{5})\.jpg$/); if (m) return vframe(m[1] + '.mp4', (+m[2] - 1) / 24);
+  let m = p.match(/^(.*media\/clips\/[^/]+)\/(\d{5})\.jpg$/); if (m) return vframe(m[1] + '.mp4', (+m[2] - 1) / 24, true);
   m = p.match(/^(.*media\/capture\/ask)\/frames\/(\d{5})\.png$/); if (m) return vframe(m[1] + '.mp4', (+m[2] - 1) / 30);
   if (/media\/capture\/[^/]+\.png$/.test(p)) return rawImg(p.replace(/\.png$/, '.jpg'));
   return rawImg(p);

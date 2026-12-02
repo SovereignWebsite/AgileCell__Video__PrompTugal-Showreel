@@ -7,7 +7,7 @@
   1920,
   1080
  ],
- "duration": 85.68,
+ "duration": 87.83,
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "script": "Site__Agent__Maestro site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7)",
  "cut_rule": "Every cut on a downbeat of Branco de Alentejo (music/branco-beats.json). The presenters' own clips carry the voices; they play as voice-over across the screen montages.",
@@ -89,15 +89,11 @@
      -15
     ],
     [
-     76.258,
-     -15
-    ],
-    [
-     76.708,
+     76.2,
      -2
     ],
     [
-     85.678,
+     87.83,
      -2
     ]
    ],
@@ -118,20 +114,20 @@
     },
     {
      "from": 7.041,
-     "to": 76.168,
+     "to": 78.573,
      "at": 11.349,
      "fade_in": 0.03,
-     "fade_out": 0.06
+     "fade_out": 0.6
     },
     {
-     "from": 185.765,
+     "from": 185.465,
      "to": 191.2,
-     "at": 80.426,
-     "fade_in": 0.04,
+     "at": 82.281,
+     "fade_in": 0.6,
      "fade_out": 0.3
     }
    ],
-   "edit": "The track to the downbeat at 7.041 s; its two intro bars again (2.73379 to 7.041) under the welcome; then on from 7.041 (film 11.349) to the downbeat at song 76.118 s; then its own last bars from 185.765 s, so its final hit lands on the film's last downbeat."
+   "edit": "The track to 7.041 s; its two intro bars again under the welcome; then on to the downbeat at 78.27323 s, the end of the song's A section; then, with a 0.6 s crossfade, its own last bars from 185.765 s, so its final hit lands on the film's last downbeat."
   },
   "voices": [
    {
@@ -668,7 +664,7 @@
   {
    "id": "s20-endcard",
    "at": 80.426,
-   "dur": 5.253,
+   "dur": 7.408,
    "scene": "endcard",
    "params": {
     "url": "PrompTugal.news",
@@ -705,7 +701,7 @@
   ],
   [
    80.426,
-   86.68
+   88.83
   ]
  ],
  "label_note": "Dinis: the AI label in full on the first screen and the end card; a small tag bottom right in between (the brief asks for it throughout).",
