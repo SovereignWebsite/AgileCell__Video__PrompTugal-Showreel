@@ -1,0 +1,22 @@
+{
+  "title": "v1: the PrompTugal.news showreel (87.8 s, 16:9)",
+  "notes": "The approved cut (v0.5 of the edit), full quality: 1920x1080, 30 fps, H.264 crf 17, AAC 48 kHz, -14.5 LUFS, -2.5 dBTP. Four presenters and their voices made by AI (European Portuguese), English subtitles burned in and as captions.en.vtt; the AI label 'Apresentadores e vozes feitos por IA / Presenters and voices made by AI' on every frame. Music: Branco de Alentejo (Suno, our licence). Approved by Dinis Cruz on 2 Dec 2026 ('this version is perfect as it is'); see chronicle.md. Channels: YouTube and LinkedIn, each post on his yes.",
+  "files": [
+    {
+      "name": "promptugal-showreel-v1.mp4",
+      "size": 92243461,
+      "sha256": "f25197b21a2e024ab899632e1489c37cd1d39ec013ad9ecb4d81d31f97184174",
+      "vault": {
+        "id": "rs7tarlj",
+        "path": "releases/promptugal-showreel-v1.mp4",
+        "read_key": "987e6b8b2626724e5648bb8e6f400b287b8234de5da5b5b931934f89089283d2"
+      }
+    },
+    {
+      "name": "captions.en.vtt",
+      "url": "https://promptugal-showreel.video.cells.sovereignweb.site/drafts/v0.5/captions.en.vtt",
+      "size": 1046,
+      "sha256": "81c813febb2164e32bec81b277a88f9c3e078317c967da8c7430bb15c0d072b5"
+    }
+  ]
+}
