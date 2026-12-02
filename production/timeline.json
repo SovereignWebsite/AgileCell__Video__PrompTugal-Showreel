@@ -1,6 +1,6 @@
 {
  "id": "promptugal-showreel",
- "version": "v0.1",
+ "version": "v0.2",
  "title": "PrompTugal.news showreel",
  "fps": 30,
  "size": [
@@ -301,7 +301,8 @@
    "in": {
     "kind": "wipe",
     "d": 0.3
-   }
+   },
+   "stamp": true
   },
   {
    "id": "s04-montage",
@@ -311,7 +312,11 @@
    "params": {
     "tagline": "Portugal · town by town · Independent"
    },
-   "notes": "Swell. Now, The Algarve, then the wall of sister sites, cut on beats."
+   "notes": "Swell. Now, The Algarve, then the wall of sister sites, cut on beats.",
+   "stamp": {
+    "url": "promptugal.news and 11 sister sites",
+    "when": "2 Dec 2026, 00:54 to 01:03 UTC"
+   }
   },
   {
    "id": "s05-farmwoman",
@@ -521,7 +526,6 @@
     "url": "PrompTugal.news",
     "tagline": "Portugal · town by town · Independent"
    },
-   "labelLight": true,
    "notes": "The music cuts to its own last bars here; the address lands one bar in; the final hit on the last downbeat."
   }
  ],
