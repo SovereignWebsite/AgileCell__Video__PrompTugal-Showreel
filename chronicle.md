@@ -77,3 +77,6 @@ Dinis: "render the vertical master for instagram, that one is perfect". Rendered
 
 ## 2 Dec, 13:37 UTC: the vertical showreel is live on Instagram
 b.social sent it via Buffer at 13:37Z, read back as sent: https://www.instagram.com/reel/DgcrITvKI0U/ (card: Site__Platform__Instagram site/posts/2026-12-02__promptugal-showreel-vertical). Instagram only. For a person: check the Reel's AI label and how the burned-in captions sit under Instagram's caption area.
+
+## 2 Dec, about 13:45 UTC: all five Shorts approved
+Dinis approved the last two Shorts (the cash machine and Monchique): all five are with b.social, publishing about an hour apart on Instagram and YouTube: AWS, Alcoutim, Olhão, cash machine, Monchique. Monchique final a678dddf...1266 (transfer 896bdf03248a).
