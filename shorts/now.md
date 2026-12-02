@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 12:45: Dinis (via b.showreel): captions in the vertical showreel's treatment (64 px, white on near-black, bottom band), closing card spaced over y 300 to 1500; asked here whether words can light up as spoken: done, the Portuguese line above the English, timed by Whisper run here. All five rebuilt and live. AWS Short ready to publish: master 7,292,899 bytes, sha256 3d6113ce8cfb9b1d2080eb1fc914c25e59d917051ecc673e905e24e2a14da6e7, metadata stripped, uploaded as SG/Send transfer 76cb2527ce89 (link kept outside git); post facts in shorts/posts/short-06-quay.json; sealing to b.social waits for Dinis's yes.
+
 - 2026-12-02 12:10: Dinis (via b.showreel, then here: "those blue screen overlay look great"): the blank studio monitor in the Alcoutim and Monchique Shorts now shows our own animation (wordmark, the story's topic in PT and EN, the site's line, a slow sweep), warped to the monitor's corners and keyed so the presenter and the basket stay in front (shorts/screen.mjs, shorts/screen.py; no paid generation). Subtitles bigger and easy to spot: bold white on a dark band with a red rule, two lines at most, long lines split and timed to the speech.
 
 - 2026-12-02 05:00: Dinis (via b.showreel): the black AI box over the presenter should go, "You can put it in a smaller location, somewhere else". Moved: a small one-line tag with a red rule under the clip, on every frame; the closing card keeps its label. All five rebuilt.
