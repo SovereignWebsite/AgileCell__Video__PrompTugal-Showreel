@@ -31,3 +31,4 @@ canvas.backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .ai-label.compact span+span{font-size:16px}
 .pip .pip-video{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
 .pip .pip-video[hidden],.pip img[hidden]{display:none}
+.pip .pip-tag[hidden]{display:none}

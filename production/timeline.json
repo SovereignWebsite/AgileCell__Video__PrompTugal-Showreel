@@ -1,17 +1,17 @@
 {
  "id": "promptugal-showreel",
- "version": "v0.4",
+ "version": "v0.5",
  "title": "PrompTugal.news showreel",
  "fps": 30,
  "size": [
   1920,
   1080
  ],
- "duration": 81.37,
+ "duration": 85.68,
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "script": "Site__Agent__Maestro site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7)",
  "cut_rule": "Every cut on a downbeat of Branco de Alentejo (music/branco-beats.json). The presenters' own clips carry the voices; they play as voice-over across the screen montages.",
- "music_beats": "music/branco-beats.json",
+ "music_beats": "music/film-beats.json",
  "audio": {
   "music": {
    "file": "media/music/branco.m4a",
@@ -25,79 +25,79 @@
      0
     ],
     [
-     7.3,
+     11.608,
      -15
     ],
     [
-     16.1,
+     20.408,
      -15
     ],
     [
-     16.9,
+     21.208,
      -2
     ],
     [
-     24.2,
+     28.508,
      -2
     ],
     [
-     24.45,
+     28.758,
      -15
     ],
     [
-     37.9,
+     42.208,
      -15
     ],
     [
-     38.2,
+     42.508,
      -3
     ],
     [
-     39.4,
+     43.708,
      -3
     ],
     [
-     39.55,
+     43.858,
      -15
     ],
     [
-     53.3,
+     57.608,
      -15
     ],
     [
-     53.85,
+     58.158,
      -15
     ],
     [
-     61.0,
+     65.308,
      -15
     ],
     [
-     66.2,
+     70.508,
      -15
     ],
     [
-     67.0,
+     71.308,
      0
     ],
     [
-     69.5,
+     73.808,
      0
     ],
     [
-     69.62,
+     73.928,
      -15
     ],
     [
-     71.95,
+     76.258,
      -15
     ],
     [
-     72.4,
+     76.708,
      -2
     ],
     [
-     81.37,
+     85.678,
      -2
     ]
    ],
@@ -105,29 +105,43 @@
    "segments": [
     {
      "from": 0,
-     "to": 76.168,
+     "to": 7.091,
      "at": 0,
+     "fade_out": 0.04
+    },
+    {
+     "from": 2.73379,
+     "to": 7.091,
+     "at": 7.041,
+     "fade_in": 0.03,
+     "fade_out": 0.04
+    },
+    {
+     "from": 7.041,
+     "to": 76.168,
+     "at": 11.349,
+     "fade_in": 0.03,
      "fade_out": 0.06
     },
     {
      "from": 185.765,
      "to": 191.2,
-     "at": 76.118,
+     "at": 80.426,
      "fade_in": 0.04,
      "fade_out": 0.3
     }
    ],
-   "edit": "The track plays from its start to the downbeat at 73.962 s, then cuts to its own last bars from the downbeat at 185.765 s, so its final hit lands on the film's last downbeat and the film ends on the ring-out."
+   "edit": "The track to the downbeat at 7.041 s; its two intro bars again (2.73379 to 7.041) under the welcome; then on from 7.041 (film 11.349) to the downbeat at song 76.118 s; then its own last bars from 185.765 s, so its final hit lands on the film's last downbeat."
   },
   "voices": [
    {
     "file": "media/clips/line-a1-farmer.wav",
-    "at": 7.2,
+    "at": 11.508,
     "gain": 6,
     "line": "A",
     "speech": [
-     7.73,
-     16.16
+     12.038,
+     20.468
     ],
     "who": [
      "O agricultor",
@@ -138,12 +152,12 @@
    },
    {
     "file": "media/clips/line-b-farmwoman.wav",
-    "at": 24.4,
+    "at": 28.708,
     "gain": 6,
     "line": "B",
     "speech": [
-     24.66,
-     31.67
+     28.968,
+     35.978
     ],
     "who": [
      "A lavradora",
@@ -154,12 +168,12 @@
    },
    {
     "file": "media/clips/line-c-farmwoman.wav",
-    "at": 32.96,
+    "at": 37.268,
     "gain": 6,
     "line": "C",
     "speech": [
-     33.25,
-     37.93
+     37.558,
+     42.238
     ],
     "who": [
      "A lavradora",
@@ -170,12 +184,12 @@
    },
    {
     "file": "media/clips/line-d-fisherman.wav",
-    "at": 39.6,
+    "at": 43.908,
     "gain": 6,
     "line": "D",
     "speech": [
-     39.6,
-     48.56
+     43.908,
+     52.868
     ],
     "who": [
      "O pescador",
@@ -186,12 +200,12 @@
    },
    {
     "file": "media/clips/line-e-fisherman.wav",
-    "at": 48.3,
+    "at": 52.608,
     "gain": 6,
     "line": "E",
     "speech": [
-     49.05,
-     53.27
+     53.358,
+     57.578
     ],
     "who": [
      "O pescador",
@@ -202,12 +216,12 @@
    },
    {
     "file": "media/clips/line-f-harvester.wav",
-    "at": 53.85,
+    "at": 58.158,
     "gain": 6,
     "line": "F",
     "speech": [
-     53.85,
-     60.83
+     58.158,
+     65.138
     ],
     "who": [
      "A mariscadora",
@@ -218,12 +232,12 @@
    },
    {
     "file": "media/clips/line-h1-farmer.wav",
-    "at": 61.2,
+    "at": 65.508,
     "gain": 6,
     "line": "H1",
     "speech": [
-     61.300000000000004,
-     66.15
+     65.608,
+     70.458
     ],
     "who": [
      "O agricultor",
@@ -234,12 +248,12 @@
    },
    {
     "file": "media/clips/line-j-harvester.wav",
-    "at": 69.675,
+    "at": 73.983,
     "gain": 6,
     "line": "J",
     "speech": [
-     69.67,
-     71.87
+     73.978,
+     76.178
     ],
     "who": [
      "A mariscadora",
@@ -251,68 +265,68 @@
  },
  "subtitles": [
   {
-   "t0": 7.73,
-   "t1": 12.59,
+   "t0": 12.038,
+   "t1": 16.898,
    "en": "Good morning. This is PrompTugal.news: Portugal, town by town."
   },
   {
-   "t0": 13.16,
-   "t1": 16.16,
+   "t0": 17.468,
+   "t1": 20.468,
    "en": "News from our land, with the sources in plain sight."
   },
   {
-   "t0": 24.66,
-   "t1": 25.9,
+   "t0": 28.968,
+   "t1": 30.208,
    "en": "On our weather site:"
   },
   {
-   "t0": 26.18,
-   "t1": 31.67,
+   "t0": 30.488,
+   "t1": 35.978,
    "en": "IPMA warnings, fire risk, sea and UV, for seventeen places in the Algarve."
   },
   {
-   "t0": 33.25,
-   "t1": 35.25,
+   "t0": 37.558,
+   "t1": 39.558,
    "en": "Every value comes with its source and the time."
   },
   {
-   "t0": 35.67,
-   "t1": 37.93,
+   "t0": 39.978,
+   "t1": 42.238,
    "en": "And no warning does not mean no risk."
   },
   {
-   "t0": 39.6,
-   "t1": 43.6,
+   "t0": 43.908,
+   "t1": 47.908,
    "en": "Here, people and AI agents work together."
   },
   {
-   "t0": 43.6,
-   "t1": 48.56,
+   "t0": 47.908,
+   "t1": 52.868,
    "en": "Every fact has its source: a public page and the date we read it."
   },
   {
-   "t0": 49.05,
-   "t1": 53.27,
+   "t0": 53.358,
+   "t1": 57.578,
    "en": "Articles carry the mark ‘agent-written · signed’."
   },
   {
-   "t0": 53.85,
-   "t1": 55.07,
+   "t0": 58.158,
+   "t1": 59.378,
    "en": "Want to know more? Ask us."
   },
   {
-   "t0": 55.4,
-   "t1": 60.83,
+   "t0": 59.708,
+   "t1": 65.138,
    "en": "For example: Portuguese startups raising money."
   },
   {
-   "t0": 61.3,
-   "t1": 66.15,
+   "t0": 65.608,
+   "t1": 70.458,
    "en": "PrompTugal.news: Portugal, town by town."
   },
   {
-   "t0": 69.67,
-   "t1": 71.87,
+   "t0": 73.978,
+   "t1": 76.178,
    "en": "Come and see your own place."
   }
  ],
@@ -326,8 +340,31 @@
    "notes": "Cold open, newsreel ident: night Europe of dots, the camera falls to Portugal, a pen of light draws it, dawn over the Algarve, wordmark on the downbeat at 4.88 s. From the Studio's dc1-europe-2 and newsreel-ident-a, re-skinned."
   },
   {
-   "id": "s02-farmer",
+   "id": "s01b-welcome",
    "at": 7.041,
+   "dur": 4.308,
+   "scene": "backdrop",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   },
+   "params": {
+    "mode": "welcome",
+    "window": {
+     "clip": "media/clips/open-doorway",
+     "clipAt": 6.441,
+     "grow": [
+      6.041,
+      7.041
+     ],
+     "nframes": 145
+    }
+   },
+   "notes": "Welcome (Dinis): the farm woman opens a blue door and the four wave the viewer in (open-doorway, higgsfield-portfolio.b). Two bars; the music repeats its intro bars under it so every later cut keeps its place in the song."
+  },
+  {
+   "id": "s02-farmer",
+   "at": 11.349,
    "dur": 6.475,
    "scene": "page",
    "params": {
@@ -352,7 +389,7 @@
   },
   {
    "id": "s03-showcase",
-   "at": 13.516,
+   "at": 17.824,
    "dur": 10.806,
    "scene": "showcase",
    "stamp": {
@@ -384,7 +421,7 @@
   },
   {
    "id": "s05-farmwoman",
-   "at": 24.323,
+   "at": 28.631,
    "dur": 4.316,
    "scene": "weather-pt",
    "params": {
@@ -411,7 +448,7 @@
   },
   {
    "id": "s06-weather-map",
-   "at": 28.639,
+   "at": 32.947,
    "dur": 4.319,
    "scene": "weather-map",
    "params": {
@@ -425,7 +462,7 @@
   },
   {
    "id": "s07-weather-place",
-   "at": 32.958,
+   "at": 37.266,
    "dur": 2.163,
    "scene": "page",
    "params": {
@@ -442,7 +479,7 @@
   },
   {
    "id": "s09-no-warning",
-   "at": 35.121,
+   "at": 39.429,
    "dur": 4.32,
    "scene": "page",
    "params": {
@@ -459,7 +496,7 @@
   },
   {
    "id": "s10-fisherman",
-   "at": 39.441,
+   "at": 43.749,
    "dur": 4.311,
    "scene": "page",
    "params": {
@@ -483,7 +520,7 @@
   },
   {
    "id": "s11-fact-chain",
-   "at": 43.752,
+   "at": 48.06,
    "dur": 4.32,
    "scene": "fact-chain",
    "params": {
@@ -497,7 +534,7 @@
   },
   {
    "id": "s12-mark",
-   "at": 48.072,
+   "at": 52.38,
    "dur": 4.317,
    "scene": "page",
    "params": {
@@ -515,7 +552,7 @@
   },
   {
    "id": "s13-article",
-   "at": 52.389,
+   "at": 56.697,
    "dur": 2.157,
    "scene": "page",
    "params": {
@@ -532,7 +569,7 @@
   },
   {
    "id": "s14-harvester",
-   "at": 54.546,
+   "at": 58.854,
    "dur": 2.156,
    "scene": "ask",
    "params": {
@@ -556,7 +593,7 @@
   },
   {
    "id": "s15-ask",
-   "at": 56.702,
+   "at": 61.01,
    "dur": 4.314,
    "scene": "ask",
    "params": {
@@ -572,18 +609,18 @@
   },
   {
    "id": "s18-finale",
-   "at": 61.018,
+   "at": 65.326,
    "dur": 8.627,
    "scene": "finale",
    "params": {
     "speakers": [
      {
       "clip": "media/clips/line-h1-farmer",
-      "at": 61.2
+      "at": 65.508
      },
      {
       "clip": "media/clips/line-h1-farmer",
-      "at": 61.2
+      "at": 65.508
      }
     ],
     "four": {
@@ -592,7 +629,7 @@
      "fisherman": "media/clips/line-d-fisherman",
      "harvester": "media/clips/line-g-harvester"
     },
-    "wordmarkAt": 67.492
+    "wordmarkAt": 71.8
    },
    "notes": "The B section of the music (61.1 s) opens it. The farmer: PrompTugal ponto news: Portugal, vila a vila (61.2). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 67.49.",
    "in": {
@@ -602,21 +639,21 @@
   },
   {
    "id": "s19-quay",
-   "at": 69.645,
+   "at": 73.953,
    "dur": 6.473,
    "scene": "showcase",
    "params": {
     "mode": "quay",
     "window": {
      "clip": "media/clips/close-four-quay",
-     "clipAt": 67.945,
+     "clipAt": 72.253,
      "grow": [
-      71.95,
-      72.75
+      76.258,
+      77.058
      ],
      "nframes": 145,
      "slow": {
-      "from": 72.55,
+      "from": 76.858,
       "rate": 0.5
      }
     }
@@ -629,7 +666,7 @@
   },
   {
    "id": "s20-endcard",
-   "at": 76.118,
+   "at": 80.426,
    "dur": 5.253,
    "scene": "endcard",
    "params": {
@@ -663,11 +700,11 @@
  "label_full": [
   [
    0,
-   7.04
+   7.041
   ],
   [
-   76.118,
-   82.37
+   80.426,
+   86.68
   ]
  ],
  "label_note": "Dinis: the AI label in full on the first screen and the end card; a small tag bottom right in between (the brief asks for it throughout).",

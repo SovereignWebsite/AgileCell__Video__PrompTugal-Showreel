@@ -12,7 +12,7 @@ export async function create({ canvas, params, shot, img, W, H }) {
   const get = (clip, ct) => img(`../${clip}/${String(Math.max(1, Math.min(count[clip] ?? 95, Math.floor(ct * fps) + 1))).padStart(5, '0')}.jpg`).catch(() => null);
   const BIG = [288, 52, 1344, 756], cw = 624, ch = 351, gp = 16, x0 = (W - 2 * cw - gp) / 2, y0 = 156;
   const slot = (i) => [x0 + (i % 2) * (cw + gp), y0 + Math.floor(i / 2) * (ch + gp), cw, ch];
-  const T1 = 65.33 - shot.at, ARR = [0, 65.87 - shot.at, 66.41 - shot.at, 66.95 - shot.at];
+  const T1 = 65.33 - 61.018, ARR = [0, 65.87 - 61.018, 66.41 - 61.018, 66.95 - 61.018]; // timed from the shot start (it began at 61.018 s when this was set)
   const GRID = [[FOUR.farmer, 1.0], [FOUR.farmwoman, 5.0], [FOUR.fisherman, 5.8], [FOUR.harvester, 1.0]];
   const draw = (im, w, h, zoom, oy = 0.4) => {
     if (!im) return; const sw = 1280, sh = 720 - CUT, ar = w / h; let cw2 = sw / zoom, ch2 = cw2 / ar; if (ch2 > sh / zoom) { ch2 = sh / zoom; cw2 = ch2 * ar; }
