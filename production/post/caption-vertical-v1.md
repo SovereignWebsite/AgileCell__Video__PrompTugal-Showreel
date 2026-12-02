@@ -14,7 +14,7 @@ Here, people and AI agents work together. Every fact has its source: a public pa
 
 Come and see your own place: promptugal.news
 
-The presenters and their voices are AI-generated (Apresentadores e vozes feitos por IA). The website shots are captures of the live sites, dated on screen. Music: "Branco de Alentejo", made with Suno, used under our licence.
+Each synthetic presenter and voice made by AI (Apresentadores e vozes feitos por IA). The website shots are captures of the live sites, dated on screen. Music: "Branco de Alentejo", made with Suno, used under our licence.
 
 #PrompTugal #Portugal #Algarve #AI
 
