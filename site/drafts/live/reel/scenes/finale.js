@@ -6,7 +6,8 @@ import { clamp, smooth, outCubic, inOutCubic, lerp } from '../lib/kit.js';
 export const meta = { id: 'finale', title: 'Finale: the farmer, the four, the wordmark' };
 export async function create({ canvas, params, shot, img, W, H }) {
   await document.fonts.load('600 150px Newsreader');
-  const cv = canvas(), g = cv.getContext('2d'), fps = 24, CUT = 32;
+  const cv = canvas(), vis = cv.getContext('2d'), off = document.createElement('canvas'); off.width = cv.width; off.height = cv.height; // draw off screen, show only finished frames (no half-drawn flicker)
+  const g = off.getContext('2d'), fps = 24, CUT = 32;
   const S1 = params.speakers[0], FOUR = params.four, WM = params.wordmarkAt;
   const count = { [S1.clip]: 121, [FOUR.farmer]: 217, [FOUR.farmwoman]: 176, [FOUR.fisherman]: 217, [FOUR.harvester]: 169 };
   const get = (clip, ct) => img(`../${clip}/${String(Math.max(1, Math.min(count[clip] ?? 95, Math.floor(ct * fps) + 1))).padStart(5, '0')}.jpg`).catch(() => null);
@@ -57,6 +58,7 @@ export async function create({ canvas, params, shot, img, W, H }) {
         g.fillStyle = '#121317'; g.textAlign = 'left'; g.fillText('PrompTugal', -tw / 2, 42); g.fillStyle = '#006600'; g.fillText('.', -tw / 2 + wa, 42); g.fillStyle = '#121317'; g.fillText('news', -tw / 2 + wa + wb, 42);
         g.restore();
       }
+      vis.clearRect(0, 0, W, H); vis.drawImage(off, 0, 0);
     },
     dispose() {},
   };
