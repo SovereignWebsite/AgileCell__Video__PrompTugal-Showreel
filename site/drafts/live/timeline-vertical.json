@@ -712,5 +712,6 @@
    "s20-endcard"
   ]
  },
+ "safe": true,
  "derived_from": "production/timeline.json v0.5 + production/vertical.json (tools/vertical.py)"
 }

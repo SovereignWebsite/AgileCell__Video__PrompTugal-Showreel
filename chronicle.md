@@ -80,3 +80,6 @@ b.social sent it via Buffer at 13:37Z, read back as sent: https://www.instagram.
 
 ## 2 Dec, about 13:45 UTC: all five Shorts approved
 Dinis approved the last two Shorts (the cash machine and Monchique): all five are with b.social, publishing about an hour apart on Instagram and YouTube: AWS, Alcoutim, Olhão, cash machine, Monchique. Monchique final a678dddf...1266 (transfer 896bdf03248a).
+
+## 2 Dec, 15:20 UTC: vertical v2 for the Instagram safe zones
+Dinis found the live Reels clash with Instagram on a tall phone: full screen crops the sides (about 97 px each on a 19.5:9 screen), the top meets the status bar, and the foot meets the name, the AI content label, the caption and the buttons. He asked to reissue "these and the next ones with the fix" (via b.social). The vertical timeline now sets "safe": true: the picture and presenter window are drawn at 80% about (540, 650), so key content lands in x 156-924, y 330-1394; the label and stamp sit at y 250, the subtitles end at y 1380, inside x 110-940. The paper backdrop fills the frame. The zone numbers are b.social's (common Reels guidance, x 65-955, y 250-1400); Meta's own page did not load its figures here, so they are not yet confirmed against Instagram's spec. Landscape unchanged.

@@ -15,6 +15,7 @@ const TLF = /^[a-z0-9-]+\.json$/.test(q.get('tl') || '') ? q.get('tl') : (window
 const TL = await (await fetch(new URL('../' + TLF, import.meta.url))).json();
 const [W, H] = TL.size || [1920, 1080], PORTRAIT = H > W;
 document.documentElement.dataset.format = PORTRAIT ? 'portrait' : 'landscape';
+if (TL.safe) document.documentElement.dataset.safe = '1'; // Instagram v2: the picture drawn inside the Reels safe zone (reel.css)
 $('#stage').style.width = W + 'px'; $('#stage').style.height = H + 'px';
 const shots = TL.shots; let acc = 0; for (const s of shots) { if (s.at == null) s.at = acc; acc = s.at + s.dur; }
 const total = TL.duration || acc;
@@ -116,7 +117,7 @@ VOICES.forEach((v, i) => { const n = VOICES[i + 1]; v.until = n && n.who?.[0] ==
 const pip = document.createElement('div'); pip.className = 'pip'; pip.hidden = true;
 const pipImg = document.createElement('img'); pipImg.alt = ''; const pipTag = document.createElement('div'); pipTag.className = 'pip-tag';
 const pipWho = document.createElement('b'), pipRole = document.createElement('span'); pipTag.append(pipWho, pipRole);
-pip.append(pipImg, pipTag); $('#overlay').prepend(pip);
+pip.append(pipImg, pipTag); const pipBox = document.createElement('div'); pipBox.className = 'pip-box'; pipBox.append(pip); $('#overlay').prepend(pipBox); // the box scales with the picture in the safe layout
 let pipN = ''; const pipVids = new Map();
 const PIP = TL.pip || {}, BIG = PIP.big || [256, 88, 1408, 792], SMALL = PIP.small || [1318, 549, 500, 281], MOVE = PIP.move || 0.6;
 const NAMES = Object.fromEntries(VOICES.map((v) => [v.frames.split('/').pop().replace(/^line-[a-z0-9]+-/, ''), v.who]));
