@@ -1,14 +1,12 @@
 // s15: the Ask page typing, played frame-exact from the real capture (ask/frames/%05d.png, 30 fps, frame = floor(t*30)+1,
 // clamped to the last) on a floating card that zooms to the input box as the text is typed. Title chip: the page's own name.
 // Original code for the PrompTugal.news showreel (Apache-2.0).
-import { backdrop, browserCard, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
+import { browserCard, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
 export const meta = { id: 'ask', title: 'Ask page typing' };
 export async function create(ctx) {
   const { root, params: p, shot, json, img, seed } = ctx;
   const rec = await json('../' + p.record), N = 144, fr = (n) => '../' + p.frames + String(n).padStart(5, '0') + '.png';
   const first = await img(fr(1));
-  root.style.background = '#f6f3ec';
-  backdrop(root, seed, 300, 120);
   const typed = p.typed !== false, CW = 1180, CH = 660, CX = 96, CY = 130;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url, pageSrc: first.src, pageW: 1920, pageH: 1080 });
   const pageImg = C.layer.querySelector('img');
@@ -27,9 +25,9 @@ export async function create(ctx) {
       const ex = typed ? [1700, 975] : [1700, 520];
       C.cam(960 + (ex[0] - 960) * k, 540 + (ex[1] - 540) * k, sc);
       const s = smooth(t / 1.6); C.tilt(-7 + 4.6 * s, 3 - 1.8 * s, 0, 92);
-      const a = outBack((t - 0.2) / 0.5, 1.4);
-      chipEl.style.opacity = clamp((t - 0.2) / 0.1); chipEl.style.left = (CX + CW - 440) + 'px'; chipEl.style.top = (CY - 28 + (1 - a) * 18) + 'px';
-      chipEl.style.transform = `translateZ(50px) scale(${(0.7 + 0.3 * a).toFixed(3)}) rotate(1.2deg)`;
+      const a = outExpo((t - 0.15) / 0.6);
+      chipEl.style.opacity = smooth((t - 0.1) / 0.4); chipEl.style.left = (CX + CW - 440) + 'px'; chipEl.style.top = (CY - 28 + (1 - a) * 18) + 'px';
+      chipEl.style.transform = `translateZ(50px) scale(${(0.92 + 0.08 * a).toFixed(3)}) rotate(1.2deg)`;
     },
     dispose() {},
   };

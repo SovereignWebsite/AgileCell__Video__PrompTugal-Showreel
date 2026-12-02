@@ -15,6 +15,9 @@ const shots = TL.shots; let acc = 0; for (const s of shots) { if (s.at == null) 
 const total = TL.duration || acc;
 const BEATS = TL.music_beats ? await (await fetch(new URL('../' + TL.music_beats, import.meta.url))).json() : null;
 const host = $('#shots'), live = new Map(), imgs = new Map(), mods = new Map();
+import { backdrop } from './lib/backdrop.js';
+const bdCanvas = document.createElement('canvas'); bdCanvas.width = 1920; bdCanvas.height = 1080; bdCanvas.className = 'backdrop'; $('#stage').prepend(bdCanvas);
+const drawBackdrop = backdrop(bdCanvas), BD_OFF = new Set(TL.backdrop?.off || []);
 const rawImg = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { const i = new Image(); i.decoding = 'sync'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error('image ' + p)); i.src = new URL(p, location.href).href; })); return imgs.get(p); };
 // Live mode (the page published on the site, data-live="1"): the scenes are the same, but their media come from web
 // copies: a clip's frames from a small video of that clip, kept in step with the film; a capture's PNG from its JPEG.
@@ -78,6 +81,7 @@ function enter(s, root, t) {
   else if (tr.kind === 'wipe') root.style.clipPath = `inset(0 ${(1 - e) * 100}% 0 0)`;
   else if (tr.kind === 'iris') root.style.clipPath = `circle(${e * 120}% at ${tr.x ?? 50}% ${tr.y ?? 50}%)`;
   else if (tr.kind === 'push') root.style.transform = `translateX(${(1 - e) * 100}%)`;
+  else if (tr.kind === 'glide') { root.style.opacity = e; root.style.transform = `translateY(${(1 - e) * 36}px) scale(${0.985 + 0.015 * e})`; }
 }
 
 const label = $('[data-role=label]'), stamp = $('[data-role=stamp]'), subs = $('[data-role=subs]'), subEn = $('[data-role=sub-en]');
@@ -151,9 +155,12 @@ window.render = async (t) => {
   for (const id of keep) {
     const s = shots.find((x) => x.id === id); let o; try { o = await wake(s, shots.indexOf(s) + 1); } catch (e) { console.warn('scene', s.id, e); continue; }
     o.root.style.visibility = ''; enter(s, o.root, t);
+    // the outgoing shot of a glide fades out as the next one comes in
+    const nx = shots[shots.indexOf(s) + 1]; if (nx && keep.has(nx.id) && nx.in?.kind === 'glide' && t >= nx.at) { const k = Math.min(1, (t - nx.at) / nx.in.d); o.root.style.opacity = 1 - k * k * (3 - 2 * k); }
     draw.push(Promise.resolve().then(() => o.inst.render(t - s.at, s.dur)).catch((e) => console.warn('scene', s.id, e))); // scenes clamp t
   }
   await Promise.all(draw);
+  const top = cur[cur.length - 1]; bdCanvas.style.visibility = top && BD_OFF.has(top.id) && !(top.in?.d && t < top.at + top.in.d) ? 'hidden' : ''; drawBackdrop(t);
   overlays(t, cur[cur.length - 1]); await presenter(t, cur[cur.length - 1]).catch((e) => console.warn('presenter', e));
   await document.fonts.ready;
   return true;

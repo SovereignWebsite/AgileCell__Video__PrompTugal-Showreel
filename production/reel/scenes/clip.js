@@ -9,8 +9,9 @@ export async function create({ root, params, shot, img, seed }) {
   // framed: the presenter is drawn in the film's presenter window (reel.js); this shot is the warm, soft backdrop behind it
   const frame = el(root, 'img', { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', transformOrigin: p.origin || '50% 40%',
     filter: p.framed ? 'blur(26px) saturate(1.15) brightness(.82)' : 'saturate(1.06) contrast(1.04)' });
-  const grade = el(root, 'div', { position: 'absolute', inset: '0', background: 'radial-gradient(120% 90% at 60% 30%, rgba(243,182,72,.10), rgba(18,19,23,0) 55%, rgba(18,19,23,.38) 100%)', mixBlendMode: 'multiply' });
-  const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '.06', mixBlendMode: 'overlay' });
+  if (p.framed) { frame.style.display = 'none'; }
+  const grade = p.framed ? null : el(root, 'div', { position: 'absolute', inset: '0', background: 'radial-gradient(120% 90% at 60% 30%, rgba(243,182,72,.10), rgba(18,19,23,0) 55%, rgba(18,19,23,.38) 100%)', mixBlendMode: 'multiply' });
+  const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: p.framed ? '0' : '.06', mixBlendMode: 'overlay' });
   grain.width = 480; grain.height = 270; const g = grain.getContext('2d'), gi = g.createImageData(480, 270);
   let third = null;
   if (p.who && !p.framed) {
@@ -30,7 +31,7 @@ export async function create({ root, params, shot, img, seed }) {
   return {
     async render(t, d) {
       const ft = shot.at + t - p.clipAt, n0 = Math.max(1, Math.min(p.nframes || p.frames || 1e9, Math.floor(ft * fps) + 1)), n = p.framed && document.documentElement.dataset.live === '1' ? Math.max(1, n0 - ((n0 - 1) % 12)) : n0;
-      if (n !== last.n) { const im = await img(`../${p.clip}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) frame.src = im.src; last.n = n; }
+      if (!p.framed && n !== last.n) { const im = await img(`../${p.clip}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) frame.src = im.src; last.n = n; }
       const k = clamp(t / d), s = (p.framed ? 1.12 : 1) + (p.push ?? 0.04) * smooth(k);
       frame.style.transform = `scale(${s.toFixed(4)})`;
       const r = prng(seed + Math.floor(t * 24)); for (let i = 0; i < gi.data.length; i += 4) { const v = r() * 255; gi.data[i] = gi.data[i + 1] = gi.data[i + 2] = v; gi.data[i + 3] = 255; } g.putImageData(gi, 0, 0);

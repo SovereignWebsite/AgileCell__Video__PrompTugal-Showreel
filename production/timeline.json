@@ -126,7 +126,7 @@
     "gain": 6,
     "line": "A",
     "speech": [
-     7.5,
+     7.73,
      16.16
     ],
     "who": [
@@ -251,12 +251,12 @@
  },
  "subtitles": [
   {
-   "t0": 7.5,
-   "t1": 12.43,
+   "t0": 7.73,
+   "t1": 12.59,
    "en": "Good morning. This is PrompTugal.news: Portugal, town by town."
   },
   {
-   "t0": 13.04,
+   "t0": 13.16,
    "t1": 16.16,
    "en": "News from our land, with the sources in plain sight."
   },
@@ -340,6 +340,10 @@
     "push": 0.04,
     "framed": true,
     "nframes": 217
+   },
+   "in": {
+    "kind": "glide",
+    "d": 0.5
    }
   },
   {
@@ -368,7 +372,11 @@
      "viz-data-map"
     ]
    },
-   "notes": "Replaces s03-sources and s04-montage (Dinis): the best data visualisations of the site and its sisters on the beat, a wall, the tagline on the downbeat at 22.16."
+   "notes": "Replaces s03-sources and s04-montage (Dinis): the best data visualisations of the site and its sisters on the beat, a wall, the tagline on the downbeat at 22.16.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s05-farmwoman",
@@ -385,6 +393,10 @@
     "push": 0.04,
     "framed": true,
     "nframes": 176
+   },
+   "in": {
+    "kind": "glide",
+    "d": 0.5
    }
   },
   {
@@ -395,7 +407,11 @@
    "params": {
     "text": "17 places"
    },
-   "notes": "VO: IPMA warnings, fire risk, sea and UV, seventeen places. The 17 Algarve places light up on the beat. No values: nothing reads as today's forecast."
+   "notes": "VO: IPMA warnings, fire risk, sea and UV, seventeen places. The 17 Algarve places light up on the beat. No values: nothing reads as today's forecast.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s07-weather-place",
@@ -408,7 +424,11 @@
     "highlight": "source-time",
     "caption": "Every value with its source and time"
    },
-   "stamp": true
+   "stamp": true,
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s08-farmwoman",
@@ -422,6 +442,10 @@
     "push": 0.03,
     "framed": true,
     "nframes": 121
+   },
+   "in": {
+    "kind": "glide",
+    "d": 0.5
    }
   },
   {
@@ -435,7 +459,11 @@
     "highlight": "no-warning"
    },
    "stamp": true,
-   "notes": "Music up. The live line: No warning is not the same as no risk."
+   "notes": "Music up. The live line: No warning is not the same as no risk.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s10-fisherman",
@@ -452,6 +480,10 @@
     "push": 0.04,
     "framed": true,
     "nframes": 217
+   },
+   "in": {
+    "kind": "glide",
+    "d": 0.5
    }
   },
   {
@@ -462,7 +494,11 @@
    "params": {
     "record": "media/capture/article.json"
    },
-   "notes": "VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain."
+   "notes": "VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s12-mark",
@@ -476,7 +512,11 @@
     "caption": "agent-written · signed"
    },
    "stamp": true,
-   "notes": "Checker: the mark is on the front page story cards, not the article page."
+   "notes": "Checker: the mark is on the front page story cards, not the article page.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s13-article",
@@ -489,7 +529,11 @@
     "highlight": "sources",
     "caption": "Every fact sourced"
    },
-   "stamp": true
+   "stamp": true,
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s14-harvester",
@@ -506,6 +550,10 @@
     "push": 0.04,
     "framed": true,
     "nframes": 169
+   },
+   "in": {
+    "kind": "glide",
+    "d": 0.5
    }
   },
   {
@@ -518,7 +566,11 @@
     "record": "media/capture/ask.json"
    },
    "stamp": true,
-   "notes": "WAITING ON DINIS: the example question is not on the live site (checker F)."
+   "notes": "WAITING ON DINIS: the example question is not on the live site (checker F).",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s18-finale",
@@ -544,7 +596,11 @@
     },
     "wordmarkAt": 67.492
    },
-   "notes": "The B section of the music (61.1 s) opens it. The farmer: PrompTugal ponto news: Portugal, vila a vila (61.2). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 67.49."
+   "notes": "The B section of the music (61.1 s) opens it. The farmer: PrompTugal ponto news: Portugal, vila a vila (61.2). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 67.49.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s19-quay",
@@ -563,7 +619,11 @@
      "nframes": 145
     }
    },
-   "notes": "Dinis: the four are not the focus at first: they walk on the quay in the presenter window at the side while the site's visuals play; the attention moves to them when they wave (the window grows at 72.75 s). Line J over it."
+   "notes": "Dinis: the four are not the focus at first: they walk on the quay in the presenter window at the side while the site's visuals play; the attention moves to them when they wave (the window grows at 72.75 s). Line J over it.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   },
   {
    "id": "s20-endcard",
@@ -574,7 +634,11 @@
     "url": "PrompTugal.news",
     "tagline": "Portugal · town by town · Independent"
    },
-   "notes": "The music cuts to its own last bars here; the address lands one bar in; the final hit on the last downbeat."
+   "notes": "The music cuts to its own last bars here; the address lands one bar in; the final hit on the last downbeat.",
+   "in": {
+    "kind": "glide",
+    "d": 0.5
+   }
   }
  ],
  "clips_from": "higgsfield-portfolio.b, vault 556k0zqh 2026/12/02/line-* (one clip per script line, at Dinis's word); reel-* and the cutaways superseded",
@@ -604,5 +668,12 @@
    80.22
   ]
  ],
- "label_note": "Dinis: the AI label in full on the first screen and the end card; a small tag bottom right in between (the brief asks for it throughout)."
+ "label_note": "Dinis: the AI label in full on the first screen and the end card; a small tag bottom right in between (the brief asks for it throughout).",
+ "backdrop": {
+  "about": "Dinis (v0.3): a constant background the elements come in and out of, with a transition on every change. reel.js draws one WebGL backdrop (warm paper, slow Algarve light, faint contour lines) under every shot except the ident and the end card; scenes on it keep their roots transparent.",
+  "off": [
+   "s01-ident",
+   "s20-endcard"
+  ]
+ }
 }

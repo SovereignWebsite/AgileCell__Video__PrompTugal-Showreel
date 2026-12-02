@@ -72,3 +72,15 @@ Write only your own files in `production/reel/scenes/` (and `production/reel/lib
 edit reel.js, render.mjs, timeline.json, brand.css or another smith's scene; if you need a change there, say so in your
 report. Do not commit or push. When done, report: files, what each scene does, the stills you checked (paths), anything
 you could not do, and any request to the editor (b.showreel).
+
+## v0.4: the constant backdrop and transitions (Dinis, after v0.3)
+
+- reel.js now draws ONE persistent WebGL backdrop under every shot except the ident (s01) and the end card (s20): warm
+  paper with slow, drifting Algarve light and faint contour lines. **Scenes must not paint a full-frame background any
+  more**: leave the shot's root transparent and float your elements (cards, maps, text) over the backdrop. Soft shadows
+  under floating cards are good.
+- Every shot now enters with `in: {kind: 'glide', d: 0.5}`: for the first 0.5 s the incoming shot fades and lifts in
+  while the outgoing one fades out above the same backdrop. Design your first 0.5 s and your last 0.3 s for that:
+  elements already placed (no blank first frame), calm.
+- No flashes at all (Dinis: "every now and then a little bit of flickering"), no jitter: motion only on smooth eased
+  curves, no per-beat shakes, no pops of more than a few px; cuts inside a shot become slides or dissolves of 0.3 s or more.

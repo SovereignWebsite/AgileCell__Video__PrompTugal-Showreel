@@ -40,8 +40,7 @@ export async function create({ canvas, params, shot, beats, img, json, W, H }) {
     chip(V[id].host, 16, h - 62, w > 1000 ? 24 : 20); g.restore();
   };
   const bg = (t) => {
-    g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, W, H); const r = g.createRadialGradient(W * .72, H * .15, 0, W * .5, H * .5, 1300);
-    r.addColorStop(0, '#fbe6bb'); r.addColorStop(.5, '#f6f3ec'); r.addColorStop(1, '#ece7da'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    g.clearRect(0, 0, W, H); // transparent: the constant backdrop shows through
   };
   if (quay) { // s19: calm visuals at the side while the four walk on the quay in the presenter window; dim as the window grows
     const grow = params.window?.grow || [72.75, 73.45], g0 = grow[0] - shot.at, g1 = grow[1] - shot.at, STEP = 1.079;
