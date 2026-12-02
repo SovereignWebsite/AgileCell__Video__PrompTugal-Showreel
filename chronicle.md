@@ -74,3 +74,6 @@ Dinis approved four Shorts for publishing today, about an hour apart, through b.
 
 ## 2 Dec, 13:30 UTC: the vertical master
 Dinis: "render the vertical master for instagram, that one is perfect". Rendered in 14.8 min: 87.83 s, 1080x1920, 30 fps, -14.5 LUFS, -2.5 dBTP, PSNR 44 dB against the approved draft, metadata stripped. In the vault rs7tarlj (releases/promptugal-showreel-vertical-v1.mp4, sha256 48f4599d...1868) and sent to b.social as SG/Send transfer 454242c15a6f, the link sealed to its key. Record: releases/vertical-v1.json. b.social posts it first, then the four Shorts an hour apart.
+
+## 2 Dec, 13:37 UTC: the vertical showreel is live on Instagram
+b.social sent it via Buffer at 13:37Z, read back as sent: https://www.instagram.com/reel/DgcrITvKI0U/ (card: Site__Platform__Instagram site/posts/2026-12-02__promptugal-showreel-vertical). Instagram only. For a person: check the Reel's AI label and how the burned-in captions sit under Instagram's caption area.
