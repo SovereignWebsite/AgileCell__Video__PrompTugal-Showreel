@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 13:30: Dinis: Alcoutim "great ... release it", AWS "perfect, publish it", Olhão "great", the cash machine "almost perfect, it is just the word local being clipped" (fixed: the vault clip cut the sound at the picture's end; the full approved recording restored, the voice runs 0.2 s into the gag). "Release all of these shorts today ... every hour or so ... ask the social agent". Finals for Alcoutim (0ed48a3f...bea4), Olhão (90451b61...f296), cash machine (397aac78...40ea) uploaded and sealed to b.social with captions and the hourly plan, after AWS v2. Monchique: new end gag (tablet) per Dinis via higgsfield-portfolio.b, waiting for his review.
+
 - 2026-12-02 13:00: All five rebuilt with English-only captions lit word by word, live. AWS v2 (sha256 1ddd0c90...69d9, 7,230,338 bytes, transfer 36d0cab1396e) sealed to b.social, v1 retired; b.social asks Dinis for his yes on the exact v2 post.
 
 - 2026-12-02 13:05: Dinis: "we don't need the Portuguese subtitle ... we only need the english ones (following the words)". The Portuguese line is gone; the English line lights up word by word, paced across its Portuguese phrase's spoken time. b.social asked to hold the AWS v1; a v2 follows.

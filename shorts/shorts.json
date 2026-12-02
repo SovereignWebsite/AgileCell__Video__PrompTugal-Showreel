@@ -94,7 +94,7 @@
      "At last, someone to do the household sums!"
     ]
    ],
-   "end_gag": "2026/12/02/gag-farmwoman-monchique",
+   "end_gag": "2026/12/02/gag-farmwoman-monchique-tablet",
    "chunks": [
     [
      0,
@@ -113,7 +113,8 @@
      "At last, someone to do the household sums!"
     ]
    ],
-   "chunks_about": "[first Portuguese word index in shorts/words/<id>.json, English line]; times come from the words"
+   "chunks_about": "[first Portuguese word index in shorts/words/<id>.json, English line]; times come from the words",
+   "end_gag_note": "Dinis picked it (via higgsfield-portfolio.b): replaces the abacus clip, hard to read and no jokes on stereotypes"
   },
   {
    "id": "short-04-olhao",

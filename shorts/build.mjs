@@ -97,7 +97,8 @@ for (const it of S.items) {
   // the end gag (higgsfield-portfolio.b, silent, 4 s): joined after the news clip, with a 'Meanwhile' caption over it
   const gag = join(mediaDir, 'gags', it.id + '.mp4'); let clip = news; const subs = [...it.subs];
   if (existsSync(gag)) {
-    const nd = probe(news); clip = join(out, it.id + '.joined.mp4');
+    // the picture's length, not the container's: a voice may run on a little into the gag (the ATM's 'local')
+    const nd = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', news]).toString()); clip = join(out, it.id + '.joined.mp4');
     ff(['-i', news, '-i', gag, '-filter_complex', `[0:v]scale=854:480,setsar=1,fps=30[a];[1:v]scale=854:480,setsar=1,fps=30[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]aresample=48000,apad=pad_dur=${probe(gag) + 0.1}[s]`,
       '-map', '[v]', '-map', '[s]', '-t', String(nd + probe(gag)), '-c:v', 'libx264', '-crf', '14', '-c:a', 'pcm_s16le', clip.replace('.mp4', '.mov')]);
     clip = clip.replace('.mp4', '.mov'); subs.push([nd + 0.15, nd + probe(gag), 'Entretanto... · Meanwhile...']);
