@@ -1,0 +1,40 @@
+{
+ "status": "sealed to b.social 2026-12-02; publish on Dinis's instruction in b.social's session",
+ "short": "short-03-monchique",
+ "kind": "reel",
+ "film": "PrompTugal.news Shorts: the news desk, Monchique",
+ "version": "v1",
+ "cut": "vertical",
+ "duration_s": 20.0,
+ "thumbnail_offset_ms": 4000,
+ "presenter": true,
+ "channels": [
+  "instagram",
+  "youtube"
+ ],
+ "captions": {
+  "instagram": "In Monchique, the AI is in the accounts, not the forest.\n\nA local company pairs AI with flesh-and-blood accountants.\n\nAt last, someone to do the household sums!\n\nThe real story, with its sources, is on promptugal.news (link in bio).\n\nA synthetic presenter, voice made by AI. Apresentadores e vozes feitos por IA.\n\n#PrompTugal #Portugal #Monchique #NewsShorts #AI",
+  "youtube": "#Shorts\n\nIn Monchique, the AI is in the accounts, not the forest.\n\nA local company pairs AI with flesh-and-blood accountants.\n\nAt last, someone to do the household sums!\n\nThe real story, with its sources, is on PrompTugal.news: https://promptugal.news/articles/monchique-ai-in-the-accounts-not-the-forest.html\n\nA synthetic presenter, voice made by AI. Apresentadores e vozes feitos por IA.\n\n#PrompTugal #Portugal #Monchique #NewsShorts #AI"
+ },
+ "youtube": {
+  "title": "In Monchique, the AI is in the accounts | PrompTugal.news Shorts",
+  "type": "short"
+ },
+ "story": "https://promptugal.news/articles/monchique-ai-in-the-accounts-not-the-forest.html",
+ "media": {
+  "sha256": "a678dddf720efc01dc707e4c831b718ab1d72e7052806f3a5f845f636e2c1266",
+  "bytes": 4859576,
+  "transfer": "896bdf03248a",
+  "route": "SG/Send transfer sealed to b.social"
+ },
+ "source": "Presenter clip and end gag (tablet) by higgsfield-portfolio.b (Higgsfield Seedance, vault 556k0zqh), voice by ElevenLabs (voice made by AI), approved by Dinis Cruz; studio screen animation, layout, captions and closing card by b.showreel.shorts; the story by PrompTugal.news. No music.",
+ "approved": {
+  "by": "Dinis Cruz",
+  "at": "2026-12-02",
+  "where": "b.showreel.shorts's session",
+  "scope": "draft",
+  "words": "ok other two are now perfect, can you also send them for publication?"
+ },
+ "draft": true,
+ "checker": "Every claim is a line she says in the Short and in the story (the AI is in business accounts, not fire detection; the company says it combines AI with a human team of accountants); the last line is the Short's joke."
+}
