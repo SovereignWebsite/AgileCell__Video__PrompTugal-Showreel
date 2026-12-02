@@ -3,6 +3,7 @@
 // Highlight boxes come from the capture records or from ../media/capture/boxes.json (measured live, Playwright 1920x1080).
 // Written for the PrompTugal.news showreel; original code (Apache-2.0).
 import { browserCard, chip, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
+import { pagePortrait } from '../lib/page-portrait.js';
 export const meta = { id: 'page', title: 'Live page with highlight' };
 
 // per highlight: where the words live (live URLs), and the chip (real hrefs read from the live HTML)
@@ -23,6 +24,7 @@ export async function create(ctx) {
   const rec = src === p.shot ? await json('../' + p.record) : await json('../media/capture/' + src.split('/').pop().replace('.full.png', '.json'));
   const im = await img('../' + src);
   const pageH = im.naturalHeight, box = hl.box;
+  if (ctx.portrait) return pagePortrait(ctx, { rec, hl, im, pageH, CHIPS }); // the vertical cut (lib/page-portrait.js)
   if (p.side === 'right') { // the site on the right of the film, the presenter window on the left (drawn by reel.js): calm scroll and push, no marker
     const RW = 944, RH = 684, RX = 880, RY = 110, R = browserCard(root, { x: RX, y: RY, w: RW, h: RH, url: rec.url, pageSrc: im.src, pageH });
     const s0 = RW / 1290, s1 = s0 * 1.08, y0 = RH / 2 / s0, y1 = y0 + Math.min(560, p.scroll ?? 560);

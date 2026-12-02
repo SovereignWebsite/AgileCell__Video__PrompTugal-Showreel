@@ -3,8 +3,10 @@
 // Every word is from the live article (https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html).
 // Original code for the PrompTugal.news showreel (Apache-2.0).
 import { localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
+import { factChainPortrait } from '../lib/fact-chain-portrait.js';
 export const meta = { id: 'fact-chain', title: 'Fact, source, date' };
 export async function create(ctx) {
+  if (ctx.portrait) return factChainPortrait(ctx); // the vertical cut (lib/fact-chain-portrait.js)
   const { root, shot, seed } = ctx;
   // top: where the sentence is from (the article's own address)
   const from = el(root, 'div', { position: 'absolute', left: '128px', top: '110px', font: '400 22px/1 var(--mono)', color: '#666860', opacity: '0', display: 'flex', alignItems: 'center', gap: '12px' });

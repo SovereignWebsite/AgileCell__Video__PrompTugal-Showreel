@@ -17,13 +17,15 @@ export function backdrop(root, seed, sunX = 1500, sunY = 120) {
 
 // The browser card. Returns { stage (the perspective layer to put chips in), card, view (the clipped page viewport),
 // layer (the page, transformed by cam), W, H (viewport size), set(t...) }.
-export function browserCard(root, { x, y, w, h, url, pageSrc, pageW = 1920, pageH }) {
-  const BAR = 46, stage = el(root, 'div', { position: 'absolute', inset: '0', perspective: '2600px', perspectiveOrigin: '50% 45%' });
+// Portrait option: big: true gives a taller chrome bar with a larger URL, readable on a phone (default off: unchanged).
+export function browserCard(root, { x, y, w, h, url, pageSrc, pageW = 1920, pageH, big = false }) {
+  const BAR = big ? 64 : 46, stage = el(root, 'div', { position: 'absolute', inset: '0', perspective: '2600px', perspectiveOrigin: '50% 45%' });
   const card = el(stage, 'div', { position: 'absolute', left: x + 'px', top: y + 'px', width: w + 'px', height: h + BAR + 'px', borderRadius: '14px', background: '#fffdf8', boxShadow: '0 40px 80px -24px rgba(58,42,20,.45), 0 10px 24px rgba(58,42,20,.18), 0 0 0 1.5px rgba(18,19,23,.12)', transformStyle: 'preserve-3d', willChange: 'transform' });
   const bar = el(card, 'div', { position: 'absolute', left: '0', top: '0', right: '0', height: BAR + 'px', background: '#efe9db', borderRadius: '14px 14px 0 0', borderBottom: '1px solid #d8d4cb', display: 'flex', alignItems: 'center', gap: '8px', padding: '0 18px' });
   for (const c of ['#d9d2c0', '#d9d2c0', '#d9d2c0']) el(bar, 'i', { width: '12px', height: '12px', borderRadius: '50%', background: c, display: 'block' });
-  const pill = el(bar, 'div', { marginLeft: '14px', flex: '1', height: '28px', borderRadius: '14px', background: '#fffdf8', border: '1px solid #d8d4cb', display: 'flex', alignItems: 'center', padding: '0 14px', font: '400 15px/1 var(--mono)', color: '#3b3d3a', whiteSpace: 'nowrap', overflow: 'hidden' });
-  el(pill, 'span', { color: '#006600', marginRight: '8px', font: '600 14px/1 var(--sans)' }, '●');
+  if (big) for (const i of bar.querySelectorAll('i')) { i.style.width = '16px'; i.style.height = '16px'; }
+  const pill = el(bar, 'div', { marginLeft: '14px', flex: '1', height: big ? '40px' : '28px', borderRadius: big ? '20px' : '14px', background: '#fffdf8', border: '1px solid #d8d4cb', display: 'flex', alignItems: 'center', padding: '0 14px', font: big ? '400 22px/1 var(--mono)' : '400 15px/1 var(--mono)', color: '#3b3d3a', whiteSpace: 'nowrap', overflow: 'hidden' });
+  el(pill, 'span', { color: '#006600', marginRight: '8px', font: big ? '600 19px/1 var(--sans)' : '600 14px/1 var(--sans)' }, '●');
   el(pill, 'span', {}, url);
   const view = el(card, 'div', { position: 'absolute', left: '0', top: BAR + 'px', width: w + 'px', height: h + 'px', overflow: 'hidden', borderRadius: '0 0 14px 14px', background: '#f6f3ec' });
   const layer = el(view, 'div', { position: 'absolute', left: '0', top: '0', width: pageW + 'px', height: pageH + 'px', transformOrigin: '0 0', willChange: 'transform' });

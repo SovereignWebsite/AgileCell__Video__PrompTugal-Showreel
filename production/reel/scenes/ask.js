@@ -2,11 +2,13 @@
 // clamped to the last) on a floating card that zooms to the input box as the text is typed. Title chip: the page's own name.
 // Original code for the PrompTugal.news showreel (Apache-2.0).
 import { browserCard, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
+import { askPortrait } from '../lib/ask-portrait.js';
 export const meta = { id: 'ask', title: 'Ask page typing' };
 export async function create(ctx) {
   const { root, params: p, shot, json, img, seed } = ctx;
   const rec = await json('../' + p.record), N = 144, fr = (n) => '../' + p.frames + String(n).padStart(5, '0') + '.png';
   const first = await img(fr(1));
+  if (ctx.portrait) return askPortrait(ctx, { rec, first, fr, N }); // the vertical cut (lib/ask-portrait.js)
   const typed = p.typed !== false, right = p.side === 'right', CW = right ? 944 : 1180, CH = right ? 684 : 660, CX = right ? 880 : 96, CY = right ? 110 : 130;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url, pageSrc: first.src, pageW: 1920, pageH: 1080 });
   const pageImg = C.layer.querySelector('img');
