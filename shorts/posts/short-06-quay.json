@@ -1,0 +1,10 @@
+{
+ "status": "draft: waits for Dinis's yes on this exact post, then goes to b.social (instagram.c's post.json format)",
+ "short": "short-06-quay",
+ "platform": "instagram (Reels)",
+ "video": "short-06-quay.mp4, 1080x1920, 21.1 s (the final file: GitHub Release of this repository on Dinis's yes)",
+ "story": "https://promptugal.news/articles/aws-interruption-and-ai-tool-reported-and-denied.html",
+ "caption": "Em direto do cais. Live from the quay.\n\nAmazon says a failure in one AWS service was human error, not AI. Some say otherwise, and Amazon denies it.\n\nAnd the sardine grill? That wasn't AI either.\n\nThe real story, with its sources, on promptugal.news (link in bio).\n\nApresentadores e vozes feitos por IA / Presenters and voices made by AI.\n\n#PrompTugal #Portugal #NewsShorts #AI",
+ "ai_disclosure": {"on_screen": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI, every frame and the closing card", "in_caption": true, "platform_ai_label": "on (Instagram's AI info label)"},
+ "checker": "Every claim in the caption is a line the fisherman says in the Short, and each matches the story: Amazon says user error, not AI; others reported an AI tool was involved; Amazon denies it. The grill line is the Short's joke. No other claim."
+}

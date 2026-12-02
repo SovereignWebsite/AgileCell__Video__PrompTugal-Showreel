@@ -18,7 +18,9 @@ const A = JSON.parse(readFileSync(join(mediaDir, 'capture/articles.json'), 'utf8
 const out = join(mediaDir, 'out'); mkdirSync(out, { recursive: true });
 
 // layout (px, 1080x1920); everything that matters sits clear of the Reels/Shorts buttons (right edge, bottom 330 px)
-const L = { clip: [0, 300, 1080, 608], subs: [60, 926, 900, 214], win: [60, 1214, 960, 446], end: 3.0 };
+// subs: the vertical showreel's treatment (Dinis, 2 Dec, reel.css [data-format=portrait] .subs): 40 px margins, the box's
+// bottom 150 px above the frame's foot, in the empty band under the story card
+const L = { clip: [0, 300, 1080, 608], subs: { side: 40, bottom: 150 }, win: [60, 1030, 960, 310], end: 3.0 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(here, 'fonts', f)).toString('base64')}) format('woff2')`; // the site's own fonts (OFL), inlined
 const css = `
@@ -56,26 +58,27 @@ function frameHtml(it, art) {
   <div class="hole" style="left:${wx}px;top:${wy}px;width:${ww}px;height:${wh}px"></div>
   <div style="position:absolute;left:${wx}px;top:${wy + wh + 18}px;width:${ww}px;font-family:Mono;font-size:22px;line-height:1.35;color:var(--ink)">${esc(art.url.replace('https://', ''))}<br><span style="color:var(--muted)">the story as published, read ${esc(art.readLabel)}</span></div>`;
 }
-// The Portuguese line lights up word by word as it is spoken (timings from shorts/words.py), the English line under it
-function karaokeHtml(words, k, en) {
-  const [x, y, w, h] = L.subs;
-  const pt = words.map(([wd], j) => `<span style="color:${j < k ? '#ffffff' : j === k ? '#ffcf33' : '#8a8c92'}">${esc(wd)}</span>`).join(' ');
-  return `<style>${css}</style><div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center"><div style="max-width:${w}px;background:#121317f2;border-radius:14px;padding:12px 24px 14px;text-align:center;box-shadow:0 4px 0 var(--red)"><div style="font-family:Plex;font-weight:700;font-size:44px;line-height:1.14">${pt}</div><div style="font-family:Plex;font-weight:500;font-size:31px;line-height:1.2;color:#e9e5dc;margin-top:6px">${esc(en)}</div></div></div>`;
-}
+// Subtitles as in the vertical showreel: 64 px Plex bold, white on near-black, one box per line, soft shadow.
+const subBox = `font-family:Plex;font-weight:700;color:#fff;background:rgba(10,10,12,.92);box-shadow:0 4px 18px rgba(0,0,0,.35);-webkit-box-decoration-break:clone;box-decoration-break:clone`;
+const subWrap = (inner) => `<style>${css}</style><div style="position:absolute;left:${L.subs.side}px;right:${L.subs.side}px;bottom:${L.subs.bottom}px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">${inner}</div>`;
 function subHtml(text) {
-  // Dinis: subtitles "a bit bigger and easy to spot": bold white on a dark band, clear of the platforms' buttons
-  // (right 120 px, bottom 340 px)
-  const [x, y, w, h] = L.subs;
-  return `<style>${css}</style><div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center"><div style="max-width:${w}px;background:#121317f2;color:#fff;border-radius:14px;padding:14px 26px;text-align:center;font-family:Plex;font-weight:700;font-size:50px;line-height:1.16;box-shadow:0 4px 0 var(--red)">${esc(text)}</div></div>`;
+  return subWrap(`<div><span style="${subBox};font-size:64px;line-height:1.42;padding:8px 22px">${esc(text)}</span></div>`);
+}
+// The Portuguese line lights up word by word as it is spoken (timings from shorts/words.py), the English under it
+function karaokeHtml(words, k, en) {
+  const pt = words.map(([wd], j) => `<span style="color:${j < k ? '#ffffff' : j === k ? '#ffcf33' : '#9a9ca2'}">${esc(wd)}</span>`).join(' ');
+  return subWrap(`<div><span style="${subBox};font-size:40px;line-height:1.5;padding:6px 18px">${pt}</span></div><div><span style="${subBox};font-size:64px;line-height:1.42;padding:8px 22px">${esc(en)}</span></div>`);
 }
 function endHtml(it, art) {
+  // Dinis: more air, on a clear rhythm over y 300 to 1500, the title as the centre; clear of the platforms' controls
   return `<style>${css}body{background:var(--paper)}</style>
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:0 70px 260px;text-align:center">
-    ${mark(110)}<span class="pill" style="font-size:30px">Shorts</span>${langs(40, 32)}
-    <div style="font-family:Newsreader;font-weight:600;font-size:56px;line-height:1.12;color:var(--ink)">${esc(art.title)}</div>
-    <div style="font-family:Plex;font-size:34px;color:var(--muted)">The real story, with its sources:</div>
-    <div style="font-family:Mono;font-size:34px;color:var(--green)">promptugal.news</div>
-    <div style="font-family:Plex;font-weight:600;font-size:28px;color:#fff;background:var(--ink);padding:12px 20px;border-radius:8px;margin-top:20px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
+  <div style="position:absolute;left:80px;right:80px;top:300px;height:1200px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:34px">${mark(110)}<span class="pill" style="font-size:30px">Shorts</span>${langs(40, 32)}</div>
+    <div style="width:120px;height:4px;background:var(--red)"></div>
+    <div style="font-family:Newsreader;font-weight:600;font-size:64px;line-height:1.14;color:var(--ink)">${esc(art.title)}</div>
+    <div style="width:120px;height:4px;background:var(--red)"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:18px"><div style="font-family:Plex;font-size:36px;color:var(--muted)">The real story, with its sources:</div><div style="font-family:Mono;font-size:40px;color:var(--green)">promptugal.news</div></div>
+    <div style="font-family:Plex;font-weight:600;font-size:28px;line-height:1.35;color:#fff;background:var(--ink);padding:12px 22px;border-radius:8px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
   </div>`;
 }
 
@@ -123,7 +126,7 @@ for (const it of S.items) {
   const dur = probe(clip), total = dur + L.end, [cx, cy, cw, ch] = L.clip, [wx, wy, ww, wh] = L.win;
   // the story window: the capture scaled to the window's width, scrolling from the masthead down through the headline
   // and standfirst to "How this story was made" while the presenter speaks
-  const k = ww / 1080, y0 = Math.round(150 * k), scroll = Math.round(1250 * k), hold = 3.5; // hold on the masthead and headline, then scroll
+  const k = ww / 1080, y0 = Math.round(330 * k), scroll = Math.round(1250 * k), hold = 3.5; // hold on the masthead and headline, then scroll
   const inputs = ['-loop', '1', '-t', String(total), '-i', join(d, 'frame.png'), '-i', clip,
     '-loop', '1', '-t', String(total), '-i', join(mediaDir, 'capture', it.article + '.png')];
   subs.forEach((_, i) => inputs.push('-loop', '1', '-t', String(total), '-i', join(d, `sub${i}.png`)));
