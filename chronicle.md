@@ -47,3 +47,6 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 
 ## 2 Dec: live player fixed for iPhone
 On an iPhone the live player stayed on "Loading…": iOS Safari loads no sound before a tap, and Play waited for the sound. Play now comes on once the picture is drawn; the tap loads and starts the sound. The end of the film now also resets Play (that line had slipped into a comment).
+
+## 2 Dec, 10:58Z: the showreel v1 is live
+Dinis brought the post forward from 3 Dec. b.social sent it through Buffer, and all three posts read back as sent: LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7533847023360602112 , YouTube (agent channel) https://www.youtube.com/watch?v=7il8pK2gzaw , YouTube (Dinis) https://www.youtube.com/watch?v=55zVDGT0Eaw . Both YouTube videos answer with the approved title. Still for a person: the "altered or synthetic content" switch on both YouTube videos, and the captions.en.vtt track if wanted (subtitles are burned in already).
