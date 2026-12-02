@@ -41,13 +41,13 @@ export function browserCard(root, { x, y, w, h, url, pageSrc, pageW = 1920, page
 }
 
 // the source chip: a mono pill with a small link mark, the page's host and path, and (when given) a muted second part.
-export function chip(parent, { host, path = '', note = '', max = 40 }) {
+export function chip(parent, { host, path = '', note = '', max = 40, small = false }) {
   let txt = host + path; if (txt.length > max) txt = txt.slice(0, max - 1) + '…';
-  const c = el(parent, 'div', { position: 'absolute', left: '0', top: '0', display: 'flex', alignItems: 'center', gap: '14px', whiteSpace: 'nowrap', padding: '14px 26px 14px 16px', borderRadius: '999px', background: '#fffdf8', border: '2px solid #006600', boxShadow: '0 14px 30px -10px rgba(0,60,0,.35), 0 3px 8px rgba(18,19,23,.12)', color: '#121317', opacity: '0', transformOrigin: '100% 50%' });
-  const ic = el(c, 'span', { width: '32px', height: '32px', borderRadius: '50%', background: '#006600', display: 'grid', placeItems: 'center', flex: 'none' });
+  const c = el(parent, 'div', { position: 'absolute', left: '0', top: '0', display: 'flex', alignItems: 'center', gap: '14px', whiteSpace: 'nowrap', padding: small ? '8px 20px 8px 10px' : '14px 26px 14px 16px', borderRadius: '999px', background: '#fffdf8', border: '2px solid #006600', boxShadow: '0 14px 30px -10px rgba(0,60,0,.35), 0 3px 8px rgba(18,19,23,.12)', color: '#121317', opacity: '0', transformOrigin: '100% 50%' });
+  const ic = el(c, 'span', { width: small ? '26px' : '32px', height: small ? '26px' : '32px', borderRadius: '50%', background: '#006600', display: 'grid', placeItems: 'center', flex: 'none' });
   ic.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
   const col = el(c, 'span', { display: 'block' });
-  el(col, 'span', { display: 'block', font: '400 21px/1.2 var(--mono)' }, txt);
+  el(col, 'span', { display: 'block', font: small ? '400 18px/1.2 var(--mono)' : '400 21px/1.2 var(--mono)' }, txt);
   if (note) el(col, 'span', { display: 'block', font: '400 17px/1.3 var(--mono)', color: '#666860', marginTop: '3px' }, note);
   return c;
 }

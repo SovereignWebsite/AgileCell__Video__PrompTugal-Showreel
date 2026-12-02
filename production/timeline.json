@@ -337,7 +337,9 @@
     "who": "O agricultor",
     "role": "the farmer",
     "place": "Barrocal",
-    "push": 0.04
+    "push": 0.04,
+    "framed": true,
+    "nframes": 217
    }
   },
   {
@@ -382,7 +384,9 @@
     "who": "A lavradora",
     "role": "the farm woman",
     "place": "Barrocal farmhouse",
-    "push": 0.04
+    "push": 0.04,
+    "framed": true,
+    "nframes": 176
    }
   },
   {
@@ -417,7 +421,9 @@
     "clip": "media/clips/line-c-farmwoman",
     "fps": 24,
     "clipAt": 32.96,
-    "push": 0.03
+    "push": 0.03,
+    "framed": true,
+    "nframes": 121
    }
   },
   {
@@ -445,7 +451,9 @@
     "who": "O pescador",
     "role": "the fisherman",
     "place": "Harbour quay",
-    "push": 0.04
+    "push": 0.04,
+    "framed": true,
+    "nframes": 217
    }
   },
   {
@@ -456,8 +464,7 @@
    "params": {
     "record": "media/capture/article.json"
    },
-   "notes": "VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain.",
-   "pipSide": "left"
+   "notes": "VO: every fact has its source, a public page and the date we read it. A fact, its link, its date: drawn as a chain."
   },
   {
    "id": "s12-mark",
@@ -498,7 +505,9 @@
     "who": "A mariscadora",
     "role": "the shellfish harvester",
     "place": "Ria Formosa",
-    "push": 0.04
+    "push": 0.04,
+    "framed": true,
+    "nframes": 169
    }
   },
   {
@@ -511,8 +520,7 @@
     "record": "media/capture/ask.json"
    },
    "stamp": true,
-   "notes": "WAITING ON DINIS: the example question is not on the live site (checker F).",
-   "pipSide": "left"
+   "notes": "WAITING ON DINIS: the example question is not on the live site (checker F)."
   },
   {
    "id": "s18-finale",
@@ -550,7 +558,8 @@
     "fps": 24,
     "clipAt": 67.945,
     "push": 0.05,
-    "origin": "50% 45%"
+    "origin": "50% 45%",
+    "framed": false
    },
    "notes": "The four on the harbour quay, walking, then waving to camera (higgsfield-portfolio.b, Dinis's pick). The harvester's line J over it: Venha ver a sua terra.",
    "pip": false
@@ -569,7 +578,19 @@
  ],
  "clips_from": "higgsfield-portfolio.b, vault 556k0zqh 2026/12/02/line-* (one clip per script line, at Dinis's word); reel-* and the cutaways superseded",
  "pip": {
-  "about": "Dinis: never lose the presenter while they speak. Over any shot that isn't the presenter's own, the speaking presenter stays on screen in a framed window, lips in sync.",
-  "side": "right"
+  "about": "Dinis: never lose the presenter when speaking; no full-screen presenter, no side swaps: one framed window, large on the presenter's shots and small bottom right over the website shots, moving and resizing between them.",
+  "big": [
+   288,
+   52,
+   1344,
+   756
+  ],
+  "small": [
+   1318,
+   549,
+   500,
+   281
+  ],
+  "move": 0.6
  }
 }

@@ -101,6 +101,13 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   let swI = 0; { const sw = w(-9.0, 37.02); let bd = 1e9; ptRing.forEach((p, i) => { const d = Math.hypot(p[0] - sw[0], p[1] - sw[1]); if (d < bd && i < ptRing.length * 0.5) { bd = d; swI = i; } }); }
   const uSW = cum[swI] / closeLen;
   const lonAt = (i) => ptRing[i][0] / KX;
+  // the other 17 district capitals (geo.json "all"): they light across the country on the beats from 3.8 s
+  const algIds = new Set(geo.algarve.map((p) => p.id));
+  const caps = geo.all.filter((p) => !algIds.has(p.id)).map((p) => ({ id: p.id, X: p.at[0] * KX, Y: p.at[1] })).sort((a, b) => b.Y - a.Y);
+  const capBeats = (beats?.beats || []).filter((x) => x >= 3.8).slice(0, 5);
+  caps.forEach((p, i) => { const gI = Math.floor(i * capBeats.length / caps.length), inG = i - Math.ceil(gI * caps.length / capBeats.length); p.t = (capBeats[gI] ?? 4) + Math.max(0, inG) * 0.05 + (i % 3) * 0.02; });
+  // a small UK for the London inset, from the coast data
+  const ukRings = rings0().filter((r) => { const m = r.reduce((a, p) => [a[0] + p[0] / r.length / KO, a[1] + p[1] / r.length], [0, 0]); return r.length > 30 && m[0] > -6 && m[0] < 2 && m[1] > 50 && m[1] < 60; });
   // the 17 places, west-ward in order of longitude (the pen runs east to west); each lights as the pen passes
   const places = geo.algarve.map((p) => ({ id: p.id, X: p.at[0] * KX, Y: p.at[1], lon: p.at[0] })).sort((a, b) => b.lon - a.lon);
   const T_PEN0 = 2.73, T_SW = 3.95, T_PEN1 = 4.62;
@@ -110,6 +117,7 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   places.forEach((p) => { const k = clamp((lonE - p.lon) / (lonE - lonW)); p.t = T_PEN0 + 0.12 + k * (T_SW - T_PEN0 - 0.2); });
 
   // ---- the dots ----------------------------------------------------------------------------------------------------
+  function rings0() { const o = []; for (const r of COAST) { const a = []; for (let i = 0; i < r.length; i += 2) a.push([r[i] / 10, r[i + 1] / 10]); o.push(a); } return o; }
   const rings = []; for (const r of COAST) { const a = []; for (let i = 0; i < r.length; i += 2) a.push([r[i] / 10, r[i + 1] / 10]); rings.push(a); }
   const europeW = (lon, lat) => { if (lat < 35.9 || lon > 38 || lat > 71 || (lon < -11.5 && lat > 55)) return 0; if (lat < 37.4 && lon >= -2 && lon < 12) return 0; if (lat < 42 && lon > 26.3) return 0; if (lat < 36.4 && lon < -2) return 0; return 1; };
   const lonLatToCoast = (lon, lat) => [lon * KO, lat];
@@ -149,11 +157,26 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   const rule = el(group, 'div', { height: '7px', width: '168px', background: 'var(--green)', marginTop: '20px', transformOrigin: '0 50%', transform: 'scaleX(0)' });
   const tagWrap = el(group, 'div', { overflow: 'hidden', padding: '8px 0 14px', margin: '12px 0 0' });
   const tag = el(tagWrap, 'div', { font: '400 42px/1.2 var(--sans)', color: 'var(--ink)', letterSpacing: '0.005em', whiteSpace: 'nowrap', opacity: '0' }, 'Portugal · town by town · Independent');
-  // the small lockup that says what this is, legible from about 1.2 s, gone before the dawn and the big wordmark
-  const lock = el(root, 'div', { position: 'absolute', left: '150px', top: '770px', color: '#f6f3ec', opacity: '0' });
-  const lw = el(lock, 'div', { font: '600 58px/1.1 var(--serif)', letterSpacing: '-0.02em' });
-  el(lw, 'span', {}, 'PrompTugal'); el(lw, 'span', { color: '#3fae3f' }, '.'); el(lw, 'span', {}, 'news');
-  el(lock, 'div', { font: '400 26px/1.3 var(--sans)', color: '#d9d4c6', marginTop: '6px', letterSpacing: '0.02em' }, 'Portugal \u00b7 town by town');
+  // the first screen: what this is, in the site's own words, on the night sky (0.4 to about 2.2 s)
+  const lock = el(root, 'div', { position: 'absolute', left: '150px', top: '236px', width: '800px', color: '#f6f3ec', opacity: '0' });
+  const lw = el(lock, 'div', { font: '600 98px/1.1 var(--serif)', letterSpacing: '-0.025em', whiteSpace: 'nowrap' });
+  el(lw, 'span', {}, 'PrompTugal'); el(lw, 'span', { color: '#4fbf4f' }, '.'); el(lw, 'span', {}, 'news');
+  el(lock, 'div', { font: '400 38px/1.3 var(--serif)', color: '#ffeccb', marginTop: '22px', maxWidth: '780px' }, 'Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.');
+  const flagPT = (() => { const c = document.createElement('canvas'); c.width = 90; c.height = 60; const g = c.getContext('2d');
+    g.fillStyle = '#006600'; g.fillRect(0, 0, 36, 60); g.fillStyle = '#c52830'; g.fillRect(36, 0, 54, 60);
+    g.strokeStyle = '#f3c500'; g.lineWidth = 4.5; g.beginPath(); g.arc(36, 30, 12, 0, 7); g.stroke();
+    g.fillStyle = '#f6f3ec'; g.beginPath(); g.arc(36, 30, 6, 0, 7); g.fill(); g.fillStyle = '#c52830'; g.fillRect(33, 27, 6, 6); return c; })();
+  const flagUK = (() => { const c = document.createElement('canvas'); c.width = 90; c.height = 60; const g = c.getContext('2d');
+    g.fillStyle = '#012169'; g.fillRect(0, 0, 90, 60);
+    const diag = (w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(0, 0); g.lineTo(90, 60); g.moveTo(90, 0); g.lineTo(0, 60); g.stroke(); };
+    g.save(); g.beginPath(); g.rect(0, 0, 90, 60); g.clip(); diag(12, '#ffffff'); diag(5, '#c8102e'); g.restore();
+    g.fillStyle = '#ffffff'; g.fillRect(0, 21, 90, 18); g.fillRect(36, 0, 18, 60); g.fillStyle = '#c8102e'; g.fillRect(0, 25, 90, 10); g.fillRect(40, 0, 10, 60); return c; })();
+  const frow = (cv, pt, en) => { const row = el(lock, 'div', { display: 'flex', alignItems: 'center', gap: '18px', marginTop: '22px' });
+    Object.assign(cv.style, { width: '66px', height: '44px', borderRadius: '4px', boxShadow: '0 0 0 1.5px rgba(246,243,236,.55)', flex: 'none' }); row.append(cv);
+    const tx = el(row, 'div', { font: '500 30px/1.15 var(--sans)', color: '#f6f3ec' }, pt); el(tx, 'div', { font: '400 22px/1.3 var(--sans)', color: '#d9d4c6', marginTop: '2px' }, en); };
+  el(lock, 'div', { height: '2px', width: '120px', background: 'rgba(243,182,72,.8)', marginTop: '30px' });
+  frow(flagPT, 'Vozes em portugu\u00eas europeu', 'Voices in European Portuguese');
+  frow(flagUK, 'Legendas em ingl\u00eas', 'Subtitles in English');
   const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '.07', mixBlendMode: 'overlay', pointerEvents: 'none' });
   grain.width = 480; grain.height = 270; const gg = grain.getContext('2d'), gi = gg.createImageData(480, 270);
   const BEATS = beats?.beats || [];
@@ -162,7 +185,7 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   const pulse = (t, rate = 8) => { let b = -1; for (const x of BEATS) { if (x <= t) b = x; else break; } return b < 0 ? 0 : Math.exp(-(t - b) * rate); };
   const F = [[0, 0], [0.5, 0.004], [1.6, 0.26], [2.73, 0.76], [3.8, 0.915], [4.88, 0.965], [6.0, 0.99], [7.04, 1]];
   const G = [[0, 0], [0.5, 0.01], [1.6, 0.3], [2.73, 0.84], [3.8, 0.95], [4.88, 0.985], [7.04, 1]];
-  const S0 = 18, S1 = 146, C0 = [12 * KX, 52.4], C1 = [-7.9 * KX, 39.55], A0 = [960, 540], A1 = [1490, 548];
+  const S0 = 18, S1 = 146, C0 = [12 * KX, 52.4], C1 = [-7.9 * KX, 39.55], A0 = [1230, 560], A1 = [1490, 548];
 
   return {
     render(t) {
@@ -218,6 +241,27 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
         g2.fillStyle = css(placeCol, 1); g2.beginPath(); g2.arc(q[0], q[1], r0 * (1 + 0.9 * Math.exp(-k * 14)), 0, 7); g2.fill();
         if (paper > 0.5) { g2.strokeStyle = css(C.paper, 0.9); g2.lineWidth = 1.5; g2.stroke(); }
       }
+      // the district capitals: small ink dots, lighting across the country on the beats
+      for (const p of caps) { const k = t - p.t; if (k < 0) continue; const q = px(p.X, p.Y), rk2 = clamp(k / 0.5);
+        if (rk2 < 1) { g2.strokeStyle = css(C.ink, 0.32 * (1 - rk2)); g2.lineWidth = 1.6; g2.beginPath(); g2.arc(q[0], q[1], 4 + 14 * outExpo(rk2), 0, 7); g2.stroke(); }
+        g2.fillStyle = css(C.ink, 0.88); g2.beginPath(); g2.arc(q[0], q[1], 3.6 * (1 + 0.8 * Math.exp(-k * 12)), 0, 7); g2.fill(); g2.strokeStyle = css(C.paper, 0.9); g2.lineWidth = 1.2; g2.stroke(); }
+      // the London inset (top right): the weather site covers London too
+      { const ia = smooth((t - 4.35) / 0.5); if (ia > 0) { const x0 = 1668, y0 = 64, w0 = 168, h0 = 164; g2.save(); g2.globalAlpha = ia; g2.translate(0, (1 - ia) * -10);
+          g2.fillStyle = '#fffdf8'; g2.strokeStyle = '#d8d4cb'; g2.lineWidth = 1.5; g2.beginPath(); g2.roundRect(x0, y0, w0, h0, 10); g2.fill(); g2.stroke();
+          g2.save(); g2.beginPath(); g2.roundRect(x0, y0, w0, h0, 10); g2.clip();
+          const sy = 9.6, sx = sy * 0.6, ox = x0 + 92, oy = y0 + 28, P = (lon, lat) => [ox + (lon + 10.7) * sx, oy + (60.9 - lat) * sy];
+          g2.fillStyle = css(mixc(C.sun, C.ochre, 0.3), 0.22); g2.strokeStyle = css(C.ink, 0.75); g2.lineWidth = 1.6; g2.lineJoin = 'round';
+          for (const r of ukRings) { g2.beginPath(); r.forEach((p, i) => { const q = P(p[0] / KO, p[1]); i ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); }); g2.closePath(); g2.fill(); g2.stroke(); }
+          g2.restore();
+          const lq = P(-0.1276, 51.5072), la = smooth((t - 4.88) / 0.4), rr = clamp((t - 4.88) / 0.6);
+          if (rr < 1) { g2.strokeStyle = css(C.green, 0.5 * (1 - rr)); g2.lineWidth = 2; g2.beginPath(); g2.arc(lq[0], lq[1], 5 + 18 * outExpo(rr), 0, 7); g2.stroke(); }
+          g2.fillStyle = css(C.green, la); g2.beginPath(); g2.arc(lq[0], lq[1], 5.5, 0, 7); g2.fill();
+          g2.font = '500 20px "IBM Plex Sans"'; g2.textAlign = 'right'; g2.fillStyle = css(C.ink, la); g2.fillText('London', lq[0] - 38, lq[1] + 7); g2.strokeStyle = css(C.green, la); g2.lineWidth = 1.5; g2.beginPath(); g2.moveTo(lq[0] - 34, lq[1]); g2.lineTo(lq[0] - 8, lq[1]); g2.stroke();
+          g2.restore(); } }
+      // a short note beside the Algarve: the next shot is its weather map
+      { const na = smooth((t - 5.42) / 0.5); if (na > 0) { const al = px(-8.2 * KX, 37.1); g2.save(); g2.globalAlpha = na; g2.textAlign = 'right'; g2.font = '400 30px "IBM Plex Sans"'; g2.fillStyle = css(C.ink, 0.9);
+          g2.fillText('Next: a closer look at the Algarve', al[0] - 120 - (1 - na) * 14, al[1] - 8);
+          g2.strokeStyle = css(C.green, 0.9); g2.lineWidth = 3; g2.beginPath(); g2.moveTo(al[0] - 106, al[1] - 18); g2.lineTo(al[0] - 62, al[1] - 18); g2.stroke(); g2.beginPath(); g2.moveTo(al[0] - 72, al[1] - 27); g2.lineTo(al[0] - 62, al[1] - 18); g2.lineTo(al[0] - 72, al[1] - 9); g2.stroke(); g2.restore(); } }
       // after the landing the places breathe on the beats
       if (t > 4.88) for (const b of BEATS) { const k = (t - b) / 0.9; if (k < 0 || k > 1 || b < 4.8) continue; for (const p of places) { const q = px(p.X, p.Y); g2.strokeStyle = css(C.green, 0.28 * (1 - k)); g2.lineWidth = 1.6; g2.beginPath(); g2.arc(q[0], q[1], 6 + 14 * outCubic(k), 0, 7); g2.stroke(); } }
 
@@ -228,7 +272,7 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
         const rk = clamp(dk / 0.6), dr = letters[dotIdx].getBoundingClientRect(), gr = group.getBoundingClientRect(); const sc = gr.width / (group.offsetWidth || 1) || 1;
         ring.style.left = `${(dr.left + dr.width / 2 - gr.left) / sc - 15}px`; ring.style.top = `${(dr.top + dr.height * 0.66 - gr.top) / sc - 15}px`;
         ring.style.opacity = dk >= 0 && rk < 1 ? String(0.8 * (1 - rk)) : '0'; ring.style.transform = `scale(${1 + 3.2 * outExpo(rk)})`; }
-      { const a = smooth((t - 0.55) / 0.6) * (1 - smooth((t - 1.85) / 0.45)); lock.style.opacity = String(a); lock.style.transform = `translateY(${(1 - a) * 14}px)`; }
+      { const a = smooth((t - 0.2) / 0.5) * (1 - smooth((t - 1.9) / 0.4)); lock.style.opacity = String(a); lock.style.transform = `translateY(${(1 - a) * 18}px)`; }
       const rk = outExpo((t - 2.85) / 0.5); rule.style.transform = `scaleX(${rk})`;
       const tk = outExpo((t - 3.27) / 0.7); tag.style.opacity = String(clamp((t - 3.27) / 0.25)); tag.style.transform = `translateY(${(1 - tk) * 54}px)`;
       group.style.transform = `scale(${1 + 0.035 * smooth((t - 2.73) / 4.31)})`;

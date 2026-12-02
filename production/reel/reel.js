@@ -84,16 +84,32 @@ const pipImg = document.createElement('img'); pipImg.alt = ''; const pipTag = do
 const pipWho = document.createElement('b'), pipRole = document.createElement('span'); pipTag.append(pipWho, pipRole);
 pip.append(pipImg, pipTag); $('#overlay').prepend(pip);
 let pipN = '';
+const PIP = TL.pip || {}, BIG = PIP.big || [256, 88, 1408, 792], SMALL = PIP.small || [1318, 549, 500, 281], MOVE = PIP.move || 0.6;
+const NAMES = Object.fromEntries(VOICES.map((v) => [v.frames.split('/').pop().replace(/^line-[a-z0-9]+-/, ''), v.who]));
+// what the window shows during a shot: a presenter's own (framed) shot is big; a website shot shows the speaking voice small
+function source(s, t) {
+  if (!s) return null;
+  if (s.scene === 'clip' && s.params?.framed) { const k = s.params.clip.split('/').pop().replace(/^line-[a-z0-9]+-/, ''), n = Math.round(((s.params.nframes) || 1e9));
+    return { big: 1, frames: s.params.clip, at: s.params.clipAt, who: s.params.who ? [s.params.who, `${s.params.role} · ${s.params.place}`] : NAMES[k], nf: n }; }
+  if (s.scene === 'clip' || s.scene === 'finale' || s.pip === false) return null;
+  const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.speech[1] + 0.4);
+  return v ? { big: 0, frames: v.frames, at: v.at, who: v.who, nf: v.nframes } : null;
+}
 async function presenter(t, top) {
-  const own = !top || top.scene === 'clip' || top.scene === 'finale' || top.pip === false;
-  const v = own ? null : VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.speech[1] + 0.4);
-  if (!v) { pip.hidden = true; return; }
-  const k = Math.min(1, (t - (v.speech[0] - 0.3)) / 0.3, ((v.speech[1] + 0.4) - t) / 0.3), e = k * k * (3 - 2 * k);
-  pip.hidden = false; pip.style.opacity = e; pip.style.transform = `translateY(${(1 - e) * 24}px) scale(${0.96 + 0.04 * e})`;
-  pip.classList.toggle('left', (top.pipSide || TL.pip?.side) === 'left');
-  pipWho.textContent = v.who[0]; pipRole.textContent = v.who[1];
-  const n = Math.max(1, Math.min(v.nframes || 1e9, Math.floor((t - v.at) * 24) + 1)), key = v.frames + n;
-  if (key !== pipN) { const im = await img(`../${v.frames}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) pipImg.src = im.src; pipN = key; }
+  const src = source(top, t);
+  if (!src) { pip.hidden = true; return; }
+  // size: big (1) on a presenter shot, small (0) over a website shot; it moves over MOVE seconds after a cut
+  const i = shots.indexOf(top), prev = i > 0 ? source(shots[i - 1], top.at - 0.001) : null, x = Math.min(1, Math.max(0, (t - top.at) / MOVE)), e = x * x * (3 - 2 * x);
+  let k = src.big, op = 1;
+  if (prev && prev.big !== src.big) k = prev.big + (src.big - prev.big) * e;
+  if (!prev && i > 0) op = e; // appears: fade in
+  if (!src.big) { const v = VOICES.find((y) => y.frames === src.frames && t >= y.speech[0] - 0.3); if (v) { const f = Math.min((t - (v.speech[0] - 0.3)) / 0.3, ((v.speech[1] + 0.4) - t) / 0.3, 1); if (prev?.frames !== src.frames) op = Math.min(op, f * f * (3 - 2 * f)); else op = Math.min(op, Math.min(1, ((v.speech[1] + 0.4) - t) / 0.3)); } }
+  const r = SMALL.map((a, j) => a + (BIG[j] - a) * k);
+  pip.hidden = false; pip.style.opacity = op; pip.style.transform = `translate(${r[0]}px, ${r[1]}px)`; pip.style.width = `${r[2]}px`; pip.style.height = `${r[3]}px`;
+  const fs = 28 + 20 * k; pipWho.style.fontSize = `${fs}px`; pipRole.style.fontSize = `${19 + 9 * k}px`; pipTag.style.padding = `${8 + 8 * k}px ${14 + 14 * k}px ${9 + 9 * k}px`;
+  pipWho.textContent = src.who?.[0] || ''; pipRole.textContent = src.who?.[1] || '';
+  const n = Math.max(1, Math.min(src.nf || 1e9, Math.floor((t - src.at) * 24) + 1)), key = src.frames + n;
+  if (key !== pipN) { const im = await img(`../${src.frames}/${String(n).padStart(5, '0')}.jpg`).catch(() => null); if (im) pipImg.src = im.src; pipN = key; }
 }
 
 window.render = async (t) => {
@@ -143,6 +159,13 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
   const seek = (t) => { t = Math.max(0, Math.min(total - 0.001, t)); pos = t; au.currentTime = t; if (!PLAYING) show(t); history.replaceState(null, '', `#t=${t.toFixed(2)}`); };
   const scene = (d) => { const i = shots.indexOf(shotAt(pos + 0.001)), j = Math.max(0, Math.min(shots.length - 1, i + d)); seek(shots[j].at + 0.001); };
   btn.addEventListener('click', () => set(!PLAYING)); au.addEventListener('ended', () => set(false));
+  // the mouse: click or drag along the bar to scrub; the wheel over the picture steps (one frame, or one second with Shift)
+  const track = document.querySelector('[data-role=track]');
+  if (track) { let drag = false; const at = (e) => { const r = track.getBoundingClientRect(); seek(((e.clientX - r.left) / r.width) * total); };
+    track.addEventListener('pointerdown', (e) => { drag = true; track.setPointerCapture(e.pointerId); if (PLAYING) set(false); at(e); });
+    track.addEventListener('pointermove', (e) => { if (drag) at(e); }); track.addEventListener('pointerup', () => { drag = false; }); }
+  document.querySelector('[data-wrap]')?.addEventListener('wheel', (e) => { e.preventDefault(); if (PLAYING) set(false);
+    seek(pos + Math.sign(e.deltaY || e.deltaX) * (e.shiftKey ? 1 : 1 / (TL.fps || 30)) * Math.max(1, Math.round(Math.abs(e.deltaY || e.deltaX) / 40))); }, { passive: false });
   loopBtn?.addEventListener('click', () => { loop = !loop; loopBtn.setAttribute('aria-pressed', String(loop)); ui(pos); });
   if (list) for (const [i, s] of shots.entries()) { const b = document.createElement('button'); b.type = 'button'; b.dataset.shot = s.id; b.textContent = `${i + 1}. ${s.id.replace(/^s\d+[ab]?-/, '')} · ${s.at.toFixed(1)} s`; b.addEventListener('click', () => seek(s.at + 0.001)); list.append(b); }
   addEventListener('keydown', (e) => {
