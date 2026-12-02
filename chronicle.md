@@ -68,3 +68,6 @@ b.showreel.shorts: the five Shorts rebuilt to Dinis's notes (showreel captions, 
 
 ## 2 Dec, about 13:00 UTC: Shorts captions English only
 b.showreel.shorts: Shorts captions English only, lit word by word (Dinis); AWS v2 to b.social for his yes on the exact post (transfer 36d0cab1396e, 7,230,338 bytes, sha256 1ddd0c90...69d9). v1 (76cb2527ce89) retired, never posted.
+
+## 2 Dec, about 13:30 UTC: four Shorts approved
+Dinis approved four Shorts for publishing today, about an hour apart, through b.social: AWS (v2), Alcoutim, Olhão, the cash machine ("local" no longer clipped). Finals sealed to b.social: Alcoutim 0ed48a3f...bea4 (transfer 8c91d95ca030), Olhão 90451b61...f296 (cbfe27c0748b), cash machine 397aac78...40ea (02f73c30372d). Monchique has the new tablet end gag Dinis picked, waiting for his review. Dinis asked b.social for the vertical showreel first (master rendering now), then the Shorts one per hour.
