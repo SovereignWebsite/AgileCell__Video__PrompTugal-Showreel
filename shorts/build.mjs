@@ -25,7 +25,9 @@ const out = join(mediaDir, 'out'); mkdirSync(out, { recursive: true });
 // so everything that matters (brand, title, presenter, AI label, captions) sits in x 65 to 955 (the right 120 px kept
 // clear for the action icons) and y 270 to 1250. The story card sits below, inside the grid's centre 3:4 crop (y 240 to 1680).
 const SAFE = { x0: 65, x1: 955, y0: 270, y1: 1250 };
-const L = { clip: [65, 476, 890, 501], subs: { x: 65, y: 1016, w: 890, h: 232 }, win: [65, 1318, 890, 290], end: 3.0, cover: 4.0 };
+const L = { clip: [65, 476, 890, 501], subs: { x: 65, y: 1016, w: 890, h: 232 }, win: [65, 1318, 890, 290], end: 3.0, pre: 0.6, cover: 0.3 };
+// pre: a held first frame (the full layout, the presenter, no caption lit) so the platforms' cover offset (cover, in s)
+// lands on a clean frame: Buffer takes only a frame offset, not a cover image (b.social, 2 Dec).
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(here, 'fonts', f)).toString('base64')}) format('woff2')`; // the site's own fonts (OFL), inlined
 const css = `
@@ -104,8 +106,8 @@ for (const it of S.items) {
   if (existsSync(gag)) {
     // the picture's length, not the container's: a voice may run on a little into the gag (the ATM's 'local')
     const nd = Number(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', news]).toString()); clip = join(out, it.id + '.joined.mp4');
-    ff(['-i', news, '-i', gag, '-filter_complex', `[0:v]scale=854:480,setsar=1,fps=30[a];[1:v]scale=854:480,setsar=1,fps=30[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]aresample=48000,apad=pad_dur=${probe(gag) + 0.1}[s]`,
-      '-map', '[v]', '-map', '[s]', '-t', String(nd + probe(gag)), '-c:v', 'libx264', '-crf', '14', '-c:a', 'pcm_s16le', clip.replace('.mp4', '.mov')]);
+    ff(['-i', news, '-i', gag, '-filter_complex', `[0:v]scale=854:480,setsar=1,fps=30,tpad=start_mode=clone:start_duration=${L.pre}[a];[1:v]scale=854:480,setsar=1,fps=30[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]aresample=48000,adelay=${Math.round(L.pre * 1000)}:all=1,apad=pad_dur=${probe(gag) + 0.1}[s]`,
+      '-map', '[v]', '-map', '[s]', '-t', String(L.pre + nd + probe(gag)), '-c:v', 'libx264', '-crf', '14', '-c:a', 'pcm_s16le', clip.replace('.mp4', '.mov')]);
     clip = clip.replace('.mp4', '.mov'); subs.push([nd + 0.15, nd + probe(gag), 'Entretanto... · Meanwhile...']);
   }
   const art = { ...A[it.article] }; art.title = art.title || it.title;
@@ -130,7 +132,7 @@ for (const it of S.items) {
     for (let q = 0; q < layers.length - 1; q++) if (layers[q][1] < layers[q][0]) layers[q][1] = layers[q][0];
   } else for (const [a, b, en] of it.subs) layers.push([a, b, subHtml(en)]);
   for (const g of subs.slice(it.subs.length)) layers.push([g[0], g[1], subHtml(g[2])]);
-  subs.length = 0; layers.filter(([a, b]) => b > a).forEach((l) => subs.push(l));
+  subs.length = 0; layers.filter(([a, b]) => b > a).forEach(([a, b, h]) => subs.push([a + (existsSync(gag) ? L.pre : 0), b + (existsSync(gag) ? L.pre : 0), h])); // after the held first frame
   for (let i = 0; i < subs.length; i++) await shot(subs[i][2], join(d, `sub${i}.png`));
   await shot(endHtml(it, art), join(d, 'end.png'), false);
   const dur = probe(clip), total = dur + L.end, [cx, cy, cw, ch] = L.clip, [wx, wy, ww, wh] = L.win;
@@ -148,7 +150,7 @@ for (const it of S.items) {
     `[bg][cl]overlay=${cx}:${cy}[a1]`, `[a1][ar]overlay=${wx}:${wy}[a2]`,
     `[0:v]colorkey=0x00ff00:0.1:0.0[fr]`, `[a2][fr]overlay=0:0,split[a3][cv]`,
     // the cover: the same frame with no caption on it (no half-lit line in the grid), at L.cover seconds
-    `[cv]trim=start=${L.cover}:duration=0.04,setpts=PTS-STARTPTS[cvo]`,
+    `[cv]trim=start=${L.cover}:duration=0.04,setpts=PTS-STARTPTS[cvo]`, // a check of the cover frame (not sent: Buffer takes the offset)
   ];
   let last = 'a3';
   subs.forEach(([t0, t1], i) => { f.push(`[${last}][${3 + i}:v]overlay=0:0:enable='between(t,${t0},${t1})'[s${i}]`); last = `s${i}`; });
