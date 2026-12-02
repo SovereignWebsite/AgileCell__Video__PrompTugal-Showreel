@@ -58,8 +58,13 @@ const json = async (p) => (await fetch(new URL(p, location.href))).json();
 const scene = async (id) => { if (!mods.has(id)) mods.set(id, import(`./scenes/${id}.js`).catch(() => import('./scenes/_todo.js'))); return mods.get(id); };
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
-async function wake(s, z) {
-  if (live.has(s.id)) return live.get(s.id);
+let wanted = new Set(); const waking = new Map(); // one build per shot, however many frames ask for it while it is still being made
+function wake(s, z) {
+  if (live.has(s.id)) return Promise.resolve(live.get(s.id));
+  if (!waking.has(s.id)) waking.set(s.id, build(s, z).finally(() => waking.delete(s.id)));
+  return waking.get(s.id);
+}
+async function build(s, z) {
   const root = document.createElement('div'); root.className = 'shot'; root.dataset.shot = s.id; root.style.zIndex = z; host.append(root);
   const canvas = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; root.append(c); return c; };
   const mod = await scene(s.scene);
@@ -70,7 +75,7 @@ async function wake(s, z) {
     } catch { s.stamp = null; } }
   const o = { root, inst }; live.set(s.id, o); return o;
 }
-function sleep(id) { const o = live.get(id); if (!o) return; try { o.inst.dispose?.(); } catch { /* gone */ } o.root.remove(); live.delete(id); }
+function sleep(id) { const o = live.get(id); if (!o) { if (waking.has(id)) waking.get(id).then(() => { if (!wanted.has(id)) sleep(id); }); return; } try { o.inst.dispose?.(); } catch { /* gone */ } o.root.remove(); live.delete(id); }
 
 // Transitions: the incoming shot's `in` = { kind: cut | fade | wipe | iris | push, d }. Wipes are on the brand's green.
 function enter(s, root, t) {
@@ -157,6 +162,7 @@ window.render = async (t) => {
   for (const s of cur) { const i = shots.indexOf(s); if (s.in?.d && t < s.at + s.in.d && i > 0) keep.add(shots[i - 1].id); }
   // live: the next shot is made ahead of its cut (hidden), so a cut never waits for a scene to start
   const nxt = shots.find((s) => s.at > t && s.at - t < 1.2), warm = LIVE && nxt ? nxt.id : null;
+  wanted = new Set([...keep, ...(warm ? [warm] : [])]);
   for (const id of [...live.keys()]) if (!keep.has(id) && id !== warm) sleep(id);
   if (warm && !live.has(warm)) wake(nxt, shots.indexOf(nxt) + 1).then((o) => { if (!keep.has(nxt.id)) o.root.style.visibility = 'hidden'; });
   const draw = [];
