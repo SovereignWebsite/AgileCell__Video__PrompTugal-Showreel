@@ -2,24 +2,126 @@
  "about": "The PrompTugal.news Shorts: each is one news-reading clip by higgsfield-portfolio.b (vault 556k0zqh, Round 13) with the real promptugal.news story it reads, stacked in 9:16. Built by shorts/build.mjs. Raw = the Higgsfield output of the same take, used until the vault copy arrives; 'vault' = the copy with its audio fix and label.",
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "items": [
-  {"id": "short-01-paydesk", "title": "The payment desk that could not take payment", "who": "O agricultor · the farmer", "kind": "Field report",
-   "clip": "raw:1789fde7-2797-4c3e-bcaa-136fcd8a6797", "vault": "2026/12/02/news-pt-field-farmer-paydesk", "needs_vault": false,
+  {
+   "id": "short-01-paydesk",
+   "title": "The payment desk that could not take payment",
+   "who": "O agricultor · the farmer",
+   "kind": "Field report",
+   "clip": "raw:1789fde7-2797-4c3e-bcaa-136fcd8a6797",
+   "vault": "2026/12/02/news-pt-field-farmer-paydesk",
+   "needs_vault": false,
    "article": "the-payment-desk-that-could-not-take-payment.html",
-   "subs": [[0.36, 2.70, "A payment desk that couldn't take payments!"], [3.16, 6.68, "It took two clerks, and they only accepted Multibanco."], [7.0, 9.6, "Carob, it seems, isn't accepted either."]]},
-  {"id": "short-02-alcoutim", "title": "Alcoutim's council is a partner in an AI weeding robot project", "who": "O agricultor · the farmer", "kind": "News desk",
-   "clip": "raw:b9258fa0-0241-41e5-9ffa-4e615a8bebf8", "vault": "2026/12/02/news-pt-anchor-farmer-alcoutim", "needs_vault": false,
+   "subs": [
+    [
+     0.36,
+     2.7,
+     "A payment desk that couldn't take payments!"
+    ],
+    [
+     3.16,
+     6.68,
+     "It took two clerks, and they only accepted Multibanco."
+    ],
+    [
+     7.0,
+     9.6,
+     "Carob, it seems, isn't accepted either."
+    ]
+   ],
+   "hold": "higgsfield-portfolio.b (2 Dec 04:14): Dinis is not using this story. Off the page until he says otherwise."
+  },
+  {
+   "id": "short-02-alcoutim",
+   "title": "Alcoutim's council is a partner in an AI weeding robot project",
+   "who": "O agricultor · the farmer",
+   "kind": "News desk",
+   "clip": "raw:b9258fa0-0241-41e5-9ffa-4e615a8bebf8",
+   "vault": "2026/12/02/news-pt-anchor-farmer-alcoutim",
+   "needs_vault": false,
    "article": "alcoutim-council-in-a-weeding-robot-project.html",
-   "subs": [[0.37, 0.86, "Good evening."], [1.5, 9.0, "In Alcoutim, the council is a partner in a project for an AI robot that removes weeds without herbicides."], [9.28, 12.6, "Now there's a helper who never complains about his back!"]]},
-  {"id": "short-03-monchique", "title": "In Monchique, the AI is in the accounts, not the forest", "who": "A lavradora · the farm woman", "kind": "News desk",
-   "clip": "raw:5f3dd041-9319-4385-a39f-0df1bf46931f", "vault": "2026/12/02/news-pt-anchor-farmwoman-monchique", "needs_vault": false,
+   "subs": [
+    [
+     0.37,
+     0.86,
+     "Good evening."
+    ],
+    [
+     1.5,
+     9.0,
+     "In Alcoutim, the council is a partner in a project for an AI robot that removes weeds without herbicides."
+    ],
+    [
+     9.28,
+     12.6,
+     "Now there's a helper who never complains about his back!"
+    ]
+   ],
+   "end_gag": "2026/12/02/gag-farmer-alcoutim-v2"
+  },
+  {
+   "id": "short-03-monchique",
+   "title": "In Monchique, the AI is in the accounts, not the forest",
+   "who": "A lavradora · the farm woman",
+   "kind": "News desk",
+   "clip": "raw:5f3dd041-9319-4385-a39f-0df1bf46931f",
+   "vault": "2026/12/02/news-pt-anchor-farmwoman-monchique",
+   "needs_vault": false,
    "article": "monchique-ai-in-the-accounts-not-the-forest.html",
-   "subs": [[0.31, 4.34, "In Monchique, the AI is in the accounts, not the forest."], [4.81, 8.86, "A local company pairs AI with flesh-and-blood accountants."], [9.22, 11.8, "At last, someone to do the household sums!"]]},
-  {"id": "short-04-olhao", "title": "In Olhão, the AI path runs through the fish farm", "who": "A mariscadora · the shellfish harvester", "kind": "Field report",
-   "clip": "vault", "vault": "2026/12/02/news-pt-field-harvester-olhao", "needs_vault": true, "article": "olhao-the-ai-path-runs-through-the-fish-farm.html", "subs": []},
-  {"id": "short-05-atm", "title": "A Portuguese ATM offered a 13.6% mark-up, twice, with a flag", "who": "A lavradora · the farm woman", "kind": "Field report",
-   "clip": "vault", "vault": "2026/12/02/news-pt-field-farmwoman-atm", "needs_vault": true, "article": "atm-currency-conversion-portugal-mark-up.html", "subs": []},
-  {"id": "short-06-quay", "title": "AWS interruption and an AI tool: what is reported and denied", "who": "O pescador · the fisherman", "kind": "Field report",
-   "clip": "raw:446efda2-436d-4282-95bf-5818e95de755", "vault": "2026/12/02/news-pt-field-fisherman-aws", "needs_vault": false, "hold": "Checker: a real company's story; the joke is on the grill, not Amazon, but it waits for Dinis's word before it is made.",
-   "article": "aws-interruption-and-ai-tool-reported-and-denied.html", "subs": []}
+   "subs": [
+    [
+     0.31,
+     4.34,
+     "In Monchique, the AI is in the accounts, not the forest."
+    ],
+    [
+     4.81,
+     8.86,
+     "A local company pairs AI with flesh-and-blood accountants."
+    ],
+    [
+     9.22,
+     11.8,
+     "At last, someone to do the household sums!"
+    ]
+   ],
+   "end_gag": "2026/12/02/gag-farmwoman-monchique"
+  },
+  {
+   "id": "short-04-olhao",
+   "title": "In Olhão, the AI path runs through the fish farm",
+   "who": "A mariscadora · the shellfish harvester",
+   "kind": "Field report",
+   "clip": "vault",
+   "vault": "2026/12/02/news-pt-field-harvester-olhao",
+   "needs_vault": true,
+   "article": "olhao-the-ai-path-runs-through-the-fish-farm.html",
+   "subs": [],
+   "end_gag": "2026/12/02/gag-harvester-olhao"
+  },
+  {
+   "id": "short-05-atm",
+   "title": "A Portuguese ATM offered a 13.6% mark-up, twice, with a flag",
+   "who": "A lavradora · the farm woman",
+   "kind": "Field report",
+   "clip": "vault",
+   "vault": "2026/12/02/news-pt-field-farmwoman-atm",
+   "needs_vault": true,
+   "article": "atm-currency-conversion-portugal-mark-up.html",
+   "subs": [],
+   "end_gag": "2026/12/02/gag-farmwoman-atm"
+  },
+  {
+   "id": "short-06-quay",
+   "title": "AWS interruption and an AI tool: what is reported and denied",
+   "who": "O pescador · the fisherman",
+   "kind": "Field report",
+   "clip": "raw:446efda2-436d-4282-95bf-5818e95de755",
+   "vault": "2026/12/02/news-pt-field-fisherman-aws",
+   "needs_vault": false,
+   "hold": "Checker: a real company's story; the joke is on the grill, not Amazon, but it waits for Dinis's word before it is made.",
+   "article": "aws-interruption-and-ai-tool-reported-and-denied.html",
+   "subs": [],
+   "end_gag": "2026/12/02/gag-fisherman-aws"
+  }
  ]
 }
