@@ -44,7 +44,7 @@ void main() {
   vec2 px = uAnch + vec2((position.x - uCam.x) * uCam.z, -(position.y - uCam.y) * uCam.z);
   vSeed = aSeed; vW = aW; vPx = px;
   float tw = 0.78 + 0.22 * sin(uT * (1.6 + aSeed * 2.4) + aSeed * 40.0);
-  gl_PointSize = uSize * pow(uCam.z / 18.0, 0.38) * (0.8 + 0.4 * aSeed) * (1.0 + 0.55 * uBeat * aSeed) * tw;
+  gl_PointSize = uSize * pow(uCam.z / 18.0, 0.38) * (0.8 + 0.4 * aSeed) * (1.0 + 0.18 * uBeat * aSeed) * tw;
   gl_Position = vec4(px.x / uRes.x * 2.0 - 1.0, 1.0 - px.y / uRes.y * 2.0, 0.0, 1.0);
 }`;
 const DOT_FS = `precision highp float; uniform float uLevel; uniform float uPaper; uniform vec3 uWhite; uniform vec3 uGold; uniform vec3 uInkDot; uniform vec2 uRes; uniform float uBeat;
@@ -107,7 +107,8 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   const capBeats = (beats?.beats || []).filter((x) => x >= 3.8).slice(0, 5);
   caps.forEach((p, i) => { const gI = Math.floor(i * capBeats.length / caps.length), inG = i - Math.ceil(gI * caps.length / capBeats.length); p.t = (capBeats[gI] ?? 4) + Math.max(0, inG) * 0.05 + (i % 3) * 0.02; });
   // a small UK for the London inset, from the coast data
-  const ukRings = rings0().filter((r) => { const m = r.reduce((a, p) => [a[0] + p[0] / r.length / KO, a[1] + p[1] / r.length], [0, 0]); return r.length > 30 && m[0] > -6 && m[0] < 2 && m[1] > 50 && m[1] < 60; });
+  const ukRings = rings0().filter((r) => { const m = r.reduce((a, p) => [a[0] + p[0] / r.length / KO, a[1] + p[1] / r.length], [0, 0]); return r.length > 30 && m[0] > -11 && m[0] < 2 && m[1] > 50 && m[1] < 60; });
+  const ukDots = []; for (let lat = 49.8; lat < 61; lat += 0.34) for (let lon = -10.6; lon < 2; lon += 0.34 / 0.6) { const x = lon * KO, y = lat; if (ukRings.some((q) => inside(x, y, q))) ukDots.push([lon, lat]); }
   // the 17 places, west-ward in order of longitude (the pen runs east to west); each lights as the pen passes
   const places = geo.algarve.map((p) => ({ id: p.id, X: p.at[0] * KX, Y: p.at[1], lon: p.at[0] })).sort((a, b) => b.lon - a.lon);
   const T_PEN0 = 2.73, T_SW = 3.95, T_PEN1 = 4.62;
@@ -148,20 +149,16 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   const ground = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({ uniforms: gU, vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: GROUND_FS, depthTest: false, depthWrite: false })));
   ground.frustumCulled = false; ground.renderOrder = 0; scene.add(ground);
 
-  // ---- DOM: the wordmark, the rule, the tagline, the grain ----------------------------------------------------------
-  const group = el(root, 'div', { position: 'absolute', left: '150px', top: '410px', transformOrigin: '0% 50%', color: 'var(--ink)' });
-  const line = el(group, 'div', { position: 'relative', overflow: 'hidden', padding: '0 12px 30px 0', margin: '0 0 -26px', whiteSpace: 'nowrap', font: '600 122px/1.12 var(--serif)', letterSpacing: '-0.025em' });
-  const WM = 'PrompTugal.news', letters = [...WM].map((ch) => el(line, 'span', { display: 'inline-block', willChange: 'transform' }, ch));
-  const dotIdx = WM.indexOf('.'); letters[dotIdx].style.color = 'var(--green)'; letters[dotIdx].style.transformOrigin = '50% 72%';
-  const ring = el(group, 'div', { position: 'absolute', width: '30px', height: '30px', borderRadius: '50%', border: '3px solid #006600', opacity: '0', left: '0', top: '0' });
-  const rule = el(group, 'div', { height: '7px', width: '168px', background: 'var(--green)', marginTop: '20px', transformOrigin: '0 50%', transform: 'scaleX(0)' });
-  const tagWrap = el(group, 'div', { overflow: 'hidden', padding: '8px 0 14px', margin: '12px 0 0' });
-  const tag = el(tagWrap, 'div', { font: '400 42px/1.2 var(--sans)', color: 'var(--ink)', letterSpacing: '0.005em', whiteSpace: 'nowrap', opacity: '0' }, 'Portugal · town by town · Independent');
-  // the first screen: what this is, in the site's own words, on the night sky (0.4 to about 2.2 s)
-  const lock = el(root, 'div', { position: 'absolute', left: '150px', top: '236px', width: '800px', color: '#f6f3ec', opacity: '0' });
-  const lw = el(lock, 'div', { font: '600 98px/1.1 var(--serif)', letterSpacing: '-0.025em', whiteSpace: 'nowrap' });
-  el(lw, 'span', {}, 'PrompTugal'); el(lw, 'span', { color: '#4fbf4f' }, '.'); el(lw, 'span', {}, 'news');
-  el(lock, 'div', { font: '400 38px/1.3 var(--serif)', color: '#ffeccb', marginTop: '22px', maxWidth: '780px' }, 'Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.');
+  // ---- DOM: ONE wordmark that morphs from the night first screen to the dawn title, the site's line that gives way to the
+  // tagline, and the language row that stays on to the end (it only gets smaller and turns from paper to ink) -----------
+  const stage = el(root, 'div', { position: 'absolute', inset: '0', transformOrigin: '150px 540px' });
+  const wm = el(stage, 'div', { position: 'absolute', left: '0', top: '0', transformOrigin: '0 0', whiteSpace: 'nowrap', font: '600 122px/1.12 var(--serif)', letterSpacing: '-0.025em', willChange: 'transform' });
+  const wmA = el(wm, 'span', {}, 'PrompTugal'), wmDot = el(wm, 'span', {}, '.'), wmB = el(wm, 'span', {}, 'news');
+  const siteLine = el(stage, 'div', { position: 'absolute', left: '150px', top: '368px', width: '780px', font: '400 38px/1.3 var(--serif)', color: '#ffeccb' }, 'Technology and AI news from Portugal for Europe, written by AI agents, every story signed and sourced.');
+  const nightRule = el(stage, 'div', { position: 'absolute', left: '150px', top: '545px', height: '2px', width: '120px', background: 'rgba(243,182,72,.8)' });
+  const rule = el(stage, 'div', { position: 'absolute', left: '150px', top: '570px', height: '7px', width: '168px', background: 'var(--green)', transformOrigin: '0 50%', transform: 'scaleX(0)' });
+  const tag = el(stage, 'div', { position: 'absolute', left: '150px', top: '598px', font: '400 42px/1.2 var(--sans)', color: 'var(--ink)', letterSpacing: '0.005em', whiteSpace: 'nowrap', opacity: '0' }, 'Portugal \u00b7 town by town \u00b7 Independent');
+  const flagsEl = el(stage, 'div', { position: 'absolute', left: '0', top: '0', transformOrigin: '0 0' });
   const flagPT = (() => { const c = document.createElement('canvas'); c.width = 90; c.height = 60; const g = c.getContext('2d');
     g.fillStyle = '#006600'; g.fillRect(0, 0, 36, 60); g.fillStyle = '#c52830'; g.fillRect(36, 0, 54, 60);
     g.strokeStyle = '#f3c500'; g.lineWidth = 4.5; g.beginPath(); g.arc(36, 30, 12, 0, 7); g.stroke();
@@ -171,12 +168,12 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
     const diag = (w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(0, 0); g.lineTo(90, 60); g.moveTo(90, 0); g.lineTo(0, 60); g.stroke(); };
     g.save(); g.beginPath(); g.rect(0, 0, 90, 60); g.clip(); diag(12, '#ffffff'); diag(5, '#c8102e'); g.restore();
     g.fillStyle = '#ffffff'; g.fillRect(0, 21, 90, 18); g.fillRect(36, 0, 18, 60); g.fillStyle = '#c8102e'; g.fillRect(0, 25, 90, 10); g.fillRect(40, 0, 10, 60); return c; })();
-  const frow = (cv, pt, en) => { const row = el(lock, 'div', { display: 'flex', alignItems: 'center', gap: '18px', marginTop: '22px' });
-    Object.assign(cv.style, { width: '66px', height: '44px', borderRadius: '4px', boxShadow: '0 0 0 1.5px rgba(246,243,236,.55)', flex: 'none' }); row.append(cv);
-    const tx = el(row, 'div', { font: '500 30px/1.15 var(--sans)', color: '#f6f3ec' }, pt); el(tx, 'div', { font: '400 22px/1.3 var(--sans)', color: '#d9d4c6', marginTop: '2px' }, en); };
-  el(lock, 'div', { height: '2px', width: '120px', background: 'rgba(243,182,72,.8)', marginTop: '30px' });
-  frow(flagPT, 'Vozes em portugu\u00eas europeu', 'Voices in European Portuguese');
-  frow(flagUK, 'Legendas em ingl\u00eas', 'Subtitles in English');
+  const mains = [], subs = [], flagCv = [];
+  const frow = (cv, pt, en, mt) => { const row = el(flagsEl, 'div', { display: 'flex', alignItems: 'center', gap: '18px', marginTop: mt });
+    Object.assign(cv.style, { width: '66px', height: '44px', borderRadius: '4px', flex: 'none' }); row.append(cv); flagCv.push(cv);
+    const tx = el(row, 'div', { font: '500 30px/1.15 var(--sans)' }, pt); mains.push(tx); subs.push(el(tx, 'div', { font: '400 22px/1.3 var(--sans)', marginTop: '2px' }, en)); };
+  frow(flagPT, 'Vozes em portugu\u00eas europeu', 'Voices in European Portuguese', '0px');
+  frow(flagUK, 'Legendas em ingl\u00eas', 'Subtitles in English', '22px');
   const grain = el(root, 'canvas', { position: 'absolute', inset: '0', width: '100%', height: '100%', opacity: '.07', mixBlendMode: 'overlay', pointerEvents: 'none' });
   grain.width = 480; grain.height = 270; const gg = grain.getContext('2d'), gi = gg.createImageData(480, 270);
   const BEATS = beats?.beats || [];
@@ -185,13 +182,13 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
   const pulse = (t, rate = 8) => { let b = -1; for (const x of BEATS) { if (x <= t) b = x; else break; } return b < 0 ? 0 : Math.exp(-(t - b) * rate); };
   const F = [[0, 0], [0.5, 0.004], [1.6, 0.26], [2.73, 0.76], [3.8, 0.915], [4.88, 0.965], [6.0, 0.99], [7.04, 1]];
   const G = [[0, 0], [0.5, 0.01], [1.6, 0.3], [2.73, 0.84], [3.8, 0.95], [4.88, 0.985], [7.04, 1]];
-  const S0 = 18, S1 = 146, C0 = [12 * KX, 52.4], C1 = [-7.9 * KX, 39.55], A0 = [1230, 560], A1 = [1490, 548];
+  const S0 = 18, S1 = 146, C0 = [12 * KX, 52.4], C1 = [-7.9 * KX, 39.55], A0 = [1230, 560], A1 = [1440, 548];
 
   return {
     render(t) {
       t = clamp(t, 0, 7.041);
       const f = clamp(cr(t, F), 0, 1), gk = clamp(cr(t, G), 0, 1);
-      const kick = t > 2.73 ? 0.03 * Math.exp(-(t - 2.73) * 5) : 0, kick2 = t > 3.27 && t < 4.7 ? 0.012 * pulse(t, 10) : 0;
+      const kick = 0, kick2 = 0;
       let s = S0 * Math.pow(S1 / S0, f) * (1 + kick + kick2); s *= 1 + 0.045 * smooth((t - 2.73) / 4.31);
       const cx = lerp(C0[0], C1[0], gk), cy = lerp(C0[1], C1[1], gk), ax = lerp(A0[0], A1[0], gk) + (t > 2.73 ? -14 * smooth((t - 2.73) / 4.31) : 0), ay = lerp(A0[1], A1[1], gk);
       U.uCam.value.set(cx, cy, s); U.uAnch.value.set(ax, ay); U.uT.value = t; U.uBeat.value = pulse(t, 9) * (t < 4.9 ? 1 : 0.4);
@@ -204,17 +201,17 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
       const alg = px(-8.1 * KX, 37.05), rise = smooth((t - 1.3) / 1.4);
       gU.uGlowC.value.set(...mixc(C.sun, C.warm, sstep(2.1, 2.7, t) * 0.6)); gU.uGlowP.value.set(alg[0] + 60, alg[1] + 340 - 470 * rise); gU.uGlowR.value = 420 + 560 * rise; gU.uGlowA.value = smooth((t - 1.2) / 0.8) * 0.8 * (1 - 0.4 * paper);
       // dots
-      const euLevel = clamp((1 - sstep(1.2, 2.5, t)) * Math.min(1, t / 0.7 + 0.05), 0, 1), fiLevel = sstep(1.2, 2.3, t) * Math.min(1, t / 0.7);
+      const euLevel = clamp((1 - sstep(1.2, 2.5, t)), 0, 1), fiLevel = sstep(1.2, 2.3, t);
       euMat.uniforms.uLevel.value = euLevel; euMat.uniforms.uSize.value = 3.6; euMat.uniforms.uPaper.value = paper;
       fiMat.uniforms.uLevel.value = fiLevel; fiMat.uniforms.uSize.value = 1.9; fiMat.uniforms.uPaper.value = paper;
       renderer.render(scene, cam3);
 
       // 2D: flare and ripples on Portugal, the pen, the places
       g2.clearRect(0, 0, W, H);
-      const pf = px(-8.0 * KX, 39.4), flare = sstep(0.3, 0.9, t) * (1 - sstep(2.3, 2.7, t));
+      const pf = px(-8.0 * KX, 39.4), flare = 1 - sstep(2.3, 2.7, t);
       if (flare > 0) {
         for (const b of BEATS) { const k = (t - b) / 1.0; if (k < 0 || k > 1 || b > 2.8) continue; const r = (14 + 190 * outExpo(k)) * Math.min(1, s / 40 + 0.35); g2.strokeStyle = css(C.sun, 0.5 * (1 - k) * flare); g2.lineWidth = 2.5 * (1 - k) + 0.6; g2.beginPath(); g2.arc(pf[0], pf[1], r, 0, 7); g2.stroke(); }
-        const rr = (16 + 22 * pulse(t, 7)) * Math.min(1.4, 0.8 + s / 120), gr = g2.createRadialGradient(pf[0], pf[1], 0, pf[0], pf[1], rr * 3.2);
+        const rr = (16 + 8 * pulse(t, 5)) * Math.min(1.4, 0.8 + s / 120), gr = g2.createRadialGradient(pf[0], pf[1], 0, pf[0], pf[1], rr * 3.2);
         gr.addColorStop(0, css(C.warm, 0.95 * flare)); gr.addColorStop(0.22, css(C.sun, 0.55 * flare)); gr.addColorStop(1, css(C.sun, 0)); g2.fillStyle = gr; g2.beginPath(); g2.arc(pf[0], pf[1], rr * 3.2, 0, 7); g2.fill();
       }
       const u = penU(t), headLen = u * closeLen;
@@ -238,25 +235,24 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
         const k = t - p.t; if (k < 0) continue; const q = px(p.X, p.Y), r0 = 5.2 + 1.2 * pulse(t, 6) * (t > 4.9 ? 0.5 : 0);
         const ringK = clamp(k / 0.55); if (ringK < 1) { g2.strokeStyle = css(C.sun, 0.7 * (1 - ringK) * (1 - paper) + 0.4 * (1 - ringK) * paper); g2.lineWidth = 2.5 * (1 - ringK) + 0.5; g2.beginPath(); g2.arc(q[0], q[1], 6 + 34 * outExpo(ringK), 0, 7); g2.stroke(); }
         const gr = g2.createRadialGradient(q[0], q[1], 0, q[0], q[1], 24); gr.addColorStop(0, css(C.sun, 0.55 * (0.4 + 0.6 * (1 - paper)) * smooth(k / 0.2))); gr.addColorStop(1, css(C.sun, 0)); g2.fillStyle = gr; g2.beginPath(); g2.arc(q[0], q[1], 24, 0, 7); g2.fill();
-        g2.fillStyle = css(placeCol, 1); g2.beginPath(); g2.arc(q[0], q[1], r0 * (1 + 0.9 * Math.exp(-k * 14)), 0, 7); g2.fill();
+        g2.fillStyle = css(placeCol, 1); g2.beginPath(); g2.arc(q[0], q[1], r0 * (1 + 0.2 * Math.exp(-k * 8)), 0, 7); g2.fill();
         if (paper > 0.5) { g2.strokeStyle = css(C.paper, 0.9); g2.lineWidth = 1.5; g2.stroke(); }
       }
       // the district capitals: small ink dots, lighting across the country on the beats
       for (const p of caps) { const k = t - p.t; if (k < 0) continue; const q = px(p.X, p.Y), rk2 = clamp(k / 0.5);
         if (rk2 < 1) { g2.strokeStyle = css(C.ink, 0.32 * (1 - rk2)); g2.lineWidth = 1.6; g2.beginPath(); g2.arc(q[0], q[1], 4 + 14 * outExpo(rk2), 0, 7); g2.stroke(); }
-        g2.fillStyle = css(C.ink, 0.88); g2.beginPath(); g2.arc(q[0], q[1], 3.6 * (1 + 0.8 * Math.exp(-k * 12)), 0, 7); g2.fill(); g2.strokeStyle = css(C.paper, 0.9); g2.lineWidth = 1.2; g2.stroke(); }
-      // the London inset (top right): the weather site covers London too
-      { const ia = smooth((t - 4.35) / 0.5); if (ia > 0) { const x0 = 1668, y0 = 64, w0 = 168, h0 = 164; g2.save(); g2.globalAlpha = ia; g2.translate(0, (1 - ia) * -10);
-          g2.fillStyle = '#fffdf8'; g2.strokeStyle = '#d8d4cb'; g2.lineWidth = 1.5; g2.beginPath(); g2.roundRect(x0, y0, w0, h0, 10); g2.fill(); g2.stroke();
-          g2.save(); g2.beginPath(); g2.roundRect(x0, y0, w0, h0, 10); g2.clip();
-          const sy = 9.6, sx = sy * 0.6, ox = x0 + 92, oy = y0 + 28, P = (lon, lat) => [ox + (lon + 10.7) * sx, oy + (60.9 - lat) * sy];
-          g2.fillStyle = css(mixc(C.sun, C.ochre, 0.3), 0.22); g2.strokeStyle = css(C.ink, 0.75); g2.lineWidth = 1.6; g2.lineJoin = 'round';
+        g2.fillStyle = css(C.ink, 0.88); g2.beginPath(); g2.arc(q[0], q[1], 3.6 * (1 + 0.2 * Math.exp(-k * 8)), 0, 7); g2.fill(); g2.strokeStyle = css(C.paper, 0.9); g2.lineWidth = 1.2; g2.stroke(); }
+      // Great Britain and Ireland, top right, on the paper in the same style as Portugal; London has a clear green dot
+      { const ia = smooth((t - 4.0) / 0.7); if (ia > 0) { g2.save(); g2.globalAlpha = ia;
+          const sy = 23, sx = sy * 0.6, ox = 1660, oy = 62, P = (lon, lat) => [ox + (lon + 10.5) * sx, oy + (60.9 - lat) * sy];
+          g2.fillStyle = css(mixc(C.sun, C.ochre, 0.3), 0.24); g2.strokeStyle = css(C.ink, 0.85); g2.lineWidth = 2.4; g2.lineJoin = 'round';
           for (const r of ukRings) { g2.beginPath(); r.forEach((p, i) => { const q = P(p[0] / KO, p[1]); i ? g2.lineTo(q[0], q[1]) : g2.moveTo(q[0], q[1]); }); g2.closePath(); g2.fill(); g2.stroke(); }
-          g2.restore();
-          const lq = P(-0.1276, 51.5072), la = smooth((t - 4.88) / 0.4), rr = clamp((t - 4.88) / 0.6);
-          if (rr < 1) { g2.strokeStyle = css(C.green, 0.5 * (1 - rr)); g2.lineWidth = 2; g2.beginPath(); g2.arc(lq[0], lq[1], 5 + 18 * outExpo(rr), 0, 7); g2.stroke(); }
-          g2.fillStyle = css(C.green, la); g2.beginPath(); g2.arc(lq[0], lq[1], 5.5, 0, 7); g2.fill();
-          g2.font = '500 20px "IBM Plex Sans"'; g2.textAlign = 'right'; g2.fillStyle = css(C.ink, la); g2.fillText('London', lq[0] - 38, lq[1] + 7); g2.strokeStyle = css(C.green, la); g2.lineWidth = 1.5; g2.beginPath(); g2.moveTo(lq[0] - 34, lq[1]); g2.lineTo(lq[0] - 8, lq[1]); g2.stroke();
+          g2.fillStyle = css(mixc(C.ochre, C.ink, 0.35), 0.5); for (const d of ukDots) { const q = P(d[0], d[1]); g2.beginPath(); g2.arc(q[0], q[1], 1.7, 0, 7); g2.fill(); }
+          const lq = P(-0.1276, 51.5072), la = smooth((t - 4.88) / 0.6), rr = ((t - 4.88) % 2.4) / 2.4;
+          if (t > 4.88) { g2.strokeStyle = css(C.green, 0.45 * (1 - rr)); g2.lineWidth = 2; g2.beginPath(); g2.arc(lq[0], lq[1], 9 + 20 * rr, 0, 7); g2.stroke(); }
+          g2.fillStyle = css(C.green, la); g2.beginPath(); g2.arc(lq[0], lq[1], 8.5, 0, 7); g2.fill(); g2.strokeStyle = css(C.paper, la); g2.lineWidth = 2; g2.stroke();
+          g2.strokeStyle = css(C.green, la); g2.lineWidth = 2; g2.beginPath(); g2.moveTo(lq[0], lq[1] + 12); g2.lineTo(lq[0], lq[1] + 40); g2.stroke();
+          g2.font = '500 28px "IBM Plex Sans"'; g2.textAlign = 'right'; g2.fillStyle = css(C.ink, la); g2.fillText('London', 1822, lq[1] + 70);
           g2.restore(); } }
       // a short note beside the Algarve: the next shot is its weather map
       { const na = smooth((t - 5.42) / 0.5); if (na > 0) { const al = px(-8.2 * KX, 37.1); g2.save(); g2.globalAlpha = na; g2.textAlign = 'right'; g2.font = '400 30px "IBM Plex Sans"'; g2.fillStyle = css(C.ink, 0.9);
@@ -265,17 +261,17 @@ export async function create({ canvas, root, THREE, beats, seed, shot }) {
       // after the landing the places breathe on the beats
       if (t > 4.88) for (const b of BEATS) { const k = (t - b) / 0.9; if (k < 0 || k > 1 || b < 4.8) continue; for (const p of places) { const q = px(p.X, p.Y); g2.strokeStyle = css(C.green, 0.28 * (1 - k)); g2.lineWidth = 1.6; g2.beginPath(); g2.arc(q[0], q[1], 6 + 14 * outCubic(k), 0, 7); g2.stroke(); } }
 
-      // the wordmark: the letters sweep up through the mask and the last, the green dot, lands on 2.73 with a pop
-      const n = letters.length;
-      letters.forEach((l, i) => { const arrive = 2.73 - 0.17 * (1 - i / (n - 1)) * 1.0 - (i === dotIdx ? 0 : 0.0), k = outCubic((t - (arrive - 0.34)) / 0.34); l.style.transform = `translateY(${(1 - k) * 118}%)`; l.style.opacity = k > 0 ? '1' : '0'; });
-      { const dk = t - 2.73, pop = dk > 0 ? Math.exp(-dk * 7) * Math.sin(Math.min(1, dk * 7) * 1.4) : 0; letters[dotIdx].style.transform = `translateY(${Math.max(0, 1 - outCubic((t - (2.73 - 0.34)) / 0.34)) * 118}%) scale(${1 + 0.4 * Math.exp(-Math.max(0, dk) * 9) * (dk >= 0 ? 1 : 0)})`; void pop;
-        const rk = clamp(dk / 0.6), dr = letters[dotIdx].getBoundingClientRect(), gr = group.getBoundingClientRect(); const sc = gr.width / (group.offsetWidth || 1) || 1;
-        ring.style.left = `${(dr.left + dr.width / 2 - gr.left) / sc - 15}px`; ring.style.top = `${(dr.top + dr.height * 0.66 - gr.top) / sc - 15}px`;
-        ring.style.opacity = dk >= 0 && rk < 1 ? String(0.8 * (1 - rk)) : '0'; ring.style.transform = `scale(${1 + 3.2 * outExpo(rk)})`; }
-      { const a = smooth((t - 0.2) / 0.5) * (1 - smooth((t - 1.9) / 0.4)); lock.style.opacity = String(a); lock.style.transform = `translateY(${(1 - a) * 18}px)`; }
-      const rk = outExpo((t - 2.85) / 0.5); rule.style.transform = `scaleX(${rk})`;
-      const tk = outExpo((t - 3.27) / 0.7); tag.style.opacity = String(clamp((t - 3.27) / 0.25)); tag.style.transform = `translateY(${(1 - tk) * 54}px)`;
-      group.style.transform = `scale(${1 + 0.035 * smooth((t - 2.73) / 4.31)})`;
+      // one wordmark, one continuous move: night first screen (top left, smaller) to the dawn title; paper to ink with the sky
+      { const mm = smooth((t - 1.75) / 0.98), cc = smooth((t - 2.0) / 0.35), push = smooth((t - 2.73) / 4.31);
+        const ink = css(mixc(C.paper, C.ink, cc)), sub = css(mixc(hex('#d9d4c6'), hex('#666860'), cc));
+        wm.style.transform = `translate(150px, ${lerp(236, 410, mm).toFixed(2)}px) scale(${lerp(0.803, 1, mm).toFixed(4)})`;
+        wmA.style.color = wmB.style.color = ink; wmDot.style.color = css(mixc(hex('#4fbf4f'), C.green, cc));
+        flagsEl.style.transform = `translate(150px, ${lerp(565, 722, mm).toFixed(2)}px) scale(${lerp(1, 0.82, mm).toFixed(4)})`;
+        mains.forEach((m) => { m.style.color = ink; }); subs.forEach((m) => { m.style.color = sub; }); flagCv.forEach((c) => { c.style.boxShadow = `0 0 0 1.5px ${css(mixc(C.paper, C.ink, cc), 0.45)}`; });
+        const lo = 1 - smooth((t - 1.75) / 0.4); siteLine.style.opacity = String(lo); nightRule.style.opacity = String(lo);
+        rule.style.transform = `scaleX(${smooth((t - 2.5) / 0.9)})`;
+        const tk = smooth((t - 2.45) / 0.7); tag.style.opacity = String(tk); tag.style.transform = `translateY(${((1 - tk) * 12).toFixed(2)}px)`;
+        stage.style.transform = `scale(${(1 + 0.03 * push).toFixed(4)})`; }
       const r = prng(seed + Math.floor(t * 24)); for (let i = 0; i < gi.data.length; i += 4) { const v = r() * 255; gi.data[i] = gi.data[i + 1] = gi.data[i + 2] = v; gi.data[i + 3] = 255; } gg.putImageData(gi, 0, 0);
       void shot;
     },
