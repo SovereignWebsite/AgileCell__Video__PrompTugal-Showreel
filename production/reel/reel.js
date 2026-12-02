@@ -96,6 +96,8 @@ function overlays(t, top) {
 // The presenter window (Dinis: "never lose the presenter when he's speaking"): over any shot that is not the
 // speaker's own picture, the speaking presenter stays on screen in a framed window, lips in sync with the voice.
 const VOICES = (TL.audio?.voices || []).filter((v) => v.speech && v.frames);
+// the same presenter's next line within 4 s: the window holds them (their last frame) across the gap instead of vanishing
+VOICES.forEach((v, i) => { const n = VOICES[i + 1]; v.until = n && n.who?.[0] === v.who?.[0] && n.speech[0] - v.speech[1] < 4 ? n.speech[0] - 0.3 : v.speech[1] + 0.4; });
 const pip = document.createElement('div'); pip.className = 'pip'; pip.hidden = true;
 const pipImg = document.createElement('img'); pipImg.alt = ''; const pipTag = document.createElement('div'); pipTag.className = 'pip-tag';
 const pipWho = document.createElement('b'), pipRole = document.createElement('span'); pipTag.append(pipWho, pipRole);
@@ -113,7 +115,7 @@ function source(s, t) {
     const at = w.slow && t > w.slow.from ? t - ((t - w.slow.from) * w.slow.rate + (w.slow.from - w.clipAt)) : w.clipAt;
     return { big: g * g * (3 - 2 * g), frames: w.clip, at, who: w.who || null, nf: w.nframes, own: true, rate: w.slow && t > w.slow.from ? w.slow.rate : 1 }; }
   if (s.scene === 'clip' || s.scene === 'finale' || s.pip === false) return null;
-  const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.speech[1] + 0.4);
+  const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.until);
   return v ? { big: 0, frames: v.frames, at: v.at, who: v.who, nf: v.nframes } : null;
 }
 async function presenter(t, top) {
@@ -126,7 +128,7 @@ async function presenter(t, top) {
   const rectOf = (sh, sr) => sh?.windowRect || (sr.big >= 1 ? BIG : SMALL);
   const cr = src.own ? null : rectOf(top, src), pr = prev && !src.own ? rectOf(shots[i - 1], prev) : null;
   if (!prev && i > 0) op = e; // appears: fade in
-  if (!src.big) { const v = VOICES.find((y) => y.frames === src.frames && t >= y.speech[0] - 0.3); if (v) { const f = Math.min((t - (v.speech[0] - 0.3)) / 0.3, ((v.speech[1] + 0.4) - t) / 0.3, 1); if (prev?.frames !== src.frames) op = Math.min(op, f * f * (3 - 2 * f)); else op = Math.min(op, Math.min(1, ((v.speech[1] + 0.4) - t) / 0.3)); } }
+  if (!src.big) { const v = VOICES.find((y) => y.frames === src.frames && t >= y.speech[0] - 0.3); if (v) { const f = Math.min((t - (v.speech[0] - 0.3)) / 0.3, (v.until - t) / 0.3, 1); const cont = prev && (prev.frames === src.frames || (prev.who?.[0] && prev.who[0] === src.who?.[0])); if (!cont) op = Math.min(op, f * f * (3 - 2 * f)); else op = Math.min(op, Math.min(1, (v.until - t) / 0.3)); } }
   const r = src.own ? SMALL.map((a, j) => a + (BIG[j] - a) * k) : pr && pr.join() !== cr.join() ? pr.map((a, j) => a + (cr[j] - a) * e) : cr;
   k = (r[2] - SMALL[2]) / (BIG[2] - SMALL[2]); // the tag scales with the window
   pip.hidden = false; pip.style.opacity = op; pip.style.transform = `translate(${r[0]}px, ${r[1]}px)`; pip.style.width = `${r[2]}px`; pip.style.height = `${r[3]}px`;

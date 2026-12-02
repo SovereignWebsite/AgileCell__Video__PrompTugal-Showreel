@@ -1,7 +1,7 @@
 // s03: the Now front page (real capture) on a floating card, scrolling a little, while source chips (real hosts and paths
 // of sources linked from those very stories, read from the live HTML on 2 Dec 2026) pop out of the page on the beats and
 // fan to the side. Original code for the PrompTugal.news showreel (Apache-2.0).
-import { backdrop, browserCard, chip, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
+import { browserCard, chip, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
 export const meta = { id: 'sources', title: 'Front page with sources popping out' };
 
 // [story, y of its row on the capture (page px), host, path]; each is a link in that story's "Where this comes from"
@@ -17,8 +17,6 @@ const SRC = [
 export async function create(ctx) {
   const { root, params: p, shot, json, img, seed } = ctx;
   const rec = await json('../' + p.record), im = await img('../' + p.page);
-  root.style.background = '#f6f3ec';
-  backdrop(root, seed, 1500, 100);
   const CW = 1130, CH = 640, CX = 96, CY = 120;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url, pageSrc: im.src, pageH: im.naturalHeight });
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -43,15 +41,15 @@ export async function create(ctx) {
       const s = smooth(t / 1.4);
       C.tilt(8 - 5.6 * s, 3.4 - 2.4 * s, 0, 8);
       chips.forEach((o, i) => {
-        const a = (t - at[i]) / 0.55, e = outExpo(a), b = outBack(a, 1.5);
+        const a = (t - at[i]) / 0.7, e = outExpo(a), b = outExpo(a);
         if (!o.w) o.w = o.c.offsetWidth;
         const [ox, oy] = cam.map(1010, o.py), vis = oy > CY + 60 && oy < CY + CH + 20;
         const sl = slot(i), tx = sl.x - o.w, ty = sl.y;
         // from the story's row to its slot
         const x = ox + (tx - ox) * e, y = oy + (ty - oy) * e + Math.sin(e * Math.PI) * -34;
-        o.c.style.opacity = clamp(a * 6);
+        o.c.style.opacity = smooth(a * 3);
         o.c.style.left = x.toFixed(1) + 'px'; o.c.style.top = y.toFixed(1) + 'px';
-        o.c.style.transform = `translateZ(${30 + i * 4}px) scale(${(0.35 + 0.65 * b).toFixed(3)}) rotate(${(sl.r * e).toFixed(2)}deg)`;
+        o.c.style.transform = `translateZ(${30 + i * 4}px) scale(${(0.6 + 0.4 * b).toFixed(3)}) rotate(${(sl.r * e).toFixed(2)}deg)`;
         // a dotted line back to the story it belongs to, drawn while it flies, then held
         const show = a > 0 && vis ? clamp(a * 3) : 0, ex = x + 4, ey = y + 28;
         o.ln.setAttribute('d', `M${ox.toFixed(1)},${oy.toFixed(1)} C${(ox + 120).toFixed(1)},${oy.toFixed(1)} ${(ex - 140).toFixed(1)},${ey.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`);

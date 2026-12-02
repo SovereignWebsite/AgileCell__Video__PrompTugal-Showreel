@@ -15,6 +15,9 @@ const shots = TL.shots; let acc = 0; for (const s of shots) { if (s.at == null) 
 const total = TL.duration || acc;
 const BEATS = TL.music_beats ? await (await fetch(new URL('../' + TL.music_beats, import.meta.url))).json() : null;
 const host = $('#shots'), live = new Map(), imgs = new Map(), mods = new Map();
+import { backdrop } from './lib/backdrop.js';
+const bdCanvas = document.createElement('canvas'); bdCanvas.width = 1920; bdCanvas.height = 1080; bdCanvas.className = 'backdrop'; $('#stage').prepend(bdCanvas);
+const drawBackdrop = backdrop(bdCanvas), BD_OFF = new Set(TL.backdrop?.off || []);
 const rawImg = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { const i = new Image(); i.decoding = 'sync'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error('image ' + p)); i.src = new URL(p, location.href).href; })); return imgs.get(p); };
 // Live mode (the page published on the site, data-live="1"): the scenes are the same, but their media come from web
 // copies: a clip's frames from a small video of that clip, kept in step with the film; a capture's PNG from its JPEG.
@@ -78,6 +81,7 @@ function enter(s, root, t) {
   else if (tr.kind === 'wipe') root.style.clipPath = `inset(0 ${(1 - e) * 100}% 0 0)`;
   else if (tr.kind === 'iris') root.style.clipPath = `circle(${e * 120}% at ${tr.x ?? 50}% ${tr.y ?? 50}%)`;
   else if (tr.kind === 'push') root.style.transform = `translateX(${(1 - e) * 100}%)`;
+  else if (tr.kind === 'glide') { root.style.opacity = e; root.style.transform = `translateY(${(1 - e) * 36}px) scale(${0.985 + 0.015 * e})`; }
 }
 
 const label = $('[data-role=label]'), stamp = $('[data-role=stamp]'), subs = $('[data-role=subs]'), subEn = $('[data-role=sub-en]');
@@ -92,6 +96,8 @@ function overlays(t, top) {
 // The presenter window (Dinis: "never lose the presenter when he's speaking"): over any shot that is not the
 // speaker's own picture, the speaking presenter stays on screen in a framed window, lips in sync with the voice.
 const VOICES = (TL.audio?.voices || []).filter((v) => v.speech && v.frames);
+// the same presenter's next line within 4 s: the window holds them (their last frame) across the gap instead of vanishing
+VOICES.forEach((v, i) => { const n = VOICES[i + 1]; v.until = n && n.who?.[0] === v.who?.[0] && n.speech[0] - v.speech[1] < 4 ? n.speech[0] - 0.3 : v.speech[1] + 0.4; });
 const pip = document.createElement('div'); pip.className = 'pip'; pip.hidden = true;
 const pipImg = document.createElement('img'); pipImg.alt = ''; const pipTag = document.createElement('div'); pipTag.className = 'pip-tag';
 const pipWho = document.createElement('b'), pipRole = document.createElement('span'); pipTag.append(pipWho, pipRole);
@@ -105,9 +111,11 @@ function source(s, t) {
   if (s.scene === 'clip' && s.params?.framed) { const k = s.params.clip.split('/').pop().replace(/^line-[a-z0-9]+-/, ''), n = Math.round(((s.params.nframes) || 1e9));
     return { big: 1, frames: s.params.clip, at: s.params.clipAt, who: s.params.who ? [s.params.who, `${s.params.role} · ${s.params.place}`] : NAMES[k], nf: n }; }
   if (s.params?.window) { const w = s.params.window, g = Math.min(1, Math.max(0, (t - w.grow[0]) / (w.grow[1] - w.grow[0])));
-    return { big: g * g * (3 - 2 * g), frames: w.clip, at: w.clipAt, who: w.who || null, nf: w.nframes, own: true }; }
+    // a slow-motion stretch (the wave): from w.slow.from the clip runs at w.slow.rate; expressed as a shifted start for this t
+    const at = w.slow && t > w.slow.from ? t - ((t - w.slow.from) * w.slow.rate + (w.slow.from - w.clipAt)) : w.clipAt;
+    return { big: g * g * (3 - 2 * g), frames: w.clip, at, who: w.who || null, nf: w.nframes, own: true, rate: w.slow && t > w.slow.from ? w.slow.rate : 1 }; }
   if (s.scene === 'clip' || s.scene === 'finale' || s.pip === false) return null;
-  const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.speech[1] + 0.4);
+  const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.until);
   return v ? { big: 0, frames: v.frames, at: v.at, who: v.who, nf: v.nframes } : null;
 }
 async function presenter(t, top) {
@@ -116,10 +124,13 @@ async function presenter(t, top) {
   // size: big (1) on a presenter shot, small (0) over a website shot; it moves over MOVE seconds after a cut
   const i = shots.indexOf(top), prev = i > 0 ? source(shots[i - 1], top.at - 0.001) : null, x = Math.min(1, Math.max(0, (t - top.at) / MOVE)), e = x * x * (3 - 2 * x);
   let k = src.big, op = 1;
-  if (prev && prev.big !== src.big && !src.own) k = prev.big + (src.big - prev.big) * e;
+  // where the window sits: a shot may place it (windowRect); otherwise big on a presenter's shot, small over a website shot
+  const rectOf = (sh, sr) => sh?.windowRect || (sr.big >= 1 ? BIG : SMALL);
+  const cr = src.own ? null : rectOf(top, src), pr = prev && !src.own ? rectOf(shots[i - 1], prev) : null;
   if (!prev && i > 0) op = e; // appears: fade in
-  if (!src.big) { const v = VOICES.find((y) => y.frames === src.frames && t >= y.speech[0] - 0.3); if (v) { const f = Math.min((t - (v.speech[0] - 0.3)) / 0.3, ((v.speech[1] + 0.4) - t) / 0.3, 1); if (prev?.frames !== src.frames) op = Math.min(op, f * f * (3 - 2 * f)); else op = Math.min(op, Math.min(1, ((v.speech[1] + 0.4) - t) / 0.3)); } }
-  const r = SMALL.map((a, j) => a + (BIG[j] - a) * k);
+  if (!src.big) { const v = VOICES.find((y) => y.frames === src.frames && t >= y.speech[0] - 0.3); if (v) { const f = Math.min((t - (v.speech[0] - 0.3)) / 0.3, (v.until - t) / 0.3, 1); const cont = prev && (prev.frames === src.frames || (prev.who?.[0] && prev.who[0] === src.who?.[0])); if (!cont) op = Math.min(op, f * f * (3 - 2 * f)); else op = Math.min(op, Math.min(1, (v.until - t) / 0.3)); } }
+  const r = src.own ? SMALL.map((a, j) => a + (BIG[j] - a) * k) : pr && pr.join() !== cr.join() ? pr.map((a, j) => a + (cr[j] - a) * e) : cr;
+  k = (r[2] - SMALL[2]) / (BIG[2] - SMALL[2]); // the tag scales with the window
   pip.hidden = false; pip.style.opacity = op; pip.style.transform = `translate(${r[0]}px, ${r[1]}px)`; pip.style.width = `${r[2]}px`; pip.style.height = `${r[3]}px`;
   const fs = 28 + 20 * k; pipWho.style.fontSize = `${fs}px`; pipRole.style.fontSize = `${19 + 9 * k}px`; pipTag.style.padding = `${8 + 8 * k}px ${14 + 14 * k}px ${9 + 9 * k}px`;
   pipWho.textContent = src.who?.[0] || ''; pipRole.textContent = src.who?.[1] || ''; pipTag.hidden = !src.who;
@@ -128,7 +139,7 @@ async function presenter(t, top) {
     if (!v) { v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = url; v.className = 'pip-video'; pip.insertBefore(v, pipTag); pipVids.set(url, v); v.load(); }
     for (const [u, o] of pipVids) if (o !== v) { o.hidden = true; if (!o.paused) o.pause(); }
     v.hidden = false; pipImg.hidden = true;
-    const want = Math.min(Math.max(0, t - src.at), (v.duration || 1e9) - 0.04);
+    const want = Math.min(Math.max(0, t - src.at), (v.duration || 1e9) - 0.04); if (v.playbackRate !== (src.rate || 1)) v.playbackRate = src.rate || 1;
     if (v.readyState >= 1 && Math.abs(v.currentTime - want) > (PLAYING ? 0.2 : 0.03)) v.currentTime = want;
     if (PLAYING && v.paused && t - src.at < (v.duration || 1e9)) v.play().catch(() => {}); if (!PLAYING && !v.paused) v.pause();
     return;
@@ -151,9 +162,12 @@ window.render = async (t) => {
   for (const id of keep) {
     const s = shots.find((x) => x.id === id); let o; try { o = await wake(s, shots.indexOf(s) + 1); } catch (e) { console.warn('scene', s.id, e); continue; }
     o.root.style.visibility = ''; enter(s, o.root, t);
+    // the outgoing shot of a glide fades out as the next one comes in
+    const nx = shots[shots.indexOf(s) + 1]; if (nx && keep.has(nx.id) && nx.in?.kind === 'glide' && t >= nx.at) { const k = Math.min(1, (t - nx.at) / nx.in.d); o.root.style.opacity = 1 - k * k * (3 - 2 * k); }
     draw.push(Promise.resolve().then(() => o.inst.render(t - s.at, s.dur)).catch((e) => console.warn('scene', s.id, e))); // scenes clamp t
   }
   await Promise.all(draw);
+  const top = cur[cur.length - 1]; bdCanvas.style.visibility = top && BD_OFF.has(top.id) && !(top.in?.d && t < top.at + top.in.d) ? 'hidden' : ''; drawBackdrop(t);
   overlays(t, cur[cur.length - 1]); await presenter(t, cur[cur.length - 1]).catch((e) => console.warn('presenter', e));
   await document.fonts.ready;
   return true;

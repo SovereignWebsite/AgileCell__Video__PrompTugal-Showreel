@@ -2,7 +2,7 @@
 // the top to the highlighted part, a green marker box drawn on around it, a source chip and (if params.caption) a caption.
 // Highlight boxes come from the capture records or from ../media/capture/boxes.json (measured live, Playwright 1920x1080).
 // Written for the PrompTugal.news showreel; original code (Apache-2.0).
-import { backdrop, browserCard, chip, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
+import { browserCard, chip, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
 export const meta = { id: 'page', title: 'Live page with highlight' };
 
 // per highlight: where the words live (live URLs), and the chip (real hrefs read from the live HTML)
@@ -23,8 +23,19 @@ export async function create(ctx) {
   const rec = src === p.shot ? await json('../' + p.record) : await json('../media/capture/' + src.split('/').pop().replace('.full.png', '.json'));
   const im = await img('../' + src);
   const pageH = im.naturalHeight, box = hl.box;
-  root.style.background = '#f6f3ec';
-  backdrop(root, seed, 1560, 140);
+  if (p.side === 'right') { // the site on the right of the film, the presenter window on the left (drawn by reel.js): calm scroll and push, no marker
+    const RW = 944, RH = 684, RX = 880, RY = 110, R = browserCard(root, { x: RX, y: RY, w: RW, h: RH, url: rec.url, pageSrc: im.src, pageH });
+    const s0 = RW / 1290, s1 = s0 * 1.08, y0 = RH / 2 / s0, y1 = y0 + Math.min(560, p.scroll ?? 560);
+    return {
+      render(t, d) {
+        t = clamp(t, 0, d);
+        const k = smooth(t / d), kk = k * (2 - k) * 0.5 + k * 0.5; // a long gentle ease
+        R.cam(960, y0 + (y1 - y0) * kk, s0 + (s1 - s0) * kk);
+        const s = smooth(t / 1.6); R.tilt(-(7 - 4.5 * s), 2.6 - 1.6 * s, 0, 92);
+      },
+      dispose() {},
+    };
+  }
   const CW = p.highlight === 'no-warning' ? 1190 : 1180, CH = 660, CY = 120, CX = 96;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url || hl.url, pageSrc: im.src, pageH });
   // marker, inside the page layer so it moves with the page
@@ -64,17 +75,17 @@ export async function create(ctx) {
       C.cam(cx, cy, sc);
       const s = smooth(t / 1.4), e = outExpo(t / 0.5);
       C.tilt(9 - 6.2 * s, 4 - 2.7 * s, 0, 8);
-      C.card.style.opacity = clamp(t / 0.12 + 0.3);
+      C.card.style.opacity = 1;
       // marker draws on
       const m = smooth((t - mStart) / 0.55);
       for (const q of [path, halo]) { q.setAttribute('stroke-dasharray', '1000'); q.setAttribute('stroke-dashoffset', (1000 * (1 - m)).toFixed(1)); }
       fill.setAttribute('opacity', smooth((t - mStart - 0.35) / 0.3));
       // chip pops with a little overshoot
-      const cp = outBack((t - chipAt) / 0.4, 1.7), cy0 = CY + 46 + CH - 120;
-      ch.style.opacity = clamp((t - chipAt) / 0.08);
+      const cp = outExpo((t - chipAt) / 0.6), cy0 = CY + 46 + CH - 120;
+      ch.style.opacity = smooth((t - chipAt) / 0.3);
       ch.style.left = (1824 - ch.offsetWidth) + 'px'; ch.style.top = '400px';
-      ch.style.transform = `translateZ(40px) scale(${(0.6 + 0.4 * cp).toFixed(3)}) translateY(${((1 - cp) * 24).toFixed(1)}px) rotate(-1.5deg)`;
-      if (cap) { const a = outExpo((t - capAt) / 0.7); cap.style.opacity = clamp(a * 1.5); cap.style.transform = `translateZ(20px) translateX(${((1 - a) * 50).toFixed(1)}px)`; }
+      ch.style.transform = `translateZ(40px) scale(${(0.85 + 0.15 * cp).toFixed(3)}) translateY(${((1 - cp) * 18).toFixed(1)}px) rotate(-1.5deg)`;
+      if (cap) { const a = outExpo((t - capAt) / 0.7); cap.style.opacity = smooth((t - capAt) / 0.5); cap.style.transform = `translateZ(20px) translateX(${((1 - a) * 50).toFixed(1)}px)`; }
       void e; void cy0;
     },
     dispose() {},

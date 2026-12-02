@@ -2,7 +2,7 @@
 // 2x PNGs in media/capture/viz-<name>.png, cropped to the figure's own box, never redrawn), cut on the beats: first on smaller cards
 // left of the presenter window, then full-size on every beat, then a wall that assembles column by column while the camera pulls
 // back, and the tagline on the downbeat at 8.644 s local (22.16 film). Flashes: soft, downbeats only. Deterministic in t.
-import { clamp, smooth, outExpo, outCubic, lerp } from '../lib/kit.js';
+import { clamp, smooth, outCubic, inOutCubic, lerp } from '../lib/kit.js';
 export const meta = { id: 'showcase', title: 'Showcase: the data visualisations, then the wall' };
 const CAP = '../media/capture/';
 export async function create({ canvas, params, shot, beats, img, json, W, H }) {
@@ -40,65 +40,54 @@ export async function create({ canvas, params, shot, beats, img, json, W, H }) {
     chip(V[id].host, 16, h - 62, w > 1000 ? 24 : 20); g.restore();
   };
   const bg = (t) => {
-    g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, W, H); const r = g.createRadialGradient(W * .72, H * .15, 0, W * .5, H * .5, 1300);
-    r.addColorStop(0, '#fbe6bb'); r.addColorStop(.5, '#f6f3ec'); r.addColorStop(1, '#ece7da'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+    g.clearRect(0, 0, W, H); // transparent: the constant backdrop shows through
+  };
+  // a card that arrives with a slide and a dissolve and leaves the same way, overlapping its neighbours; no pops, no flashes
+  const FADE = 0.5, life = (t, a, b) => smooth((t - a) / FADE) * (1 - smooth((t - (b - FADE)) / FADE));
+  const show = (c, t, dir) => {
+    const al = life(t, c.a, c.b); if (al <= 0.002) return; const k = clamp((t - c.a) / (c.b - c.a));
+    const dx = (1 - outCubic((t - c.a) / 0.7)) * 150 * dir - smooth((t - (c.b - FADE)) / FADE) * 60 * dir;
+    card(c.id, c.x + dx, c.y, c.w, c.h, k, dir, al, 1);
   };
   if (quay) { // s19: calm visuals at the side while the four walk on the quay in the presenter window; dim as the window grows
-    const grow = params.window?.grow || [72.75, 73.45], g0 = grow[0] - shot.at, g1 = grow[1] - shot.at, STEP = 1.079;
-    const main = ids.slice(0, 4), side = ids.slice(2, 6);
+    const grow = params.window?.grow || [72.75, 73.45], g0 = grow[0] - shot.at, g1 = grow[1] - shot.at;
+    const main = [[ids[0], -0.6, 2.3], [ids[1], 1.8, 3.8], [ids[2], 3.3, 5.2]].map(([id, a, b]) => ({ id, a, b, x: 96, y: 150, w: 1120, h: 630 }));
+    const side = [[ids[3], -0.6, 3.0], [ids[4], 2.5, 5.2]].map(([id, a, b]) => ({ id, a, b, x: 1330, y: 130, w: 470, h: 264 }));
     return {
       render(t) {
-        t = clamp(t, 0, shot.dur); bg(t);
-        const i = Math.min(main.length - 1, Math.floor(t / STEP)), k = (t - i * STEP) / STEP, sl = i ? outExpo((t - i * STEP) / 0.35) : 1, dir = i % 2 ? -1 : 1;
-        // upper right: a small card that changes half a step after the main one (the presenter window's corner stays clear)
-        const j = Math.min(side.length - 1, Math.floor((t + STEP / 2) / STEP)), kj = ((t + STEP / 2) - j * STEP) / STEP;
-        card(side[j], 1330, 130, 470, 264, clamp(kj), -dir, 0.95, 1);
-        if (i) card(main[i - 1], 96, 150, 1120, 630, 1, -dir, 1 - 0.5 * sl, 1 - 0.03 * sl);
-        card(main[i], 96 + dir * (1 - sl) * 400, 150, 1120, 630, clamp(k), dir, clamp(sl * 3 + 0.0001, 0, 1), 1 + 0.01 * Math.max(0, 1 - (t % 0.5395) / 0.2));
-        const d = smooth((t - g0) / (g1 - g0)); // attention moves to the four
-        if (d > 0) { g.fillStyle = `rgba(30,24,16,${(0.6 * d).toFixed(3)})`; g.fillRect(0, 0, W, H); }
+        t = clamp(t, 0, shot.dur); g.clearRect(0, 0, W, H);
+        side.forEach((c, i) => show(c, t, -1)); main.forEach((c, i) => show(c, t, 1));
+        const d = smooth((t - g0) / (g1 - g0)); // attention moves to the four: the visuals soften and dim
+        if (d > 0) { g.fillStyle = `rgba(30,24,16,${(0.45 * d).toFixed(3)})`; g.fillRect(0, 0, W, H); }
       },
       dispose() {},
     };
   }
-  // the sequence of cards: [id, from, to, x, y, w, h]
-  const seq = [];
-  A.forEach((id, i) => seq.push({ id, a: i * 1.079, b: (i + 1) * 1.079, x: 96, y: 150, w: 1160, h: 652 }));
-  B.forEach((id, i) => seq.push({ id, a: 3.238 + i * 0.539, b: 3.238 + (i + 1) * 0.539, x: 285, y: 122, w: 1350, h: 759 }));
-  const TW = 400, TH = 225, GP = 24, X0 = (W - 4 * TW - 3 * GP) / 2, Y0 = 156;
-  const tiles = WALL.map((id, i) => ({ id, c: i % 4, r: Math.floor(i / 4), at: 6.484 + (i % 4) * 0.539 + Math.floor(i / 4) * 0.06 }));
+  const TW = 400, TH = 225, GP = 24, X0 = (W - 4 * TW - 3 * GP) / 2, Y0 = 156, WS = 6.2;
+  const A_ = { x: 96, y: 150, w: 1160, h: 652 }, B_ = { x: 285, y: 122, w: 1350, h: 759 };
+  const seq = [[ids[0], -0.6, 2.3, A_], [ids[1], 1.8, 4.1, A_], [ids[2], 3.6, 5.4, B_], [ids[3], 4.9, 6.7, B_]].map(([id, a, b, r]) => ({ id, a, b, ...r }));
+  const tiles = WALL.map((id, i) => ({ id, c: i % 4, r: Math.floor(i / 4), at: WS + 0.2 + (i % 4) * 0.55 + Math.floor(i / 4) * 0.08 }));
   return {
     render(t) {
-      t = clamp(t, 0, shot.dur); bg(t);
-      if (t < 6.484) {
-        // the card playing, with the previous card still under it while the new one slides in
-        let ci = seq.findIndex((s) => t >= s.a && t < s.b); if (ci < 0) ci = t < 0 ? 0 : seq.length - 1;
-        const s = seq[ci], p = ci > 0 ? seq[ci - 1] : null, dir = ci % 2 ? -1 : 1, sl = ci > 0 ? outExpo((t - s.a) / 0.3) : 1;
-        if (p && sl < 1) card(p.id, p.x, p.y, p.w, p.h, 1, -dir, 1 - 0.4 * sl, 1 - 0.03 * sl);
-        const bs = bt.filter((b) => b <= t).pop() ?? 0, punch = 1 + 0.012 * Math.max(0, 1 - (t - bs) / 0.2);
-        card(s.id, s.x + dir * (1 - sl) * 420, s.y, s.w, s.h, clamp((t - s.a) / (s.b - s.a)), dir, clamp(sl * 3 + 0.0001, 0, 1), punch);
-      } else {
-        const cam = clamp((t - 6.484) / (TAG - 6.484)), e = outCubic(cam), sc = lerp(2.15, 1, e), fx = lerp(X0 + TW / 2, 960, e), fy = lerp(Y0 + TH / 2 + 60, 516, e);
+      t = clamp(t, 0, shot.dur); g.clearRect(0, 0, W, H);
+      seq.forEach((c, i) => show(c, t, i % 2 ? -1 : 1));
+      if (t > WS) {
+        const e = inOutCubic((t - WS) / (TAG - WS)), sc = lerp(2.15, 1, e), fx = lerp(X0 + TW / 2, 960, e), fy = lerp(Y0 + TH / 2 + 60, 516, e);
         const dr = 1 - 0.015 * smooth((t - TAG) / 2.1);
         g.save(); g.translate(960, 540); g.scale(sc * dr, sc * dr); g.translate(-fx, -fy);
         for (const n of tiles) {
-          const k = (t - n.at) / 0.5; if (k <= 0) continue; const a = outExpo(k), x = X0 + n.c * (TW + GP), y = Y0 + n.r * (TH + GP) + (1 - a) * 140, s = lerp(0.82, 1, a);
-          card(n.id, x, y, TW, TH, 0.45, 1, clamp(k * 4), s);
+          const k = (t - n.at) / 0.9; if (k <= 0) continue; const a = outCubic(k), x = X0 + n.c * (TW + GP), y = Y0 + n.r * (TH + GP) + (1 - a) * 70;
+          card(n.id, x, y, TW, TH, 0.45, 1, smooth(k * 1.4), lerp(0.94, 1, a));
         }
         g.restore();
       }
-      // soft sun flash on downbeats only (at most one every 2.16 s)
-      let f = 0; for (const d of down) { const a = t - d; if (d > 0.05 && a >= 0 && a < 0.16) f = Math.max(f, 1 - a / 0.16); }
-      if (f > 0) { g.fillStyle = `rgba(251,227,168,${(f * 0.2).toFixed(3)})`; g.fillRect(0, 0, W, H); }
-      // the tagline on the downbeat
-      const tk = (t - TAG) / 0.5;
+      // the tagline settles on the downbeat
+      const tk = clamp((t - TAG) / 0.8);
       if (tk > 0) {
-        g.fillStyle = `rgba(246,243,236,${(smooth(tk) * 0.32).toFixed(3)})`; g.fillRect(0, 0, W, H);
-        const a = clamp(tk * 5), ea = outExpo(tk * 1.4), half = 960 * ea;
-        g.save(); g.beginPath(); g.rect(960 - half, 425, half * 2, 190); g.clip(); g.globalAlpha = a;
-        shadow(true); g.fillStyle = 'rgba(255,253,248,.96)'; g.fillRect(0, 425, W, 190); shadow(false); g.fillStyle = '#006600'; g.fillRect(0, 425, W, 6);
+        const e = outCubic(tk), a = smooth(tk * 1.4);
+        g.save(); g.globalAlpha = a; shadow(true); g.fillStyle = 'rgba(255,253,248,.96)'; g.fillRect(0, 425, W, 190); shadow(false); g.fillStyle = '#006600'; g.fillRect(0, 425, W, 6);
         g.font = '500 84px Newsreader,Georgia,serif'; g.textBaseline = 'alphabetic'; const dot = '  ·  ', ws = tagline.map((s) => g.measureText(s).width), wd = g.measureText(dot).width, tw = ws.reduce((x, y) => x + y, 0) + wd * (tagline.length - 1);
-        g.translate(960, 535 + (1 - outExpo(tk)) * 40); const sc = lerp(1.15, 1, outExpo(tk)); g.scale(sc, sc); let x = -tw / 2;
+        g.translate(960, 535 + (1 - e) * 24); let x = -tw / 2;
         tagline.forEach((s, i) => { if (i) { g.fillStyle = '#006600'; g.fillText(dot, x, 30); x += wd; } g.fillStyle = '#121317'; g.fillText(s, x, 30); x += ws[i]; });
         g.restore();
       }

@@ -1,6 +1,6 @@
 {
  "id": "promptugal-showreel",
- "version": "v0.3",
+ "version": "v0.4",
  "title": "PrompTugal.news showreel",
  "fps": 30,
  "size": [
@@ -334,7 +334,8 @@
     "side": "right",
     "shot": "media/capture/now.full.png",
     "record": "media/capture/now.json",
-    "highlight": "heading"
+    "highlight": "heading",
+    "scroll": 250
    },
    "in": {
     "kind": "glide",

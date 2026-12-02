@@ -23,6 +23,19 @@ export async function create(ctx) {
   const rec = src === p.shot ? await json('../' + p.record) : await json('../media/capture/' + src.split('/').pop().replace('.full.png', '.json'));
   const im = await img('../' + src);
   const pageH = im.naturalHeight, box = hl.box;
+  if (p.side === 'right') { // the site on the right of the film, the presenter window on the left (drawn by reel.js): calm scroll and push, no marker
+    const RW = 944, RH = 684, RX = 880, RY = 110, R = browserCard(root, { x: RX, y: RY, w: RW, h: RH, url: rec.url, pageSrc: im.src, pageH });
+    const s0 = RW / 1290, s1 = s0 * 1.08, y0 = RH / 2 / s0, y1 = y0 + Math.min(560, p.scroll ?? 560);
+    return {
+      render(t, d) {
+        t = clamp(t, 0, d);
+        const k = smooth(t / d), kk = k * (2 - k) * 0.5 + k * 0.5; // a long gentle ease
+        R.cam(960, y0 + (y1 - y0) * kk, s0 + (s1 - s0) * kk);
+        const s = smooth(t / 1.6); R.tilt(-(7 - 4.5 * s), 2.6 - 1.6 * s, 0, 92);
+      },
+      dispose() {},
+    };
+  }
   const CW = p.highlight === 'no-warning' ? 1190 : 1180, CH = 660, CY = 120, CX = 96;
   const C = browserCard(root, { x: CX, y: CY, w: CW, h: CH, url: rec.url || hl.url, pageSrc: im.src, pageH });
   // marker, inside the page layer so it moves with the page

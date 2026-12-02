@@ -2,14 +2,10 @@
 // a fact sentence, a line drawn from its figure to the source it cites, then the date it was read, stamped.
 // Every word is from the live article (https://promptugal.news/articles/cost-holds-back-portuguese-firms-from-ai.html).
 // Original code for the PrompTugal.news showreel (Apache-2.0).
-import { backdrop, localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
+import { localBeats, nextBeat, clamp, smooth, outExpo, outBack, inOutCubic, el } from '../lib/screens.js';
 export const meta = { id: 'fact-chain', title: 'Fact, source, date' };
 export async function create(ctx) {
   const { root, shot, seed } = ctx;
-  root.style.background = '#f6f3ec';
-  backdrop(root, seed, 1560, 60);
-  // ledger rules, like the page's own hairlines
-  el(root, 'div', { position: 'absolute', inset: '0', background: 'repeating-linear-gradient(180deg, rgba(18,19,23,0) 0 71px, rgba(18,19,23,.05) 71px 72px)' });
   // top: where the sentence is from (the article's own address)
   const from = el(root, 'div', { position: 'absolute', left: '128px', top: '110px', font: '400 22px/1 var(--mono)', color: '#666860', opacity: '0', display: 'flex', alignItems: 'center', gap: '12px' });
   el(from, 'span', { width: '10px', height: '10px', borderRadius: '50%', background: '#006600' });
@@ -49,8 +45,8 @@ export async function create(ctx) {
         hl.style.left = geo.x + 'px'; hl.style.top = geo.y + geo.h - 14 + 'px'; hl.style.width = geo.w + 'px';
       }
       const a = outExpo((t - T.fact) / 0.7);
-      fact.style.opacity = clamp(a * 2); fact.style.transform = `translateY(${((1 - a) * 36).toFixed(1)}px)`;
-      from.style.opacity = clamp((t - T.from - 0.1) / 0.4);
+      const a2 = smooth(t / 0.9); fact.style.opacity = 1; fact.style.transform = `translateY(${((1 - a2) * 16).toFixed(1)}px)`;
+      from.style.opacity = 1;
       hl.style.transform = `scaleX(${smooth((t - T.mark) / 0.4)})`;
       // curve from under the figure down and across to the card's left edge
       const sx = geo.ex, sy = geo.ey, ex = 1026, ey = 680;
@@ -58,10 +54,10 @@ export async function create(ctx) {
       const l = smooth((t - T.line) / 1.0); line.setAttribute('stroke-dasharray', '1000'); line.setAttribute('stroke-dashoffset', (1000 * (1 - l)).toFixed(1));
       d0.setAttribute('cx', sx); d0.setAttribute('cy', sy); d0.setAttribute('opacity', clamp((t - T.line) / 0.1));
       d1.setAttribute('cx', ex + 14); d1.setAttribute('cy', ey); d1.setAttribute('opacity', l > 0.98 ? 1 : 0);
-      const c = outBack((t - T.card) / 0.5, 1.2); sc.style.opacity = clamp((t - T.card) / 0.12);
-      sc.style.transform = `translateX(${((1 - c) * -70).toFixed(1)}px) scale(${(0.94 + 0.06 * c).toFixed(3)})`;
-      const k = (t - T.stamp) / 0.32, s = k < 0 ? 0 : 1 + 0.9 * Math.pow(1 - clamp(k), 3), sh = k > 0 && k < 0.5 ? Math.sin(k * 40) * (1 - k * 2) * 3 : 0;
-      st.style.opacity = k > 0 ? clamp(k * 5) : 0; st.style.transform = `rotate(${(-4 + sh).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+      const c = outExpo((t - T.card) / 0.6); sc.style.opacity = smooth((t - T.card) / 0.35);
+      sc.style.transform = `translateX(${((1 - c) * -70).toFixed(1)}px) scale(${(0.97 + 0.03 * c).toFixed(3)})`;
+      const k = (t - T.stamp) / 0.5, s = 1 + 0.18 * Math.pow(1 - smooth(k), 2), sh = 0;
+      st.style.opacity = smooth(k * 1.6); st.style.transform = `rotate(${(-4 + sh).toFixed(2)}deg) scale(${s.toFixed(3)})`;
     },
     dispose() {},
   };
