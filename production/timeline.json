@@ -30,11 +30,11 @@
      -15
     ],
     [
-     16.9,
+     16.1,
      -15
     ],
     [
-     17.8,
+     16.9,
      -2
     ],
     [
@@ -46,11 +46,11 @@
      -15
     ],
     [
-     37.3,
+     37.9,
      -15
     ],
     [
-     37.5,
+     38.2,
      -3
     ],
     [
@@ -62,11 +62,11 @@
      -15
     ],
     [
-     52.6,
+     53.3,
      -15
     ],
     [
-     52.8,
+     53.6,
      -3
     ],
     [
@@ -78,19 +78,23 @@
      -15
     ],
     [
-     70.0,
+     68.8,
      -15
     ],
     [
-     70.3,
+     69.1,
+     -8
+    ],
+    [
+     69.9,
      -11
     ],
     [
-     74.6,
+     74.9,
      -11
     ],
     [
-     74.8,
+     75.1,
      0
     ],
     [
@@ -102,11 +106,11 @@
      -15
     ],
     [
-     84.2,
+     84.8,
      -15
     ],
     [
-     84.6,
+     85.1,
      0
     ],
     [
@@ -119,100 +123,103 @@
   },
   "voices": [
    {
-    "file": "media/clips/reel-farmer.wav",
+    "file": "media/clips/line-a1-farmer.wav",
     "at": 7.2,
-    "clip": [
-     0,
-     9.82
-    ],
-    "gain": 6
+    "gain": 6,
+    "line": "A"
    },
    {
-    "file": "media/clips/reel-farmwoman.wav",
-    "at": 24.5,
-    "clip": [
-     0,
-     12.96
-    ],
-    "gain": 6
+    "file": "media/clips/line-b-farmwoman.wav",
+    "at": 24.4,
+    "gain": 6,
+    "line": "B"
    },
    {
-    "file": "media/clips/reel-fisherman.wav",
+    "file": "media/clips/line-c-farmwoman.wav",
+    "at": 32.96,
+    "gain": 6,
+    "line": "C"
+   },
+   {
+    "file": "media/clips/line-d-fisherman.wav",
     "at": 39.6,
-    "clip": [
-     0,
-     12.96
-    ],
-    "gain": 6
+    "gain": 6,
+    "line": "D"
    },
    {
-    "file": "media/clips/reel-harvester.wav",
+    "file": "media/clips/line-e-fisherman.wav",
+    "at": 48.3,
+    "gain": 6,
+    "line": "E"
+   },
+   {
+    "file": "media/clips/line-f-harvester.wav",
     "at": 54.7,
-    "clip": [
-     0,
-     15.3
-    ],
-    "gain": 6
+    "gain": 6,
+    "line": "F"
    },
    {
-    "file": "media/clips/reel-farmer.wav",
-    "at": 70.4,
-    "clip": [
-     9.82,
-     11.82
-    ],
-    "gain": 6
+    "file": "media/clips/line-g-harvester.wav",
+    "at": 61.8,
+    "gain": 6,
+    "line": "G"
    },
    {
-    "file": "media/clips/reel-harvester.wav",
+    "file": "media/clips/line-h1-farmer.wav",
+    "at": 70.0,
+    "gain": 6,
+    "line": "H1"
+   },
+   {
+    "file": "media/clips/line-h2-harvester.wav",
     "at": 72.6,
-    "clip": [
-     15.3,
-     17.3
-    ],
-    "gain": 6
+    "gain": 6,
+    "line": "H2"
    },
    {
-    "file": "media/clips/reel-harvester.wav",
+    "file": "media/clips/line-i-harvester.wav",
     "at": 78.45,
-    "clip": [
-     17.3,
-     23.0
-    ],
-    "gain": 6
+    "gain": 6,
+    "line": "I"
+   },
+   {
+    "file": "media/clips/line-j-harvester.wav",
+    "at": 82.62,
+    "gain": 6,
+    "line": "J"
    }
   ],
   "loudness": "Voices measured at about -22 LUFS integrated (true peak -5 to -7 dBTP); +6 dB each, limiter at -0.4 dBFS; target about -14 LUFS for the web."
  },
  "subtitles": [
   {
-   "t0": 7.2,
-   "t1": 12.4,
+   "t0": 7.7,
+   "t1": 12.58,
    "en": "Good morning. This is PrompTugal.news: Portugal, town by town."
   },
   {
-   "t0": 12.4,
-   "t1": 17.0,
+   "t0": 12.8,
+   "t1": 16.16,
    "en": "News from our land, with the sources in plain sight."
   },
   {
-   "t0": 24.5,
-   "t1": 27.14,
+   "t0": 24.4,
+   "t1": 26.6,
    "en": "The weather? On our weather site:"
   },
   {
-   "t0": 27.14,
-   "t1": 32.9,
+   "t0": 26.9,
+   "t1": 32.38,
    "en": "IPMA warnings, fire risk, sea and UV, for seventeen places in the Algarve."
   },
   {
-   "t0": 32.9,
-   "t1": 35.22,
+   "t0": 33.25,
+   "t1": 35.25,
    "en": "Every value comes with its source and the time."
   },
   {
-   "t0": 35.22,
-   "t1": 37.3,
+   "t0": 35.67,
+   "t1": 37.93,
    "en": "And no warning does not mean no risk."
   },
   {
@@ -222,52 +229,52 @@
   },
   {
    "t0": 43.6,
-   "t1": 48.6,
+   "t1": 48.56,
    "en": "Every fact has its source: a public page and the date we read it."
   },
   {
-   "t0": 48.6,
-   "t1": 52.56,
+   "t0": 49.05,
+   "t1": 53.27,
    "en": "Articles carry the mark ‘agent-written · signed’."
   },
   {
    "t0": 54.7,
-   "t1": 57.4,
+   "t1": 55.92,
    "en": "Want to know more? Ask us."
   },
   {
-   "t0": 57.4,
-   "t1": 62.0,
+   "t0": 56.25,
+   "t1": 61.68,
    "en": "For example: Portuguese startups raising money."
   },
   {
-   "t0": 62.0,
-   "t1": 65.2,
+   "t0": 61.8,
+   "t1": 64.8,
    "en": "And every day, the daily brief:"
   },
   {
-   "t0": 65.2,
-   "t1": 70.0,
+   "t0": 64.8,
+   "t1": 68.8,
    "en": "the one story to read, the others worth a minute, and what is on next."
   },
   {
-   "t0": 70.4,
-   "t1": 72.4,
+   "t0": 70.31,
+   "t1": 72.26,
    "en": "Portugal, town by town."
   },
   {
-   "t0": 72.6,
-   "t1": 74.6,
+   "t0": 73.12,
+   "t1": 74.93,
    "en": "PrompTugal.news."
   },
   {
-   "t0": 78.45,
-   "t1": 82.15,
+   "t0": 78.85,
+   "t1": 82.42,
    "en": "The presenters and their voices were made by AI."
   },
   {
-   "t0": 82.45,
-   "t1": 84.2,
+   "t0": 82.62,
+   "t1": 84.82,
    "en": "Come and see your own place."
   }
  ],
@@ -286,7 +293,7 @@
    "dur": 6.475,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/reel-farmer",
+    "clip": "media/clips/line-a1-farmer",
     "fps": 24,
     "clipAt": 7.2,
     "who": "O agricultor",
@@ -326,9 +333,9 @@
    "dur": 4.316,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/reel-farmwoman",
+    "clip": "media/clips/line-b-farmwoman",
     "fps": 24,
-    "clipAt": 24.5,
+    "clipAt": 24.4,
     "who": "A lavradora",
     "role": "the farm woman",
     "place": "Barrocal farmhouse",
@@ -364,9 +371,9 @@
    "dur": 2.162,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/reel-farmwoman",
+    "clip": "media/clips/line-c-farmwoman",
     "fps": 24,
-    "clipAt": 24.5,
+    "clipAt": 32.96,
     "push": 0.03
    }
   },
@@ -389,7 +396,7 @@
    "dur": 4.311,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/reel-fisherman",
+    "clip": "media/clips/line-d-fisherman",
     "fps": 24,
     "clipAt": 39.6,
     "who": "O pescador",
@@ -441,7 +448,7 @@
    "dur": 2.156,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/reel-harvester",
+    "clip": "media/clips/line-f-harvester",
     "fps": 24,
     "clipAt": 54.7,
     "who": "A mariscadora",
@@ -468,9 +475,9 @@
    "dur": 2.157,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/reel-harvester",
+    "clip": "media/clips/line-g-harvester",
     "fps": 24,
-    "clipAt": 54.7,
+    "clipAt": 61.8,
     "push": 0.03
    }
   },
@@ -494,41 +501,56 @@
    "dur": 8.627,
    "scene": "finale",
    "params": {
-    "clips": {
-     "farmer": "media/clips/reel-farmer",
-     "farmwoman": "media/clips/reel-farmwoman",
-     "fisherman": "media/clips/reel-fisherman",
-     "harvester": "media/clips/reel-harvester",
-     "accordion": "media/clips/reel-accordion",
-     "dancer": "media/clips/reel-dancer",
-     "couple": "media/clips/reel-couple"
-    },
-    "farmerLine": [
-     70.4,
-     9.82
+    "speakers": [
+     {
+      "clip": "media/clips/line-h1-farmer",
+      "at": 70.0
+     },
+     {
+      "clip": "media/clips/line-h2-harvester",
+      "at": 72.6
+     }
     ],
-    "harvesterLine": [
-     72.6,
-     15.3
-    ]
+    "four": {
+     "farmer": "media/clips/line-a1-farmer",
+     "farmwoman": "media/clips/line-b-farmwoman",
+     "fisherman": "media/clips/line-d-fisherman",
+     "harvester": "media/clips/line-g-harvester"
+    },
+    "wordmarkAt": 76.12
    },
-   "notes": "Biggest swell. Farmer: Portugal, vila a vila. Harvester: PrompTugal ponto news. Then the four, the accordion and the dancers, a cut on every beat."
+   "notes": "Biggest swell. Farmer: Portugal, vila a vila (70.0). Harvester: PrompTugal ponto news (72.6). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 76.12. No cutaways (Dinis)."
   },
   {
-   "id": "s19-harvester-close",
+   "id": "s19a-harvester-i",
    "at": 78.273,
-   "dur": 6.474,
+   "dur": 4.317,
    "scene": "clip",
    "params": {
-    "clip": "media/clips/reel-harvester",
+    "clip": "media/clips/line-i-harvester",
     "fps": 24,
-    "clipAt": 61.15,
-    "push": 0.06,
+    "clipAt": 78.45,
+    "push": 0.05,
     "disclosure": [
-     78.45,
-     82.15
+     78.85,
+     82.42
     ]
-   }
+   },
+   "notes": "Line I, the AI line, also set on screen."
+  },
+  {
+   "id": "s19b-harvester-j",
+   "at": 82.59,
+   "dur": 2.157,
+   "scene": "clip",
+   "params": {
+    "clip": "media/clips/line-j-harvester",
+    "fps": 24,
+    "clipAt": 82.62,
+    "push": 0.06,
+    "origin": "50% 35%"
+   },
+   "notes": "Line J: Venha ver a sua terra."
   },
   {
    "id": "s20-endcard",
@@ -542,5 +564,6 @@
    "labelLight": true,
    "notes": "B section at 86.88 s lands the address."
   }
- ]
+ ],
+ "clips_from": "higgsfield-portfolio.b, vault 556k0zqh 2026/12/02/line-* (one clip per script line, at Dinis's word); reel-* and the cutaways superseded"
 }

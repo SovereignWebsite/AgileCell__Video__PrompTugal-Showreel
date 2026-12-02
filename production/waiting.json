@@ -8,13 +8,8 @@
   },
   {
    "id": "W2",
-   "what": "Line F: the Ask example is not on the live site",
-   "detail": "The checker found no 'Portuguese startups raising money' on promptugal.news. The live Ask page is 'Ask the newsroom', about Web Summit Lisbon 2026, with its own suggestions (for example 'What is happening today?'). The harvester's clip already says the example. Options: keep the line and show the Ask box only, without typing the example; cut the example from the clip (the line becomes 'Want to know more? Ask us.'); or ask higgsfield-portfolio.b for a new paid clip."
-  },
-  {
-   "id": "W3",
-   "what": "Line G: the daily brief wording is not on the live site",
-   "detail": "No live page says 'Today's brief: the one story to read, the others worth a minute, and what is on next.' The site has a newsletter with morning and evening editions. Options: keep the spoken line over the newsletter page without on-screen wording; trim the line to 'And every day, the daily brief'; or a new paid clip."
+   "what": "Lines F and G: the site fixes",
+   "detail": "Dinis: the site is being fixed (the Ask page still talks about Web Summit; no page has the daily brief wording). The lines stay as scripted; the Ask and newsletter pages are re-captured and re-checked once the fixes are live, before release."
   },
   {
    "id": "W4",
