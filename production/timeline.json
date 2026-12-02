@@ -7,15 +7,14 @@
   1920,
   1080
  ],
- "duration": 90.0,
+ "duration": 81.37,
  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
  "script": "Site__Agent__Maestro site/factory/dinis-cruz/account-b/briefs/2026-12-02-promptugal-showreel-script.md (c43a7f7)",
  "cut_rule": "Every cut on a downbeat of Branco de Alentejo (music/branco-beats.json). The presenters' own clips carry the voices; they play as voice-over across the screen montages.",
  "music_beats": "music/branco-beats.json",
  "audio": {
   "music": {
-   "file": "media/music/branco.mp3",
-   "offset": 0,
+   "file": "media/music/branco.m4a",
    "level": [
     [
      0,
@@ -66,60 +65,63 @@
      -15
     ],
     [
-     53.6,
-     -3
-    ],
-    [
-     54.5,
-     -3
-    ],
-    [
-     54.65,
+     53.85,
      -15
     ],
     [
-     68.8,
+     61.7,
      -15
     ],
     [
-     69.1,
-     -8
+     61.9,
+     -10
     ],
     [
-     69.9,
-     -11
+     64.4,
+     -10
     ],
     [
-     74.9,
-     -11
+     64.6,
+     -1
     ],
     [
-     75.1,
+     69.5,
+     -1
+    ],
+    [
+     69.75,
+     -15
+    ],
+    [
+     76.0,
+     -15
+    ],
+    [
+     76.3,
      0
     ],
     [
-     78.2,
-     0
-    ],
-    [
-     78.4,
-     -15
-    ],
-    [
-     84.8,
-     -15
-    ],
-    [
-     85.1,
-     0
-    ],
-    [
-     90,
+     81.4,
      0
     ]
    ],
-   "fade_out": 2.5,
-   "note": "WAITING ON DINIS: one Suno download credit for the file. The level is in dB; the duck is -15 dB under speech."
+   "source": "Branco de Alentejo (Suno d517449d), the file Dinis shared in this session on 2 Dec 2026 (Opus in M4A, 191.2 s, -15.7 LUFS); not in git",
+   "segments": [
+    {
+     "from": 0,
+     "to": 76.17,
+     "at": 0,
+     "fade_out": 0.06
+    },
+    {
+     "from": 185.765,
+     "to": 191.2,
+     "at": 76.12,
+     "fade_in": 0.04,
+     "fade_out": 0.3
+    }
+   ],
+   "edit": "The track plays from its start to the downbeat at 76.12 s, then cuts to its own last bars from the downbeat at 185.765 s, so its final hit (190.04 s in the track) lands on the film's last downbeat (80.43 s) and the film ends on the ring-out. Both splice points are bar starts at the same tempo."
   },
   "voices": [
    {
@@ -154,37 +156,31 @@
    },
    {
     "file": "media/clips/line-f-harvester.wav",
-    "at": 54.7,
+    "at": 53.85,
     "gain": 6,
     "line": "F"
    },
    {
-    "file": "media/clips/line-g-harvester.wav",
-    "at": 61.8,
-    "gain": 6,
-    "line": "G"
-   },
-   {
     "file": "media/clips/line-h1-farmer.wav",
-    "at": 70.0,
+    "at": 61.75,
     "gain": 6,
     "line": "H1"
    },
    {
     "file": "media/clips/line-h2-harvester.wav",
-    "at": 72.6,
+    "at": 63.972,
     "gain": 6,
     "line": "H2"
    },
    {
     "file": "media/clips/line-i-harvester.wav",
-    "at": 78.45,
+    "at": 69.822,
     "gain": 6,
     "line": "I"
    },
    {
     "file": "media/clips/line-j-harvester.wav",
-    "at": 82.62,
+    "at": 73.992,
     "gain": 6,
     "line": "J"
    }
@@ -238,43 +234,33 @@
    "en": "Articles carry the mark ‘agent-written · signed’."
   },
   {
-   "t0": 54.7,
-   "t1": 55.92,
+   "t0": 53.85,
+   "t1": 55.07,
    "en": "Want to know more? Ask us."
   },
   {
-   "t0": 56.25,
-   "t1": 61.68,
+   "t0": 55.4,
+   "t1": 60.83,
    "en": "For example: Portuguese startups raising money."
   },
   {
-   "t0": 61.8,
-   "t1": 64.8,
-   "en": "And every day, the daily brief:"
-  },
-  {
-   "t0": 64.8,
-   "t1": 68.8,
-   "en": "the one story to read, the others worth a minute, and what is on next."
-  },
-  {
-   "t0": 70.31,
-   "t1": 72.26,
+   "t0": 62.06,
+   "t1": 64.01,
    "en": "Portugal, town by town."
   },
   {
-   "t0": 73.12,
-   "t1": 74.93,
+   "t0": 64.49,
+   "t1": 66.3,
    "en": "PrompTugal.news."
   },
   {
-   "t0": 78.85,
-   "t1": 82.42,
+   "t0": 70.22,
+   "t1": 73.79,
    "en": "The presenters and their voices were made by AI."
   },
   {
-   "t0": 82.62,
-   "t1": 84.82,
+   "t0": 73.99,
+   "t1": 76.19,
    "en": "Come and see your own place."
   }
  ],
@@ -450,7 +436,7 @@
    "params": {
     "clip": "media/clips/line-f-harvester",
     "fps": 24,
-    "clipAt": 54.7,
+    "clipAt": 53.85,
     "who": "A mariscadora",
     "role": "the shellfish harvester",
     "place": "Ria Formosa",
@@ -470,45 +456,19 @@
    "notes": "WAITING ON DINIS: the example question is not on the live site (checker F)."
   },
   {
-   "id": "s16-harvester",
-   "at": 61.016,
-   "dur": 2.157,
-   "scene": "clip",
-   "params": {
-    "clip": "media/clips/line-g-harvester",
-    "fps": 24,
-    "clipAt": 61.8,
-    "push": 0.03
-   }
-  },
-  {
-   "id": "s17-brief",
-   "at": 63.173,
-   "dur": 6.473,
-   "scene": "page",
-   "params": {
-    "shot": "media/capture/newsletter.full.png",
-    "record": "media/capture/newsletter.json",
-    "highlight": "heading",
-    "caption": "The daily newsletter"
-   },
-   "stamp": true,
-   "notes": "WAITING ON DINIS: line G's wording is not on the live site (checker G). The caption is the page's real heading, 'The daily newsletter'."
-  },
-  {
    "id": "s18-finale",
-   "at": 69.646,
+   "at": 61.018,
    "dur": 8.627,
    "scene": "finale",
    "params": {
     "speakers": [
      {
       "clip": "media/clips/line-h1-farmer",
-      "at": 70.0
+      "at": 61.75
      },
      {
       "clip": "media/clips/line-h2-harvester",
-      "at": 72.6
+      "at": 63.971999999999994
      }
     ],
     "four": {
@@ -517,36 +477,36 @@
      "fisherman": "media/clips/line-d-fisherman",
      "harvester": "media/clips/line-g-harvester"
     },
-    "wordmarkAt": 76.12
+    "wordmarkAt": 67.492
    },
-   "notes": "Biggest swell. Farmer: Portugal, vila a vila (70.0). Harvester: PrompTugal ponto news (72.6). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 76.12. No cutaways (Dinis)."
+   "notes": "The B section of the music (61.1 s) opens it. Farmer: Portugal, vila a vila (61.75). Harvester: PrompTugal ponto news (63.97). Then the four presenters cut on the beat, ending on a 2x2 with the wordmark at 67.49. No cutaways (Dinis)."
   },
   {
    "id": "s19a-harvester-i",
-   "at": 78.273,
+   "at": 69.645,
    "dur": 4.317,
    "scene": "clip",
    "params": {
     "clip": "media/clips/line-i-harvester",
     "fps": 24,
-    "clipAt": 78.45,
+    "clipAt": 69.822,
     "push": 0.05,
     "disclosure": [
-     78.85,
-     82.42
+     70.222,
+     73.792
     ]
    },
    "notes": "Line I, the AI line, also set on screen."
   },
   {
    "id": "s19b-harvester-j",
-   "at": 82.59,
+   "at": 73.962,
    "dur": 2.157,
    "scene": "clip",
    "params": {
     "clip": "media/clips/line-j-harvester",
     "fps": 24,
-    "clipAt": 82.62,
+    "clipAt": 73.992,
     "push": 0.06,
     "origin": "50% 35%"
    },
@@ -554,7 +514,7 @@
   },
   {
    "id": "s20-endcard",
-   "at": 84.747,
+   "at": 76.119,
    "dur": 5.253,
    "scene": "endcard",
    "params": {
@@ -562,7 +522,7 @@
     "tagline": "Portugal · town by town · Independent"
    },
    "labelLight": true,
-   "notes": "B section at 86.88 s lands the address."
+   "notes": "The music cuts to its own last bars here; the address lands one bar in; the final hit on the last downbeat."
   }
  ],
  "clips_from": "higgsfield-portfolio.b, vault 556k0zqh 2026/12/02/line-* (one clip per script line, at Dinis's word); reel-* and the cutaways superseded"

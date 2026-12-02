@@ -8,13 +8,14 @@ export async function create({ canvas, params, shot, beats, img, W, H }) {
   await document.fonts.load('600 150px Newsreader'); await document.fonts.load('400 20px "IBM Plex Mono"');
   const cv = canvas(), g = cv.getContext('2d'), C = params.clips, fps = 24;
   const DOWN = params.wordmarkAt || 76.12, bts = (beats?.beats || []).filter((b) => b >= shot.at - 0.1 && b <= shot.at + shot.dur);
+  const O = shot.at - 69.65; // the plan below was timed with the shot at 69.65 s; O moves it with the edit
   const CUT = 32, [S1, S2] = params.speakers, FOUR = params.four, DOWN2 = params.wordmarkAt || DOWN;
   const N = {}; // frame counts, found by probing the first request that fails (clips are about 95 to 217 frames)
   const count = { [S1.clip]: 95, [S2.clip]: 95, [FOUR.farmer]: 217, [FOUR.farmwoman]: 193, [FOUR.fisherman]: 217, [FOUR.harvester]: 169 };
   const plan = [
-    { a: 0, b: 75.04, clip: S2.clip, at: (f) => (f - S2.at), pre: S1 },
-    { a: 75.04, b: 75.58, clip: FOUR.farmwoman, at: (f) => f - 75.04 + 5.0 },
-    { a: 75.58, b: DOWN2, clip: FOUR.fisherman, at: (f) => f - 75.58 + 7.0 },
+    { a: 0, b: 75.04 + O, clip: S2.clip, at: (f) => (f - S2.at), pre: S1 },
+    { a: 75.04 + O, b: 75.58 + O, clip: FOUR.farmwoman, at: (f) => f - (75.04 + O) + 5.0 },
+    { a: 75.58 + O, b: DOWN2, clip: FOUR.fisherman, at: (f) => f - (75.58 + O) + 7.0 },
   ];
   void N;
   const frameOf = (clip, ct) => Math.max(1, Math.min(count[clip], Math.floor(ct * fps) + 1));
@@ -44,7 +45,7 @@ export async function create({ canvas, params, shot, beats, img, W, H }) {
         // slow push over the segment, a small punch on each beat (anticipation: none, the hit lands on the beat)
         const punch = 0.022 * Math.max(0, 1 - bs / 0.22), s = 1 + (cutaway ? 0.1 * (1 - smooth(local / 0.5)) : 0.05 * smooth((f - segA) / 3)) + punch;
         draw(im, 0, 0, W, H, s, 0.5, 0.35); grade(0, 0, W, H);
-        const fa = Math.max(0, 1 - local / 0.12) * (segA > shot.at && f >= 75.0 ? 0.22 : 0) + (plan.some((p) => p.a && Math.abs(f - p.a) < 0.3) ? 0 : 0.07 * Math.max(0, 1 - bs / 0.12));
+        const fa = Math.max(0, 1 - local / 0.12) * (segA > shot.at && f >= 75.0 + O ? 0.22 : 0) + (plan.some((p) => p.a && Math.abs(f - p.a) < 0.3) ? 0 : 0.07 * Math.max(0, 1 - bs / 0.12));
         if (fa > 0) { g.fillStyle = `rgba(246,243,236,${fa.toFixed(3)})`; g.fillRect(0, 0, W, H); }
         if (f >= DOWN - 0.12) { g.fillStyle = `rgba(246,243,236,${((f - DOWN + 0.12) * 0).toFixed(2)})`; }
       } else {

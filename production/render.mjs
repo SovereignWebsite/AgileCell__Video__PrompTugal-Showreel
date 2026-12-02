@@ -36,17 +36,26 @@ await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
 const port = server.address().port;
 
 // sound: the music bed (with its level keyframes, in dB) and the voice clips
-const A = TL.audio || {}, ain = [], filt = [], tags = [];
+const A = TL.audio || {}, ain = [], filt = [], tags = []; let nin = 0; // ffmpeg input 0 is the frames
 const media = (f) => (f.startsWith('/') ? f : join(here, f));
+const input = (...a) => { ain.push(...a); return ++nin; };
 if (!silent && A.music && existsSync(media(A.music.file))) {
+  // the music edit: segments of the track placed on the film's time line ({from, to, at} in seconds; default the whole
+  // track from 0), each with short fades so a splice on a downbeat is clean; then the level keyframes (dB) on film time.
+  const segs = A.music.segments || [{ from: 0, to: 1e6, at: 0 }], parts = [];
+  segs.forEach((g, j) => {
+    const at = g.at - t0, end = g.at + (g.to - g.from); if (end <= t0) return;
+    const k = input('-i', media(A.music.file)), start = g.from + Math.max(0, -at);
+    filt.push(`[${k}:a]aresample=48000,atrim=start=${start}:end=${g.to},asetpts=PTS-STARTPTS,afade=t=in:d=${g.fade_in ?? 0.03},areverse,afade=t=in:d=${g.fade_out ?? 0.03},areverse${at > 0 ? `,adelay=${Math.round(at * 1000)}:all=1` : ''}[ms${j}]`); parts.push(`[ms${j}]`);
+  });
   const k = A.music.level || [[0, 0]], seg = [];
   for (let i = 0; i < k.length; i++) { const [ta, da] = k[i], [tb, db] = k[i + 1] || [1e9, da]; seg.push(`between(T,${ta},${tb})*(${da}+(${db}-${da})*min(1,(T-${ta})/${Math.max(0.001, tb - ta)}))`); }
-  const dbx = seg.join('+'); ain.push('-ss', String((A.music.offset || 0) + t0), '-i', media(A.music.file));
-  filt.push(`[1:a]aresample=48000,asetpts=PTS-STARTPTS,volume='pow(10,(${dbx.replace(/\bT\b/g, `(t+${t0})`)})/20)':eval=frame${A.music.fade_out ? `,afade=t=out:st=${Math.max(0, total - A.music.fade_out - t0)}:d=${A.music.fade_out}` : ''}[m]`); tags.push('[m]');
+  const dbx = seg.join('+').replace(/\bT\b/g, `(t+${t0})`);
+  filt.push(`${parts.join('')}amix=inputs=${parts.length}:duration=longest:normalize=0,volume='pow(10,(${dbx})/20)':eval=frame[m]`); tags.push('[m]');
 }
 if (!silent) for (const v of A.voices || []) {
   if (!existsSync(media(v.file))) { console.warn('missing voice', v.file); continue; }
-  const at = v.at - t0, k = ain.length / 2 + 1; ain.push('-i', media(v.file));
+  const at = v.at - t0, k = input('-i', media(v.file));
   const [ca, cb] = v.clip || [0, 1e6], g = Math.pow(10, (v.gain || 0) / 20);
   const trim = `atrim=start=${ca + Math.max(0, -at)}:end=${cb},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse`;
   filt.push(`[${k}:a]aresample=48000,${trim},volume=${g}${at > 0 ? `,adelay=${Math.round(at * 1000)}:all=1` : ''}[v${k}]`); tags.push(`[v${k}]`);

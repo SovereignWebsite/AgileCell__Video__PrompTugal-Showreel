@@ -50,7 +50,8 @@ export async function create({ root, canvas, beats, shot, seed }) {
   // the beats, local to the shot
   const bt = (beats?.beats || []).map((x) => x - shot.at).filter((x) => x >= -0.01 && x < 3.2);
   const BS = [bt[0] ?? 0, bt[1] ?? 0.535, bt[2] ?? 1.07, bt[3] ?? 1.6];
-  const T_B = 86.88 - shot.at, T_WM = BS[3] ?? 1.6;
+  const T_B = 2.13, // the address lands one bar after the card starts (was the B section at 86.88 s; the music edit keeps it a downbeat)
+     T_WM = BS[3] ?? 1.6;
   // per-tile timing: one wave travelling diagonally in three steps on the beats, then the middle clears, centre outwards
   const tiles = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
