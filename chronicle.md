@@ -65,3 +65,6 @@ Dinis: the portrait video is "now great". The AI label and the capture stamp mov
 
 ## 2 Dec, about 12:45 UTC: Shorts round done
 b.showreel.shorts: the five Shorts rebuilt to Dinis's notes (showreel captions, Portuguese words lit as spoken, spaced closing card, lit studio monitor); the AWS Short's final file uploaded for b.social (SG/Send transfer 76cb2527ce89, 7,292,899 bytes, sha256 3d6113ce...a6e7), waiting for Dinis's yes to the exact post.
+
+## 2 Dec, about 13:00 UTC: Shorts captions English only
+b.showreel.shorts: Shorts captions English only, lit word by word (Dinis); AWS v2 to b.social for his yes on the exact post (transfer 36d0cab1396e, 7,230,338 bytes, sha256 1ddd0c90...69d9). v1 (76cb2527ce89) retired, never posted.
