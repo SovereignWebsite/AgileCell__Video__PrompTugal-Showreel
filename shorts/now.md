@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 14:00: b.social: all five scheduled in Buffer on Dinis's typed word in its session, each to Instagram and both YouTube channels: AWS 14:00Z, cash machine 14:30Z, Alcoutim 15:00Z, Monchique 15:30Z, Olhão 16:00Z; file hashes checked. Live links to follow from b.social.
+
 - 2026-12-02 13:45: Dinis: "ok other two are now perfect, can you also send them for publication?" (the cash machine and Monchique). Monchique final (a678dddf...1266, 4,859,576 bytes, transfer 896bdf03248a) sealed to b.social with its caption. All five are with b.social, one an hour: AWS, Alcoutim, Olhão, cash machine, Monchique.
 
 - 2026-12-02 13:30: Dinis: Alcoutim "great ... release it", AWS "perfect, publish it", Olhão "great", the cash machine "almost perfect, it is just the word local being clipped" (fixed: the vault clip cut the sound at the picture's end; the full approved recording restored, the voice runs 0.2 s into the gag). "Release all of these shorts today ... every hour or so ... ask the social agent". Finals for Alcoutim (0ed48a3f...bea4), Olhão (90451b61...f296), cash machine (397aac78...40ea) uploaded and sealed to b.social with captions and the hourly plan, after AWS v2. Monchique: new end gag (tablet) per Dinis via higgsfield-portfolio.b, waiting for his review.
