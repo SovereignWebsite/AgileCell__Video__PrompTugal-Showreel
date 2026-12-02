@@ -23,7 +23,7 @@ const host = $('#shots'), live = new Map(), imgs = new Map(), mods = new Map();
 import { backdrop } from './lib/backdrop.js';
 const bdCanvas = document.createElement('canvas'); bdCanvas.width = W; bdCanvas.height = H; bdCanvas.className = 'backdrop'; $('#stage').prepend(bdCanvas);
 const drawBackdrop = backdrop(bdCanvas), BD_OFF = new Set(TL.backdrop?.off || []);
-const rawImg = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { const i = new Image(); i.decoding = 'sync'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => no(new Error('image ' + p)); i.src = new URL(p, location.href).href; })); return imgs.get(p); };
+const rawImg = (p) => { if (!imgs.has(p)) imgs.set(p, new Promise((ok, no) => { const i = new Image(); i.decoding = 'sync'; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = () => { imgs.delete(p); no(new Error('image ' + p)); }; /* a failed load is tried again next time */ i.src = new URL(p, location.href).href; })); return imgs.get(p); };
 // Live mode (the page published on the site, data-live="1"): the scenes are the same, but their media come from web
 // copies: a clip's frames from a small video of that clip, kept in step with the film; a capture's PNG from its JPEG.
 // The clock is the soundtrack (the render's own mix), so picture and sound stay together on the viewer's machine.
@@ -192,7 +192,7 @@ window.render = async (t) => {
 window.__reel = { total, shots, fps: TL.fps || 30, W, H };
 if (LIVE) { const J = JSON.stringify(TL);
   for (const u of new Set(J.match(/media\/clips\/[a-z0-9-]+/g) || [])) video('../' + u + '.mp4');
-  for (const u of new Set(J.match(/media\/capture\/[A-Za-z0-9._-]+\.png/g) || [])) img('../' + u).catch(() => {}); }
+  /* captures are not loaded up front: a phone has no room for them all at once; each shot loads its own just ahead of its cut */ }
 if (LIVE) { // the review player: plays against the soundtrack's clock, and steps scene by scene from the keyboard
   const au = document.querySelector('audio[data-mix]'), btn = document.querySelector('[data-act=play]'), bar = document.querySelector('[data-role=progress]');
   const clock = document.querySelector('[data-role=clock]'), list = document.querySelector('[data-role=shots]'), loopBtn = document.querySelector('[data-act=loop]');
@@ -210,7 +210,7 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
     if (!PLAYING) return;
     const s = shotAt(au.currentTime);
     if (loop && au.currentTime >= s.at + s.dur - 0.04) au.currentTime = s.at + 0.001;
-    pos = au.currentTime; if (!busy) { busy = true; try { await window.render(pos); } finally { busy = false; } ui(pos); }
+    pos = au.currentTime; if (!busy) { busy = true; try { await window.render(pos); } catch (e) { console.warn('frame', pos.toFixed(2), e); } finally { busy = false; } ui(pos); } // one bad frame never stops the film
     for (const v of vids.values()) if (!v.paused && performance.now() - v.lastUsed > 400) v.pause();
     requestAnimationFrame(tick);
   };

@@ -45,6 +45,8 @@ kdir = os.path.join(OUT, 'media/capture'); os.makedirs(kdir, exist_ok=True)
 for f in glob.glob(f'{MEDIA}/capture/*.json'): shutil.copy(f, kdir)
 for f in glob.glob(f'{MEDIA}/capture/*.png'):
     out = os.path.join(kdir, os.path.basename(f)[:-4] + '.jpg')
+    if os.path.basename(f).startswith('viz-'):  # 2x captures: half size is plenty on screen, and a phone has the memory for it (showcase scales by naturalWidth)
+        run('ffmpeg', '-v', 'error', '-y', '-i', f, '-vf', 'scale=1920:-1', '-q:v', '4', out); continue
     for q in (4, 6, 8, 11, 15):
         run('ffmpeg', '-v', 'error', '-y', '-i', f, '-q:v', str(q), out)
         if os.path.getsize(out) < LIMIT: break

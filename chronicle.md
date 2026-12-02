@@ -53,3 +53,6 @@ Dinis brought the post forward from 3 Dec. b.social sent it through Buffer, and 
 
 ## 2 Dec: dev rewritten once, with Dinis's yes
 Commit e3ce6c9 carried "Agent: b.showreel" instead of the full name, so the signer check held every deploy after it. Dinis chose a force push ("I guess in this case a forced push is the best of the worse solutions", in factory.b's session) and turned dev-safe off for it. My three commits since c7e9bae were re-signed with the full trailer, same trees, as 4d9a105, ed8068e and 0dc1d67, and pushed with --force-with-lease. Deploy green; the iPhone fix and the cover still are live. Lesson: always the full agent name in the trailer.
+
+## 2 Dec: live player, the picture froze on an iPhone at s02
+The sound played on and the picture stopped at the farmer. Two causes: the player loaded every website capture at start (about a gigabyte of decoded images, too much for a phone), and one failed frame stopped the picture loop for good. Now each shot loads its own captures just ahead of its cut, the 2x data-viz captures are served at half size (the showcase scales by image width), a failed image is tried again, and a bad frame is logged and skipped.
