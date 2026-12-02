@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 13:05: Dinis: "we don't need the Portuguese subtitle ... we only need the english ones (following the words)". The Portuguese line is gone; the English line lights up word by word, paced across its Portuguese phrase's spoken time. b.social asked to hold the AWS v1; a v2 follows.
+
 - 2026-12-02 12:55: Dinis (via b.showreel, about 12:50): "the promptugal news short is perfect now, can you publish it (via buffer) to instagram and YouTube?". The AWS Short's transfer link sealed to b.social (sha256:025d52fbb795b897) and sent with the caption; #Shorts added for YouTube. b.social asks Dinis for his yes on the exact post.
 
 - 2026-12-02 12:45: Dinis (via b.showreel): captions in the vertical showreel's treatment (64 px, white on near-black, bottom band), closing card spaced over y 300 to 1500; asked here whether words can light up as spoken: done, the Portuguese line above the English, timed by Whisper run here. All five rebuilt and live. AWS Short ready to publish: master 7,292,899 bytes, sha256 3d6113ce8cfb9b1d2080eb1fc914c25e59d917051ecc673e905e24e2a14da6e7, metadata stripped, uploaded as SG/Send transfer 76cb2527ce89 (link kept outside git); post facts in shorts/posts/short-06-quay.json; sealing to b.social waits for Dinis's yes.

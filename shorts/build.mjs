@@ -64,10 +64,12 @@ const subWrap = (inner) => `<style>${css}</style><div style="position:absolute;l
 function subHtml(text) {
   return subWrap(`<div><span style="${subBox};font-size:64px;line-height:1.42;padding:8px 22px">${esc(text)}</span></div>`);
 }
-// The Portuguese line lights up word by word as it is spoken (timings from shorts/words.py), the English under it
-function karaokeHtml(words, k, en) {
-  const pt = words.map(([wd], j) => `<span style="color:${j < k ? '#ffffff' : j === k ? '#ffcf33' : '#9a9ca2'}">${esc(wd)}</span>`).join(' ');
-  return subWrap(`<div><span style="${subBox};font-size:40px;line-height:1.5;padding:6px 18px">${pt}</span></div><div><span style="${subBox};font-size:64px;line-height:1.42;padding:8px 22px">${esc(en)}</span></div>`);
+// The English line lights up word by word with the speech (Dinis, 2 Dec: "we only need the english ones (following
+// the words)"). The speech is Portuguese, so each English line is paced across its Portuguese phrase's own time
+// (from shorts/words.py), word by word in proportion to length: it starts and ends with the speaker.
+function karaokeHtml(words, k) {
+  const en = words.map((wd, j) => `<span style="color:${j < k ? '#ffffff' : j === k ? '#ffcf33' : '#9a9ca2'}">${esc(wd)}</span>`).join(' ');
+  return subWrap(`<div><span style="${subBox};font-size:64px;line-height:1.42;padding:8px 22px">${en}</span></div>`);
 }
 function endHtml(it, art) {
   // Dinis: more air, on a clear rhythm over y 300 to 1500, the title as the centre; clear of the platforms' controls
@@ -113,8 +115,10 @@ for (const it of S.items) {
     else for (const wd of W) { let best = 0; it.subs.forEach(([a], c) => { if (wd[1] >= a - 0.3) best = c; }); chunks[best].push(wd); }
     it.subs.forEach(([a, b, en], c) => {
       const ws = chunks[c]; if (!ws.length) { layers.push([a, b, subHtml(en)]); return; }
-      ws.forEach((wd, k) => layers.push([k ? wd[1] : Math.min(a, wd[1]), k + 1 < ws.length ? ws[k + 1][1] : b, karaokeHtml(ws, k, en)]));
-      layers.push([Math.max(b, ws[ws.length - 1][2]), Math.max(b, ws[ws.length - 1][2]), karaokeHtml(ws, ws.length, en)]);
+      const t0 = ws[0][1], t1 = ws[ws.length - 1][2], E = en.split(' '), len = E.map((e) => e.length + 1), tot = len.reduce((x, y) => x + y, 0);
+      let acc = 0; const at = E.map((_, j) => { const t = t0 + (t1 - t0) * acc / tot; acc += len[j]; return t; });
+      E.forEach((_, j) => layers.push([j ? at[j] : Math.min(a, t0), j + 1 < E.length ? at[j + 1] : t1, karaokeHtml(E, j)]));
+      layers.push([t1, Math.max(b, t1), karaokeHtml(E, E.length)]);
     });
     // hold the fully lit line until the chunk's end (or the next chunk)
     for (let q = 0; q < layers.length - 1; q++) if (layers[q][1] < layers[q][0]) layers[q][1] = layers[q][0];
