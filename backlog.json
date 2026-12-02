@@ -57,7 +57,7 @@
     },
     {
       "id": "B12",
-      "what": "Sound: music edit, ducking under voice, loudness -14 LUFS, subtitles .srt in English and Portuguese",
+      "what": "Sound: music edit, ducking under voice, loudness about -14 LUFS, English subtitles only (Dinis, 2 Dec)",
       "status": "todo"
     },
     {
@@ -72,8 +72,8 @@
     },
     {
       "id": "B15",
-      "what": "9:16 cut, only if Dinis says yes",
-      "status": "waiting"
+      "what": "9:16 cut, only if Dinis says yes (Dinis: no 9:16 for now, 2 Dec)",
+      "status": "dropped"
     }
   ]
 }

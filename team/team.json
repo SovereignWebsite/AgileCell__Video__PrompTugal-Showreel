@@ -8,7 +8,7 @@
    "owns": "The cut: timeline.json, every cut decision on the beat, the render, the decision log; directs the other roles and writes Dinis's brief.",
    "did": "Timed all 20 shots to the downbeats; placed the presenters' clips as voice-over across the screen montages; rendering the first draft cut.",
    "unsure": "Whether the film's 90 s should end on a spliced final chord or a fade.",
-   "needs": "Answers on lines F and G, and on 9:16."
+   "needs": "The music link."
   },
   {
    "id": "designer",
@@ -62,7 +62,7 @@
    "owns": "Music edit (Branco de Alentejo), the duck under the voices, loudness, subtitles in English (and Portuguese if wanted).",
    "did": "Read the beat grid (111.5 bpm) from Suno's free analysis; measured the voices (about -22 LUFS) and set the mix to about -14 LUFS.",
    "unsure": "The music file: coming from SoundCloud via higgsfield-portfolio.b (rate limited right now).",
-   "needs": "English only, or English and Portuguese subtitles?"
+   "needs": "Nothing: English subtitles only (Dinis). The music link."
   },
   {
    "id": "checker",

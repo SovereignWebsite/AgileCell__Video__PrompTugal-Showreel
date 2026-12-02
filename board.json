@@ -63,7 +63,7 @@
     {
       "id": "B12",
       "column": "todo",
-      "what": "Sound: music edit, ducking under voice, loudness -14 LUFS, subtitles .srt in English and Portuguese"
+      "what": "Sound: music, duck, loudness, English subtitles only"
     },
     {
       "id": "B13",
@@ -74,11 +74,6 @@
       "id": "B14",
       "column": "todo",
       "what": "Release v1 as a GitHub Release after Dinis's yes"
-    },
-    {
-      "id": "B15",
-      "column": "todo",
-      "what": "9:16 cut, only if Dinis says yes (waiting)"
     }
   ]
 }

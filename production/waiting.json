@@ -10,16 +10,6 @@
    "id": "W2",
    "what": "Lines F and G: the site fixes",
    "detail": "Dinis: the site is being fixed (the Ask page still talks about Web Summit; no page has the daily brief wording). The lines stay as scripted; the Ask and newsletter pages are re-captured and re-checked once the fixes are live, before release."
-  },
-  {
-   "id": "W4",
-   "what": "9:16 cut: yes or no",
-   "detail": "The cut is 16:9. A portrait version only if you say yes."
-  },
-  {
-   "id": "W5",
-   "what": "Subtitles: English only, or English and Portuguese?",
-   "detail": "The draft burns in English; a Portuguese .srt is easy to add."
   }
  ]
 }

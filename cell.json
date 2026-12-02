@@ -45,8 +45,9 @@
     "music": "Branco de Alentejo, Suno d517449d-08d0-41e6-97ae-739d012748ee, 191 s, Dinis's choice"
   },
   "format": {
-    "main": "16:9, 1920x1080, 75 to 90 s",
-    "portrait": "9:16 only if Dinis says yes"
+    "main": "16:9, 1920x1080, 90 s",
+    "portrait": "none for now (Dinis, 2 Dec)",
+    "subtitles": "English only (Dinis, 2 Dec)"
   },
   "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI"
 }

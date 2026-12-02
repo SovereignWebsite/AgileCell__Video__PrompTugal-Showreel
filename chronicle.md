@@ -14,3 +14,4 @@ The cell's story: decisions, reviews and versions, with dates and who decided. A
 - Dinis (via higgsfield-portfolio.b): one clip per script line replaces the first clips; the cutaways are dropped. Dinis, here: "can you not use the dancing videos" ... "and music playing" (the dancer and the accordion player). Done: no dancer, couple or accordion in the cut.
 - Dinis on lines F and G (via higgsfield-portfolio.b): "we are doing some fixes on the site", so both stay as scripted, and are re-checked against the live site before release. Dinis, here: the Ask page "needs fixing since it talks about the WebSummit"; passed to b.maestro for the site's keeper.
 - Fix (developer): from shot 10 on, the shots covered the AI label and subtitles; fixed before any draft left the cell.
+- About 01:30 UTC. Dinis: "no 9:16 for now, English subtitles only". The 9:16 card is dropped; subtitles stay English, burned in, with a separate .vtt.
