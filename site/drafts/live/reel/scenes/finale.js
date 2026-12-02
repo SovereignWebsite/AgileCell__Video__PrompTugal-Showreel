@@ -34,8 +34,13 @@ export async function create({ canvas, params, shot, img, W, H }) {
       const push = (k) => 1 + 0.035 * smooth(k);
       // farmer: big, then gliding into slot 0 and dissolving to his portrait clip
       const m = inOutCubic((t - T1) / 0.9), r = BIG.map((v, i) => lerp(v, slot(0)[i], m));
-      const fa = await get(S1.clip, f - S1.at), fb = await get(FOUR.farmer, GRID[0][1] + Math.max(0, t - T1));
-      card(r, 1, 1, fa, push(t / T1), fb, smooth((t - T1) / 0.7), 1.1);
+      // live page: while he speaks the film's presenter window plays his clip in exactly this place (smooth video, no
+      // frame grabs); this card takes over when he glides into the collage
+      const LIVE = document.documentElement.dataset.live === '1';
+      if (!(LIVE && t < T1)) {
+        const fa = LIVE ? null : await get(S1.clip, f - S1.at), fb = await get(FOUR.farmer, GRID[0][1] + Math.max(0, t - T1));
+        if (LIVE) card(r, 1, 1, fb, 1.1, null, 0, 1); else card(r, 1, 1, fa, push(t / T1), fb, smooth((t - T1) / 0.7), 1.1);
+      }
       for (let i = 1; i < 4; i++) {
         const k = (t - ARR[i]) / 0.8; if (k <= 0) continue; const e = outCubic(k), [id, off] = GRID[i], im = await get(id, off + (t - ARR[i]));
         const [sx, sy, sw, sh] = slot(i); card([sx, sy + (1 - e) * 70, sw, sh], smooth(k * 1.6), lerp(0.95, 1, e), im, 1.12, null, 0, 1);

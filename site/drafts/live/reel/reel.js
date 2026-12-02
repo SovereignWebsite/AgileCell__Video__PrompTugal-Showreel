@@ -114,6 +114,7 @@ function source(s, t) {
     // a slow-motion stretch (the wave): from w.slow.from the clip runs at w.slow.rate; expressed as a shifted start for this t
     const at = w.slow && t > w.slow.from ? t - ((t - w.slow.from) * w.slow.rate + (w.slow.from - w.clipAt)) : w.clipAt;
     return { big: g * g * (3 - 2 * g), frames: w.clip, at, who: w.who || null, nf: w.nframes, own: true, rate: w.slow && t > w.slow.from ? w.slow.rate : 1 }; }
+  if (LIVE && s.scene === 'finale' && s.params?.speakers && t < s.at + (s.params.speakerUntil || 0)) { const S1 = s.params.speakers[0]; return { big: 1, frames: S1.clip, at: S1.at, who: null, own: true }; }
   if (s.scene === 'clip' || s.scene === 'finale' || s.pip === false) return null;
   const v = VOICES.find((x) => t >= x.speech[0] - 0.3 && t < x.until);
   return v ? { big: 0, frames: v.frames, at: v.at, who: v.who, nf: v.nframes } : null;
@@ -184,9 +185,10 @@ if (LIVE) { // the review player: plays against the soundtrack's clock, and step
   const show = async (t) => { if (busy) { want = t; return; } busy = true; try { await window.render(t); } finally { busy = false; } ui(t); if (want != null) { const w = want; want = null; show(w); } };
   const ui = (t) => {
     const s = shotAt(t), i = shots.indexOf(s);
-    if (bar) bar.style.width = `${(t / total) * 100}%`;
-    if (clock) clock.textContent = `${t.toFixed(2)} s / ${total.toFixed(1)} s · scene ${i + 1} of ${shots.length}: ${s.id}${loop ? ' · looping' : ''}`;
-    if (list) for (const b of list.querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.shot === s.id ? 'true' : 'false');
+    if (bar) bar.style.transform = `scaleX(${t / total})`;
+    const txt = `${t.toFixed(1)} s / ${total.toFixed(1)} s · scene ${i + 1} of ${shots.length}: ${s.id}${loop ? ' · looping' : ''}`;
+    if (clock && clock.textContent !== txt) clock.textContent = txt; // only when it changes: no needless repaints of the controls
+    if (list && list.dataset.cur !== s.id) { list.dataset.cur = s.id; for (const b of list.querySelectorAll('button')) b.setAttribute('aria-current', b.dataset.shot === s.id ? 'true' : 'false'); }
   };
   const tick = async () => {
     if (!PLAYING) return;

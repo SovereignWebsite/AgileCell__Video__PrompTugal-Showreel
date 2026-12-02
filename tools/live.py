@@ -18,7 +18,7 @@ run = lambda *a: subprocess.run(a, check=True, capture_output=True)
 shutil.rmtree(os.path.join(OUT, 'reel'), ignore_errors=True)
 shutil.copytree(os.path.join(P, 'reel'), os.path.join(OUT, 'reel'))
 os.makedirs(os.path.join(OUT, 'music'), exist_ok=True)
-shutil.copy(os.path.join(P, 'music/branco-beats.json'), os.path.join(OUT, 'music/branco-beats.json'))
+for f in glob.glob(os.path.join(P, 'music/*.json')): shutil.copy(f, os.path.join(OUT, 'music', os.path.basename(f)))
 TL = json.load(open(os.path.join(P, 'timeline.json')))
 json.dump(TL, open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False)
 
@@ -65,12 +65,12 @@ page = head + '''<link rel="stylesheet" href="brand.css">
 <style>
 html,body{background:#121317;color:#f6f3ec;font-family:'IBM Plex Sans',Arial,sans-serif}
 body{display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow:auto}
-.wrap{position:relative;width:min(100vw,177.78vh - 120px);aspect-ratio:16/9;margin-top:8px}
+.wrap{position:relative;contain:strict;isolation:isolate;transform:translateZ(0);width:min(100vw,177.78vh - 120px);aspect-ratio:16/9;margin-top:8px}
 .wrap>#stage{position:absolute;left:0;top:0;transform-origin:0 0}
-.bar{display:flex;gap:16px;align-items:center;width:min(100vw,177.78vh - 120px);padding:12px 16px;box-sizing:border-box}
+.bar{position:relative;z-index:2;transform:translateZ(0);display:flex;gap:16px;align-items:center;width:min(100vw,177.78vh - 120px);padding:12px 16px;box-sizing:border-box}
 .bar button{font:600 18px/1 'IBM Plex Sans',Arial,sans-serif;padding:12px 22px;border-radius:8px;border:0;background:#006600;color:#fff;cursor:pointer;min-width:120px}
 .bar button:disabled{background:#44453f;cursor:wait}
-.track{flex:1;height:14px;cursor:pointer;background:#2c2d29;border-radius:3px;overflow:hidden}.track div{height:100%;width:0;background:#f3b648}
+.track{flex:1;height:14px;cursor:pointer;contain:strict;background:#2c2d29;border-radius:3px;overflow:hidden}.track div{height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#f3b648;will-change:transform}
 .bar button.ghost{background:transparent;border:1px solid #66685f;color:#f6f3ec;min-width:0}.bar button.ghost[aria-pressed=true]{background:#f3b648;color:#121317;border-color:#f3b648}
 .clock{font:15px/1.4 'IBM Plex Mono',monospace;color:#f6f3ec;margin:8px 0 0;width:min(100vw,177.78vh - 120px);padding:0 16px;box-sizing:border-box}
 .shots{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;width:min(100vw,177.78vh - 120px);box-sizing:border-box}
