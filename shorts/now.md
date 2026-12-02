@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-02 15:20: Dinis on the live Reels (AWS, cash machine, Alcoutim): sides cropped, top under the status bar, captions under Instagram's own text, the grid's 3:4 crop cutting the headline. "Let's reissue these (and the next ones) with the fix." v3 layout: everything that matters in x 65 to 955, y 270 to 1250 (the stricter published Reels guidance, 14% top, 35% bottom, 6% sides), the story card below inside the grid crop, a caption-free 1080x1920 cover image per Short. AWS v3 sealed to b.social (5be553c0...11e4); the other four rendering.
+
 - 2026-12-02 14:00: b.social: all five scheduled in Buffer on Dinis's typed word in its session, each to Instagram and both YouTube channels: AWS 14:00Z, cash machine 14:30Z, Alcoutim 15:00Z, Monchique 15:30Z, Olhão 16:00Z; file hashes checked. Live links to follow from b.social.
 
 - 2026-12-02 13:45: Dinis: "ok other two are now perfect, can you also send them for publication?" (the cash machine and Monchique). Monchique final (a678dddf...1266, 4,859,576 bytes, transfer 896bdf03248a) sealed to b.social with its caption. All five are with b.social, one an hour: AWS, Alcoutim, Olhão, cash machine, Monchique.

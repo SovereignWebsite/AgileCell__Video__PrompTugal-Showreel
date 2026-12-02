@@ -20,7 +20,12 @@ const out = join(mediaDir, 'out'); mkdirSync(out, { recursive: true });
 // layout (px, 1080x1920); everything that matters sits clear of the Reels/Shorts buttons (right edge, bottom 330 px)
 // subs: the vertical showreel's treatment (Dinis, 2 Dec, reel.css [data-format=portrait] .subs): 40 px margins, the box's
 // bottom 150 px above the frame's foot, in the empty band under the story card
-const L = { clip: [0, 300, 1080, 608], subs: { side: 40, bottom: 150 }, win: [60, 1030, 960, 310], end: 3.0 };
+// Instagram-safe (Dinis, 2 Dec, after the first Reels went live: sides cropped, top under the status bar, captions under
+// Instagram's own text). The commonly cited Meta Reels safe zone on 1080x1920 is about 14% top, 35% bottom, 6% sides,
+// so everything that matters (brand, title, presenter, AI label, captions) sits in x 65 to 955 (the right 120 px kept
+// clear for the action icons) and y 270 to 1250. The story card sits below, inside the grid's centre 3:4 crop (y 240 to 1680).
+const SAFE = { x0: 65, x1: 955, y0: 270, y1: 1250 };
+const L = { clip: [65, 476, 890, 501], subs: { x: 65, y: 1016, w: 890, h: 232 }, win: [65, 1318, 890, 290], end: 3.0, cover: 4.0 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(join(here, 'fonts', f)).toString('base64')}) format('woff2')`; // the site's own fonts (OFL), inlined
 const css = `
@@ -45,39 +50,39 @@ function frameHtml(it, art) {
   body{background:var(--paper)}
   .hole{position:absolute;background:#00ff00}
   </style>
-  <div style="position:absolute;left:0;top:0;width:1080px;height:112px;display:flex;align-items:center;justify-content:center;gap:22px">${mark(72)}<span class="pill" style="font-size:26px">Shorts</span></div>
-  <div style="position:absolute;left:0;top:112px;width:1080px;height:58px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--ink)">${langs(32, 27)}</div>
-  <div style="position:absolute;left:0;top:172px;width:1080px;height:128px;display:flex;flex-direction:column;justify-content:center;padding:0 40px">
-    <div style="font-family:Plex;font-weight:700;font-size:26px;letter-spacing:2px;text-transform:uppercase;color:var(--green)">${esc(it.kind)} · ${esc(it.who)}</div>
-    <div style="font-family:Newsreader;font-weight:600;font-size:38px;line-height:1.1;color:var(--ink);margin-top:4px">${esc(art.title)}</div>
+  <div style="position:absolute;left:${SAFE.x0}px;width:${SAFE.x1 - SAFE.x0}px;top:${SAFE.y0}px;height:72px;display:flex;align-items:center;justify-content:center;gap:18px">${mark(60)}<span class="pill" style="font-size:22px">Shorts</span></div>
+  <div style="position:absolute;left:${SAFE.x0}px;width:${SAFE.x1 - SAFE.x0}px;top:${SAFE.y0 + 72}px;height:42px;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--ink)">${langs(26, 23)}</div>
+  <div style="position:absolute;left:${SAFE.x0}px;width:${SAFE.x1 - SAFE.x0}px;top:${SAFE.y0 + 118}px;height:86px;display:flex;flex-direction:column;justify-content:center">
+    <div style="font-family:Plex;font-weight:700;font-size:20px;letter-spacing:2px;text-transform:uppercase;color:var(--green)">${esc(it.kind)} · ${esc(it.who)}</div>
+    <div style="font-family:Newsreader;font-weight:600;font-size:31px;line-height:1.1;color:var(--ink);margin-top:3px">${esc(art.title)}</div>
   </div>
   <div class="hole" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px"></div>
-  <div style="position:absolute;left:40px;top:${cy + ch + 12}px;border-left:4px solid var(--red);padding:2px 0 2px 10px;font-family:Plex;font-weight:600;font-size:21px;line-height:1.2;color:var(--muted)">Apresentadores e vozes feitos por IA · Presenters and voices made by AI</div>
-  <div style="position:absolute;left:${wx}px;top:${wy - 56}px;font-family:Mono;font-size:24px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">A notícia · The real story</div>
+  <div style="position:absolute;left:${cx}px;top:${cy + ch + 8}px;border-left:4px solid var(--red);padding:2px 0 2px 10px;font-family:Plex;font-weight:600;font-size:20px;line-height:1.2;color:var(--muted)">Apresentadores e vozes feitos por IA · Presenters and voices made by AI</div>
+  <div style="position:absolute;left:${wx}px;top:${wy - 40}px;font-family:Mono;font-size:22px;letter-spacing:1px;color:var(--muted);text-transform:uppercase">A notícia · The real story</div>
   <div style="position:absolute;left:${wx - 4}px;top:${wy - 4}px;width:${ww + 8}px;height:${wh + 8}px;border:4px solid var(--ink);border-radius:10px"></div>
   <div class="hole" style="left:${wx}px;top:${wy}px;width:${ww}px;height:${wh}px"></div>
-  <div style="position:absolute;left:${wx}px;top:${wy + wh + 18}px;width:${ww}px;font-family:Mono;font-size:22px;line-height:1.35;color:var(--ink)">${esc(art.url.replace('https://', ''))}<br><span style="color:var(--muted)">the story as published, read ${esc(art.readLabel)}</span></div>`;
+  <div style="position:absolute;left:${wx}px;top:${wy + wh + 14}px;width:${ww}px;font-family:Mono;font-size:20px;line-height:1.35;color:var(--ink)">${esc(art.url.replace('https://', ''))}<br><span style="color:var(--muted)">the story as published, read ${esc(art.readLabel)}</span></div>`;
 }
 // Subtitles as in the vertical showreel: 64 px Plex bold, white on near-black, one box per line, soft shadow.
 const subBox = `font-family:Plex;font-weight:700;color:#fff;background:rgba(10,10,12,.92);box-shadow:0 4px 18px rgba(0,0,0,.35);-webkit-box-decoration-break:clone;box-decoration-break:clone`;
-const subWrap = (inner) => `<style>${css}</style><div style="position:absolute;left:${L.subs.side}px;right:${L.subs.side}px;bottom:${L.subs.bottom}px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">${inner}</div>`;
+const subWrap = (inner) => `<style>${css}</style><div style="position:absolute;left:${L.subs.x}px;width:${L.subs.w}px;top:${L.subs.y}px;height:${L.subs.h}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center">${inner}</div>`;
 function subHtml(text) {
-  return subWrap(`<div><span style="${subBox};font-size:64px;line-height:1.42;padding:8px 22px">${esc(text)}</span></div>`);
+  return subWrap(`<div><span style="${subBox};font-size:56px;line-height:1.36;padding:6px 20px">${esc(text)}</span></div>`);
 }
 // The English line lights up word by word with the speech (Dinis, 2 Dec: "we only need the english ones (following
 // the words)"). The speech is Portuguese, so each English line is paced across its Portuguese phrase's own time
 // (from shorts/words.py), word by word in proportion to length: it starts and ends with the speaker.
 function karaokeHtml(words, k) {
   const en = words.map((wd, j) => `<span style="color:${j < k ? '#ffffff' : j === k ? '#ffcf33' : '#9a9ca2'}">${esc(wd)}</span>`).join(' ');
-  return subWrap(`<div><span style="${subBox};font-size:64px;line-height:1.42;padding:8px 22px">${en}</span></div>`);
+  return subWrap(`<div><span style="${subBox};font-size:56px;line-height:1.36;padding:6px 20px">${en}</span></div>`);
 }
 function endHtml(it, art) {
   // Dinis: more air, on a clear rhythm over y 300 to 1500, the title as the centre; clear of the platforms' controls
   return `<style>${css}body{background:var(--paper)}</style>
-  <div style="position:absolute;left:80px;right:80px;top:300px;height:1200px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center">
-    <div style="display:flex;flex-direction:column;align-items:center;gap:34px">${mark(110)}<span class="pill" style="font-size:30px">Shorts</span>${langs(40, 32)}</div>
+  <div style="position:absolute;left:${SAFE.x0}px;width:${SAFE.x1 - SAFE.x0}px;top:${SAFE.y0}px;height:${SAFE.y1 - SAFE.y0}px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:34px">${mark(96)}<span class="pill" style="font-size:28px">Shorts</span>${langs(34, 28)}</div>
     <div style="width:120px;height:4px;background:var(--red)"></div>
-    <div style="font-family:Newsreader;font-weight:600;font-size:64px;line-height:1.14;color:var(--ink)">${esc(art.title)}</div>
+    <div style="font-family:Newsreader;font-weight:600;font-size:58px;line-height:1.14;color:var(--ink)">${esc(art.title)}</div>
     <div style="width:120px;height:4px;background:var(--red)"></div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:18px"><div style="font-family:Plex;font-size:36px;color:var(--muted)">The real story, with its sources:</div><div style="font-family:Mono;font-size:40px;color:var(--green)">promptugal.news</div></div>
     <div style="font-family:Plex;font-weight:600;font-size:28px;line-height:1.35;color:#fff;background:var(--ink);padding:12px 22px;border-radius:8px">Apresentadores e vozes feitos por IA<br>Presenters and voices made by AI</div>
@@ -131,7 +136,7 @@ for (const it of S.items) {
   const dur = probe(clip), total = dur + L.end, [cx, cy, cw, ch] = L.clip, [wx, wy, ww, wh] = L.win;
   // the story window: the capture scaled to the window's width, scrolling from the masthead down through the headline
   // and standfirst to "How this story was made" while the presenter speaks
-  const k = ww / 1080, y0 = Math.round(330 * k), scroll = Math.round(1250 * k), hold = 3.5; // hold on the masthead and headline, then scroll
+  const k = ww / 1080, y0 = Math.round(340 * k), scroll = Math.round(1250 * k), hold = 3.5; // hold on the masthead and headline, then scroll
   const inputs = ['-loop', '1', '-t', String(total), '-i', join(d, 'frame.png'), '-i', clip,
     '-loop', '1', '-t', String(total), '-i', join(mediaDir, 'capture', it.article + '.png')];
   subs.forEach((_, i) => inputs.push('-loop', '1', '-t', String(total), '-i', join(d, `sub${i}.png`)));
@@ -141,7 +146,9 @@ for (const it of S.items) {
     `[1:v]scale=${cw}:${ch}:flags=lanczos,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=${L.end}[cl]`,
     `[2:v]scale=${ww}:-1:flags=lanczos,crop=${ww}:${wh}:0:'${y0}+min(${scroll - y0},max(0,(t-${hold})/${Math.max(1, dur - hold - 0.5)}*${scroll - y0}))',fps=30[ar]`,
     `[bg][cl]overlay=${cx}:${cy}[a1]`, `[a1][ar]overlay=${wx}:${wy}[a2]`,
-    `[0:v]colorkey=0x00ff00:0.1:0.0[fr]`, `[a2][fr]overlay=0:0[a3]`,
+    `[0:v]colorkey=0x00ff00:0.1:0.0[fr]`, `[a2][fr]overlay=0:0,split[a3][cv]`,
+    // the cover: the same frame with no caption on it (no half-lit line in the grid), at L.cover seconds
+    `[cv]trim=start=${L.cover}:duration=0.04,setpts=PTS-STARTPTS[cvo]`,
   ];
   let last = 'a3';
   subs.forEach(([t0, t1], i) => { f.push(`[${last}][${3 + i}:v]overlay=0:0:enable='between(t,${t0},${t1})'[s${i}]`); last = `s${i}`; });
@@ -150,7 +157,8 @@ for (const it of S.items) {
   const master = join(out, it.id + '.mp4');
   ff([...inputs, '-filter_complex', f.join(';'), '-map', '[v]', '-map', '[a]', '-t', String(total), '-r', '30',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
-    '-metadata', `title=PrompTugal.news Shorts: ${art.title}`, '-metadata', `comment=${S.label}. The story: ${art.url}`, master]);
+    '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact', master, // no metadata (b.social checks the moov box)
+    '-map', '[cvo]', '-frames:v', '1', '-q:v', '2', join(out, it.id + '.cover.jpg')]);
   // the web copy for /shorts/ (under 2 MB) and its poster
   ff(['-i', master, '-vf', 'scale=540:960:flags=lanczos', '-c:v', 'libx264', '-crf', '30', '-preset', 'slow', '-af', 'alimiter=limit=0.75:level=false', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', join(out, it.id + '.web.mp4')]);
   ff(['-ss', '2.5', '-i', master, '-frames:v', '1', '-vf', 'scale=540:960', '-q:v', '4', join(out, it.id + '.poster.jpg')]);
