@@ -72,6 +72,15 @@
    "did": "Re-checked every script fact on the live sites: 10 pass, 2 fail (F, G), 1 amend (the mark is on the front-page cards).",
    "unsure": "Nothing.",
    "needs": "Decisions on F and G."
+  },
+  {
+   "id": "shorts",
+   "name": "Shorts and bloopers",
+   "who": "b.showreel.shorts@SovereignWebsite.dinis (its own session, joined 2 Dec at Dinis's word via b.maestro)",
+   "owns": "Short funny Instagram clips and bloopers from the cast, in shorts/ and on the site at /shorts/; reuses the render pipeline and the cast's media.",
+   "did": "Just joined.",
+   "unsure": "",
+   "needs": "Dinis's yes on each clip before it is posted."
   }
  ]
 }

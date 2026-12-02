@@ -27,6 +27,10 @@
     {
       "who": "design.b",
       "role": "design review"
+    },
+    {
+      "who": "b.showreel.shorts@SovereignWebsite.dinis",
+      "role": "short funny Instagram clips and bloopers from the cast; works only in shorts/ and site/shorts/ (b.maestro at Dinis's word, 2 Dec)"
     }
   ],
   "status": "working",
@@ -45,9 +49,10 @@
     "music": "Branco de Alentejo, Suno d517449d-08d0-41e6-97ae-739d012748ee, 191 s, Dinis's choice"
   },
   "format": {
-    "main": "16:9, 1920x1080, 81.4 s (newsletter reference removed, Dinis, 2 Dec)",
-    "portrait": "none for now (Dinis, 2 Dec)",
+    "main": "16:9, 1920x1080, 87.8 s (v0.5, approved by Dinis 2 Dec: 'perfect as it is')",
+    "portrait": "asked by Dinis 2 Dec for Instagram: framed vertical or true vertical recut, his choice pending",
     "subtitles": "English only (Dinis, 2 Dec)"
   },
-  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI"
+  "label": "Apresentadores e vozes feitos por IA / Presenters and voices made by AI",
+  "channels": "YouTube and LinkedIn for the 16:9 film (Dinis, 2 Dec), through b.social and Buffer, each post on his yes"
 }
