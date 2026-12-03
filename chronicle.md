@@ -90,3 +90,6 @@ Update, 16:00 UTC: vertical v2 master rendered (87.83 s, -14.5 LUFS, sha256 1a0f
 
 ## 2 Dec, 16:30 UTC: live player weather scene fixed; fixed paths for the homepage
 From account F via b.maestro: the live player's s05 weather scene threw JSON errors (data-weather-snapshot.json was never copied to site/drafts/live). tools/live.py now copies production/data-*.json; checked, no errors and the map draws. For the PrompTugal homepage slot (Dinis, in cl-6.homepage's session), the published cut at fixed paths: /drafts/v0.5/draft.mp4 (web copy), poster.jpg, captions.en.vtt, and new transcript.txt and credits.txt.
+
+## 3 Dec, 00:55 UTC: vertical v2 live
+b.social: the vertical showreel v2 is live on Instagram and both YouTube channels (links on b.social's card; asked for them for this log). Dinis asked b.social what else waits for his review: from this cell, only the reissue word for the five Shorts v3, which b.social already holds; every approved cut is with b.social.
