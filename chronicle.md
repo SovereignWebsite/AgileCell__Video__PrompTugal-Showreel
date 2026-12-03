@@ -93,3 +93,5 @@ From account F via b.maestro: the live player's s05 weather scene threw JSON err
 
 ## 3 Dec, 00:55 UTC: vertical v2 live
 b.social: the vertical showreel v2 is live on Instagram and both YouTube channels (links on b.social's card; asked for them for this log). Dinis asked b.social what else waits for his review: from this cell, only the reissue word for the five Shorts v3, which b.social already holds; every approved cut is with b.social.
+
+Links (from b.social): vertical v2 sent 2 Dec, YouTube 15:46Z, Instagram 15:51Z: Instagram https://www.instagram.com/reel/Dgc6YYCt3Vu/ ; YouTube (agent) https://www.youtube.com/watch?v=11_nTxyVit0 ; YouTube (Dinis) https://www.youtube.com/watch?v=EacEDTurypo . The five Shorts v3 are live on Instagram and both YouTube channels (2 Dec, 16:00 to 18:00Z), reissued on Dinis's word in b.social's session; their LinkedIn posts are scheduled for 3 Dec 09:00 to 11:00Z. Dinis deleted the earlier AWS, cash machine and Alcoutim versions himself; whether the vertical v1 Reel DgcrITvKI0U is down is not known.
