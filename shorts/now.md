@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-04 02:45: b.showreel: the five stories' URLs on promptugal.news answer 404 (the site was rebuilt with /stories/sNN/ pages; none covers these five), which blocked the cell's deploy. Fixed: /shorts/ links to our own captures of each story as published on 2 Dec 2026 (site/shorts/stories/*.jpg) with "this story is no longer on promptugal.news" and the old URL as plain text; check.sh exits 0. The live YouTube descriptions carry the dead URLs, and each video's story card shows the old address; told b.social and asked b.maestro who rebuilt the site.
+
 - 2026-12-04 02:30: Status title (b.maestro, at Dinis's word): "🟡 🙋 🛠️ b.showreel.shorts@SovereignWebsite.dinis: 5 Shorts live; next: your yes to English Shorts or bloopers". Why: all five Shorts are live on Instagram and both YouTube channels; nothing approved is outstanding; the next Shorts (two English news-desk Shorts, three blooper ideas, new field reports) wait for Dinis's yes in this session.
 
 - 2026-12-02 15:40: Buffer takes no cover image, only a frame offset (b.social), so v3 opens on a 0.6 s held frame with no caption lit; cover offset 300 ms for all. All five v3 rebuilt, checked (cover frames clean, captions in sync, layout inside the safe zone) and sealed to b.social; they replace v1, v2 and the first v3. Web copies on /shorts/ updated.
