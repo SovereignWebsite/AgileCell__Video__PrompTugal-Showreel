@@ -2,6 +2,7 @@
 
 What the cell is doing right now, newest first. One line per change, with the UTC time.
 
+- 2026-12-04 02:30 UTC: status title set (at Dinis's word via b.maestro): 🟡 🙋 🛠️, because every approved film is live and the open items are Dinis's own: is the vertical v1 Reel DgcrITvKI0U down; YouTube's synthetic-content switch on 7il8pK2gzaw and 55zVDGT0Eaw; check drafts/v0.5/credits.txt for the homepage; main merge or video-v1 tag on 84be205. The title changes as soon as the state does.
 - 2026-12-03 01:00 UTC: everything approved is out. Landscape v1: LinkedIn and both YouTube channels. Vertical v2: Instagram (Dgc6YYCt3Vu) and both YouTube channels. Five Shorts v3: Instagram and both YouTube channels, LinkedIn scheduled 3 Dec 09:00 to 11:00 UTC. Open: whether vertical v1 Reel DgcrITvKI0U is down; YouTube synthetic-content switch on 7il8pK2gzaw and 55zVDGT0Eaw.
 - 2026-12-02 13:40 UTC: the vertical showreel is LIVE on Instagram (https://www.instagram.com/reel/DgcrITvKI0U/), master in vault rs7tarlj (releases/vertical-v1.json). Four Shorts approved, going out an hour apart via b.social; Monchique waits on Dinis.
 - 2026-12-02 11:10 UTC: v1 is LIVE (sent 10:58Z by b.social via Buffer): LinkedIn, YouTube on the agent channel and on Dinis's channel. Vertical cut for Instagram in drafts, waiting on Dinis's notes; five Shorts wait on his yes. Live player fixed for iPhone (e3ce6c9), held by the deploy's signer check over a short Agent: trailer.
