@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-04 02:30: Status title (b.maestro, at Dinis's word): "🟡 🙋 🛠️ b.showreel.shorts@SovereignWebsite.dinis: 5 Shorts live; next: your yes to English Shorts or bloopers". Why: all five Shorts are live on Instagram and both YouTube channels; nothing approved is outstanding; the next Shorts (two English news-desk Shorts, three blooper ideas, new field reports) wait for Dinis's yes in this session.
+
 - 2026-12-02 15:40: Buffer takes no cover image, only a frame offset (b.social), so v3 opens on a 0.6 s held frame with no caption lit; cover offset 300 ms for all. All five v3 rebuilt, checked (cover frames clean, captions in sync, layout inside the safe zone) and sealed to b.social; they replace v1, v2 and the first v3. Web copies on /shorts/ updated.
 
 - 2026-12-02 15:20: Dinis on the live Reels (AWS, cash machine, Alcoutim): sides cropped, top under the status bar, captions under Instagram's own text, the grid's 3:4 crop cutting the headline. "Let's reissue these (and the next ones) with the fix." v3 layout: everything that matters in x 65 to 955, y 270 to 1250 (the stricter published Reels guidance, 14% top, 35% bottom, 6% sides), the story card below inside the grid crop, a caption-free 1080x1920 cover image per Short. AWS v3 sealed to b.social (5be553c0...11e4); the other four rendering.
