@@ -2,6 +2,8 @@
 
 Newest first, UTC.
 
+- 2026-12-04 03:00: b.maestro: account F (cl-6.website, cl-6.dev, cl-6.editor) rebuilt promptugal.news on 3 Dec; b.maestro asked them, through Site__Agent__Maestro__Claude__6 site/factory/dinis-cruz/account-f/inbox/2026-12-04__from-b-maestro__promptugal-stories-404.md, for the new URLs or a withdrawal answer and redirects from the old /articles/ URLs. This session cannot read that repository (attaching another repository was refused here before), so the answer comes via b.maestro. The live Shorts and YouTube descriptions are Dinis's call.
+
 - 2026-12-04 02:45: b.showreel: the five stories' URLs on promptugal.news answer 404 (the site was rebuilt with /stories/sNN/ pages; none covers these five), which blocked the cell's deploy. Fixed: /shorts/ links to our own captures of each story as published on 2 Dec 2026 (site/shorts/stories/*.jpg) with "this story is no longer on promptugal.news" and the old URL as plain text; check.sh exits 0. The live YouTube descriptions carry the dead URLs, and each video's story card shows the old address; told b.social and asked b.maestro who rebuilt the site.
 
 - 2026-12-04 02:30: Status title (b.maestro, at Dinis's word): "🟡 🙋 🛠️ b.showreel.shorts@SovereignWebsite.dinis: 5 Shorts live; next: your yes to English Shorts or bloopers". Why: all five Shorts are live on Instagram and both YouTube channels; nothing approved is outstanding; the next Shorts (two English news-desk Shorts, three blooper ideas, new field reports) wait for Dinis's yes in this session.
